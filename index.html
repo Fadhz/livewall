@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pegboard Desktop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,700;1,9..144,900&family=Nunito:wght@500;700;800&family=VT323&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --board:#E0A73E; --dot:#B47C24; --ink:#3B2A1E; --cream:#FBF6EA; --paper:#FFFDF6;
+  --red:#D2513F; --redDark:#A63A2C; --pink:#F2C4CF; --pinkDeep:#E79BAE; --blue:#9CC6E8;
+  --green:#7A9A6C; --yellow:#F6DE85; --wood:#C98F4E; --woodDark:#8D5E2E; --lcd:#F3E9B5;
+  --serif:'Fraunces', Georgia, 'Times New Roman', serif;
+  --sans:'Nunito', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
+  --pixel:'VT323', 'Courier New', monospace;
+  --type:'Courier Prime', 'Courier New', monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{
+  background-color:var(--board);
+  background-image:radial-gradient(circle, var(--dot) 2.2px, transparent 2.6px);
+  background-size:24px 24px;
+  font-family:var(--sans); color:var(--ink);
+  user-select:none; -webkit-user-select:none;
+}
+/* soft light wash like sunlight on the board */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;
+  background:linear-gradient(115deg, rgba(255,255,255,.10) 0 30%, transparent 30% 45%, rgba(255,255,255,.08) 45% 60%, transparent 60%);}
+#stage{position:absolute;left:0;top:0;width:1600px;height:1000px;transform-origin:0 0}
+.abs{position:absolute}
+.outline{border:3px solid var(--ink)}
+button{font-family:inherit;cursor:pointer;color:inherit}
+input,textarea{font-family:inherit;color:inherit}
+:focus-visible{outline:3px dashed var(--ink);outline-offset:2px}
+
+/* date + clock */
+.pill{height:50px;border-radius:30px;display:flex;align-items:center;padding:0 22px;box-shadow:0 4px 0 rgba(59,42,30,.35)}
+#date{left:150px;top:72px;background:var(--cream);font-family:var(--serif);font-weight:700;font-style:normal;font-size:21px}
+#date{font-family:Georgia,'Times New Roman',serif;font-weight:700}
+#clock{left:430px;top:72px;background:var(--ink);color:var(--lcd);font-family:var(--pixel);font-size:34px;letter-spacing:2px;border-color:var(--ink)}
+
+/* shelf */
+#shelf{left:150px;top:300px;width:640px;height:18px;background:var(--wood);border-radius:6px;box-shadow:0 5px 0 var(--woodDark)}
+.bracket{top:316px;width:14px;height:34px;background:var(--woodDark);border:3px solid var(--ink);border-top:none}
+
+.item{z-index:5;cursor:grab;touch-action:none;transition:transform .15s}
+.item.dragging{cursor:grabbing;z-index:60;transform:scale(1.08) rotate(-3deg);filter:drop-shadow(0 10px 0 rgba(59,42,30,.25))}
+.item svg{display:block;overflow:visible}
+
+/* clipboard */
+#clip{left:150px;top:350px;width:330px;height:500px;background:var(--wood);border-radius:16px;padding:22px 16px 16px;box-shadow:0 6px 0 var(--woodDark)}
+#clip .clamp{position:absolute;left:50%;top:-18px;transform:translateX(-50%);width:110px;height:40px;background:#D8D2C4;border-radius:10px}
+#clip .clamp::before{content:"";position:absolute;left:30px;top:-16px;width:44px;height:20px;border:3px solid var(--ink);border-bottom:none;border-radius:12px 12px 0 0}
+.paper{height:100%;background:var(--paper);border-radius:6px;display:flex;flex-direction:column;overflow:hidden}
+.checker{height:38px;flex:none;border-bottom:3px solid var(--ink);
+  background:repeating-conic-gradient(var(--pink) 0 25%, var(--pinkDeep) 0 50%) 0 0/16px 16px}
+.paper h2{font-family:var(--serif);font-style:italic;font-weight:900;color:var(--red);font-size:30px;padding:14px 18px 2px;letter-spacing:-.5px}
+#todoCount{font-size:13px;padding:0 18px 10px;opacity:.75;font-weight:700}
+#todoList{list-style:none;flex:1;overflow-y:auto;padding:0 18px}
+#todoList li{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:2px dashed #E6DCC8;font-size:16px;font-weight:700}
+.box{width:22px;height:22px;border:2.5px solid var(--ink);border-radius:5px;background:#fff;flex:none;display:grid;place-items:center;padding:0}
+.box.on{background:var(--green)}
+.box.on::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+#todoList li.done span{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;color:#9A8C7A}
+#todoList span{flex:1;word-break:break-word}
+.del{opacity:0;border:none;background:none;font-size:18px;font-weight:800;color:var(--red);padding:0 4px}
+li:hover .del,.sticky:hover .del,.agendaRow:hover .del{opacity:1}
+.addRow{display:flex;gap:8px;padding:14px 16px}
+.addRow input{flex:1;min-width:0;height:40px;border:2.5px solid var(--ink);border-radius:20px;padding:0 14px;background:#fff;font-size:14px;font-weight:700}
+.addRow button{flex:none;width:40px;height:40px;border:2.5px solid var(--ink);border-radius:10px;background:var(--green);color:#fff;font-size:22px;font-weight:800;box-shadow:0 3px 0 var(--ink)}
+.addRow button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+
+/* polaroids */
+#string{left:500px;top:350px;width:310px;height:40px;overflow:visible}
+.polaroid{position:absolute;width:88px;height:104px;background:#fff;border:3px solid var(--ink);padding:7px 7px 22px;box-shadow:0 4px 0 rgba(59,42,30,.3);transform-origin:50% -10px;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.polaroid:hover{transform:rotate(0deg)!important}
+.polaroid .pic{width:100%;height:100%;border:2px solid var(--ink);overflow:hidden}
+.pin{position:absolute;top:-12px;left:50%;width:14px;height:14px;border-radius:50%;border:2.5px solid var(--ink);transform:translateX(-50%)}
+
+/* stickies */
+.sticky{position:absolute;width:150px;min-height:140px;padding:30px 14px 14px;border:3px solid var(--ink);box-shadow:0 5px 0 rgba(59,42,30,.3);cursor:grab;touch-action:none}
+.sticky.dragging{cursor:grabbing;box-shadow:0 12px 0 rgba(59,42,30,.25);z-index:50}
+.sticky .tape{position:absolute;top:-12px;left:50%;width:64px;height:22px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,255,255,.6);border:2px solid rgba(59,42,30,.25)}
+.sticky textarea{width:100%;min-height:90px;border:none;background:transparent;resize:none;font-family:var(--type);font-weight:700;font-size:15px;line-height:1.35;outline:none;cursor:text}
+.sticky .del{position:absolute;top:4px;right:6px}
+#addSticky{left:640px;top:890px;height:38px;padding:0 18px;border-radius:20px;background:var(--cream);font-weight:800;font-size:14px;box-shadow:0 3px 0 rgba(59,42,30,.4)}
+
+/* cat */
+#cat{left:470px;top:880px;cursor:pointer}
+#zzz{left:478px;top:840px;background:var(--cream);border-radius:14px;padding:2px 12px;font-family:var(--type);font-size:13px;letter-spacing:3px;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-5px)}}
+
+/* calendar */
+.hook{position:absolute;width:16px;height:22px;border:3px solid var(--ink);border-radius:8px 8px 0 0;border-bottom:none;top:-20px;background:transparent}
+#cal{left:830px;top:66px;width:400px;height:530px;background:var(--paper);border-radius:12px;box-shadow:0 6px 0 rgba(59,42,30,.35);display:flex;flex-direction:column}
+#calHead{background:var(--pink);border-bottom:3px solid var(--ink);border-radius:9px 9px 0 0;padding:10px 16px 8px;display:flex;align-items:baseline;gap:8px}
+#calMonth{font-family:var(--serif);font-style:italic;font-weight:900;font-size:38px;color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;flex:1;letter-spacing:-.5px}
+#calYear{font-family:var(--serif);font-style:italic;font-weight:700;font-size:20px}
+.nav{border:none;background:none;font-size:20px;font-weight:800;padding:0 4px;opacity:.6}
+.nav:hover{opacity:1}
+#calGrid{display:grid;grid-template-columns:repeat(7,1fr);padding:10px 14px 4px;row-gap:2px}
+.dow{font-family:var(--type);font-size:12px;text-align:center;opacity:.6;padding-bottom:4px}
+.day{height:33px;border:none;background:none;font-family:var(--type);font-weight:700;font-size:15px;position:relative;border-radius:16px}
+.day.other{opacity:.3}
+.day:hover{background:rgba(242,196,207,.5)}
+.day.sel{outline:2.5px dashed var(--pinkDeep);outline-offset:-3px}
+.day.today{background:var(--red);color:#fff;border:2.5px solid var(--ink)}
+.day.has::after{content:"";position:absolute;bottom:2px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--green)}
+.day.today.has::after{background:#fff}
+#agenda{flex:1;border-top:2px dashed #D9CDB4;margin:4px 14px 0;padding-top:8px;display:flex;flex-direction:column;min-height:0}
+#agendaTitle{font-family:var(--serif);font-style:italic;font-weight:900;font-size:17px;margin-bottom:6px}
+#agendaList{flex:1;overflow-y:auto}
+.agendaRow{display:flex;align-items:center;gap:10px;padding:5px 0;border-bottom:1.5px solid #EEE4D0;font-size:14px;font-weight:700}
+.agendaRow .tag{background:var(--pink);border:2px solid var(--ink);border-radius:8px;padding:0 6px;font-family:var(--type);font-size:12px;flex:none}
+.agendaRow span:nth-child(2){flex:1}
+.empty{font-size:13px;opacity:.55;padding:6px 0}
+#agendaAdd{display:flex;gap:6px;padding:8px 0 12px}
+#agendaAdd input{height:32px;border:2px solid var(--ink);border-radius:16px;padding:0 10px;font-size:13px;font-weight:700;background:#fff}
+#agendaTime{width:78px}
+#agendaText{flex:1}
+#agendaAdd button{width:32px;border:2px solid var(--ink);border-radius:8px;background:var(--pinkDeep);font-weight:800;font-size:18px}
+
+/* radio */
+#radio{left:1265px;top:90px;width:270px;height:350px;background:var(--red);border-radius:22px;box-shadow:0 7px 0 var(--redDark);padding:18px 18px 14px;color:var(--cream)}
+#radio .handle{position:absolute;top:-38px;left:50%;transform:translateX(-50%);width:170px;height:46px;border:6px solid var(--ink);border-bottom:none;border-radius:20px 20px 0 0;box-shadow:inset 0 0 0 3px #CDBFA5}
+#radio .top{display:flex;justify-content:space-between;align-items:center}
+#radio .brand{font-family:var(--serif);font-style:italic;font-weight:900;font-size:22px}
+.knob{width:28px;height:28px;border-radius:50%;background:var(--cream);border:3px solid var(--ink);position:relative}
+.knob::after{content:"";position:absolute;left:10px;top:2px;width:3px;height:9px;background:var(--ink)}
+#lcd{margin-top:10px;height:104px;background:var(--lcd);border:3px solid var(--ink);border-radius:10px;color:var(--ink);text-align:center;box-shadow:inset 0 4px 0 rgba(0,0,0,.08)}
+#lcdMode{font-family:var(--type);font-size:13px;letter-spacing:2px;color:var(--red);padding-top:8px}
+#lcdTime{font-family:var(--pixel);font-size:66px;line-height:.95;letter-spacing:3px}
+#modes{display:flex;gap:6px;margin-top:10px}
+#modes button{flex:1;height:26px;border:2.5px solid var(--ink);border-radius:8px;background:var(--redDark);color:var(--cream);font-family:var(--type);font-size:13px}
+#modes button.on{background:var(--cream);color:var(--ink)}
+#controls{display:flex;align-items:center;gap:10px;margin-top:12px}
+.speaker{width:90px;height:52px;background-image:radial-gradient(circle, var(--redDark) 3px, transparent 3.5px);background-size:11px 11px;flex:none}
+.ctl{width:42px;height:42px;border:3px solid var(--ink);border-radius:10px;background:var(--cream);color:var(--ink);font-size:17px;font-weight:800;box-shadow:0 3px 0 var(--ink);display:grid;place-items:center}
+.ctl.play{background:var(--yellow)}
+.ctl:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+#radioFoot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:13px;font-weight:800}
+#sessDots{display:flex;gap:5px}
+#sessDots i{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--ink);background:var(--redDark)}
+#sessDots i.on{background:var(--yellow)}
+
+/* poster */
+#poster{left:830px;top:640px;width:190px;height:220px;background:var(--cream);box-shadow:0 5px 0 rgba(59,42,30,.3);text-align:center;padding-top:14px}
+#poster .pinTop{position:absolute;top:-14px;left:50%;width:14px;height:22px;margin-left:-7px;border:3px solid var(--ink);border-radius:8px 8px 0 0;border-bottom:none}
+#poster h3{font-family:var(--serif);font-style:italic;font-weight:900;font-size:27px;color:var(--red);margin-top:6px;letter-spacing:-.5px}
+#poster p{font-family:var(--serif);font-style:italic;font-size:14px;margin-top:2px}
+
+/* progress */
+#progress{left:1045px;top:650px;width:200px;background:var(--blue);border-radius:12px;padding:12px 16px 14px;transform:rotate(-2deg);box-shadow:0 5px 0 rgba(59,42,30,.3)}
+#progress h3{font-family:var(--serif);font-style:italic;font-weight:900;font-size:22px;color:#fff;-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill;margin-bottom:6px}
+#progress div{font-size:14px;font-weight:800;padding:2px 0}
+
+/* mirror */
+#mirror{left:1285px;top:500px}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- hanging vine -->
+  <svg class="abs" style="left:132px;top:0" width="60" height="280" viewBox="0 0 60 280" aria-hidden="true">
+    <path d="M30 0 C 22 60, 40 110, 28 170 S 26 240, 34 275" fill="none" stroke="#4F6B3F" stroke-width="4"/>
+    <g fill="#7FA36A" stroke="#3B2A1E" stroke-width="2.5">
+      <ellipse cx="14" cy="40" rx="12" ry="7" transform="rotate(-30 14 40)"/>
+      <ellipse cx="46" cy="78" rx="12" ry="7" transform="rotate(25 46 78)"/>
+      <ellipse cx="18" cy="122" rx="12" ry="7" transform="rotate(-25 18 122)"/>
+      <ellipse cx="44" cy="164" rx="12" ry="7" transform="rotate(30 44 164)"/>
+      <ellipse cx="16" cy="210" rx="12" ry="7" transform="rotate(-30 16 210)"/>
+      <ellipse cx="44" cy="250" rx="11" ry="6" transform="rotate(25 44 250)"/>
+    </g>
+  </svg>
+
+  <div id="date" class="abs pill outline">—</div>
+  <div id="clock" class="abs pill outline">00:00</div>
+
+  <div id="shelf" class="abs outline"></div>
+  <div class="abs bracket" style="left:190px"></div>
+  <div class="abs bracket" style="left:740px"></div>
+  <!-- shelf items (draggable; double-click to return to the shelf) -->
+  <div id="shelfItems">
+  <div class="item abs" data-item="plant" data-x="154" data-y="176" style="left:154px;top:176px" role="img" aria-label="tanaman">
+    <svg width="128" height="126" viewBox="4 0 128 126"><g stroke="#3B2A1E" stroke-width="3" stroke-linejoin="round">
+      <!-- plant -->
+      <g fill="#7FA36A">
+        <path d="M60 80 C 40 50, 20 40, 10 30 C 35 38, 52 52, 62 78Z"/>
+        <path d="M66 78 C 60 40, 66 15, 74 2 C 78 30, 76 55, 70 80Z"/>
+        <path d="M74 80 C 90 45, 110 32, 126 26 C 112 44, 96 60, 80 82Z"/>
+        <path d="M64 82 C 44 70, 26 70, 14 72 C 32 62, 50 64, 66 78Z"/>
+      </g>
+      <path d="M38 80 H 104 L 96 124 H 46 Z" fill="#F2B3C3"/>
+      <path d="M34 80 H 108 V 92 H 34 Z" fill="#E79BAE"/>
+    </g></svg>
+  </div>
+  <div class="item abs" data-item="pencil" data-x="334" data-y="214" style="left:334px;top:214px" role="img" aria-label="tempat pensil">
+    <svg width="86" height="88" viewBox="184 38 86 88"><g stroke="#3B2A1E" stroke-width="3" stroke-linejoin="round">
+      <!-- pencil cup -->
+      <g>
+        <rect x="200" y="52" width="10" height="40" fill="#D2513F"/>
+        <rect x="214" y="42" width="10" height="50" fill="#9CC6E8"/>
+        <rect x="228" y="48" width="10" height="44" fill="#F6DE85"/>
+        <rect x="242" y="58" width="10" height="34" fill="#7FA36A"/>
+        <rect x="188" y="76" width="76" height="48" rx="8" fill="#FBF6EA"/>
+        <path d="M196 92 H 256 M196 104 H 256" stroke="#E79BAE" stroke-width="2.5"/>
+      </g>
+    </g></svg>
+  </div>
+  <div class="item abs" data-item="mug" data-x="442" data-y="244" style="left:442px;top:244px" role="img" aria-label="mug">
+    <svg width="84" height="58" viewBox="292 68 84 58"><g stroke="#3B2A1E" stroke-width="3" stroke-linejoin="round">
+      <!-- smiley mug -->
+      <g>
+        <path d="M352 96 C 372 96, 372 116, 352 116" fill="none" stroke-width="5"/>
+        <rect x="296" y="76" width="58" height="48" rx="9" fill="#F6DE85"/>
+        <circle cx="314" cy="96" r="3" fill="#3B2A1E" stroke="none"/>
+        <circle cx="336" cy="96" r="3" fill="#3B2A1E" stroke="none"/>
+        <path d="M314 106 Q 325 115, 336 106" fill="none" stroke-width="2.5"/>
+      </g>
+    </g></svg>
+  </div>
+  <div class="item abs" data-item="camera" data-x="542" data-y="240" style="left:542px;top:240px" role="img" aria-label="kamera">
+    <svg width="96" height="62" viewBox="392 64 96 62"><g stroke="#3B2A1E" stroke-width="3" stroke-linejoin="round">
+      <!-- camera -->
+      <g>
+        <rect x="396" y="78" width="88" height="46" rx="8" fill="#9CC6E8"/>
+        <rect x="396" y="78" width="88" height="14" rx="6" fill="#FBF6EA"/>
+        <rect x="462" y="68" width="12" height="10" rx="2" fill="#D2513F"/>
+        <circle cx="440" cy="104" r="16" fill="#FBF6EA"/>
+        <circle cx="440" cy="104" r="8" fill="#3B2A1E"/>
+      </g>
+    </g></svg>
+  </div>
+  <div class="item abs" data-item="books" data-x="660" data-y="232" style="left:660px;top:232px" role="img" aria-label="buku">
+    <svg width="106" height="70" viewBox="510 56 106 70"><g stroke="#3B2A1E" stroke-width="3" stroke-linejoin="round">
+      <!-- books -->
+      <g>
+        <rect x="514" y="108" width="98" height="16" rx="2" fill="#D2513F"/>
+        <rect x="520" y="92" width="88" height="16" rx="2" fill="#7FA36A"/>
+        <rect x="516" y="76" width="94" height="16" rx="2" fill="#F2B3C3"/>
+        <rect x="524" y="60" width="82" height="16" rx="2" fill="#9CC6E8"/>
+      </g>
+    </g></svg>
+  </div>
+  <div class="item abs" data-item="cactus" data-x="750" data-y="210" style="left:750px;top:210px" role="img" aria-label="kaktus">
+    <svg width="38" height="92" viewBox="600 34 38 92"><g stroke="#3B2A1E" stroke-width="3" stroke-linejoin="round">
+      <!-- cactus -->
+      <g>
+        <path d="M624 96 V 52 a8 8 0 0 0 -16 0 V 96" fill="#7FA36A"/>
+        <rect x="604" y="96" width="30" height="28" rx="3" fill="#E0A73E"/>
+      </g>
+    </g></svg>
+  </div>
+  </div>
+
+  <!-- todo clipboard -->
+  <section id="clip" class="abs outline" aria-label="to-do hari ini">
+    <div class="clamp outline"></div>
+    <div class="paper outline">
+      <div class="checker"></div>
+      <h2>to-do hari ini</h2>
+      <div id="todoCount"></div>
+      <ul id="todoList"></ul>
+      <div class="addRow">
+        <input id="todoInput" placeholder="tambah tugas..." maxlength="80" aria-label="tambah tugas">
+        <button id="todoAdd" aria-label="tambah">+</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- polaroids on a string -->
+  <svg id="string" class="abs" viewBox="0 0 310 40" aria-hidden="true">
+    <path d="M0 6 Q 155 40, 310 4" fill="none" stroke="#3B2A1E" stroke-width="2.5"/>
+  </svg>
+  <div class="polaroid" style="left:520px;top:378px;transform:rotate(-7deg)">
+    <div class="pin" style="background:var(--pink)"></div>
+    <div class="pic"><svg width="100%" height="100%" viewBox="0 0 60 60" preserveAspectRatio="none"><rect width="60" height="30" fill="#F4B36B"/><rect y="30" width="60" height="30" fill="#6C9BC9"/><rect y="28" width="60" height="5" fill="#E58A5B"/></svg></div>
+  </div>
+  <div class="polaroid" style="left:625px;top:395px;transform:rotate(4deg)">
+    <div class="pin" style="background:var(--blue)"></div>
+    <div class="pic"><svg width="100%" height="100%" viewBox="0 0 60 60" preserveAspectRatio="none"><rect width="60" height="60" fill="#F2C4CF"/><circle cx="30" cy="30" r="15" fill="#fff" stroke="#3B2A1E" stroke-width="2"/><circle cx="30" cy="30" r="7" fill="#F6C84B"/></svg></div>
+  </div>
+  <div class="polaroid" style="left:720px;top:374px;transform:rotate(-3deg)">
+    <div class="pin" style="background:var(--yellow)"></div>
+    <div class="pic"><svg width="100%" height="100%" viewBox="0 0 60 60" preserveAspectRatio="none"><rect width="60" height="60" fill="#BFE0EE"/><path d="M0 60 V 40 Q 30 15, 60 40 V 60Z" fill="#7FA36A"/></svg></div>
+  </div>
+
+  <div id="stickies"></div>
+  <button id="addSticky" class="abs outline">+ sticky</button>
+
+  <!-- sleepy pixel cat -->
+  <div id="zzz" class="abs outline">z z z</div>
+  <svg id="cat" class="abs" width="66" height="36" viewBox="0 0 22 12" shape-rendering="crispEdges" role="button" aria-label="kucing tidur">
+    <g fill="#3B2A1E">
+      <rect x="2" y="4" width="16" height="1"/><rect x="1" y="5" width="1" height="6"/><rect x="18" y="5" width="1" height="6"/>
+      <rect x="2" y="11" width="16" height="1"/><rect x="2" y="2" width="1" height="2"/><rect x="3" y="1" width="1" height="1"/>
+      <rect x="6" y="2" width="1" height="2"/><rect x="5" y="1" width="1" height="1"/><rect x="19" y="8" width="2" height="1"/><rect x="21" y="6" width="1" height="2"/>
+    </g>
+    <rect x="2" y="5" width="16" height="6" fill="#FBF6EA"/><rect x="3" y="2" width="3" height="3" fill="#FBF6EA"/>
+    <rect x="9" y="5" width="5" height="3" fill="#E39A4C"/><rect x="14" y="8" width="4" height="3" fill="#E39A4C"/><rect x="3" y="3" width="1" height="1" fill="#E39A4C"/>
+    <g id="catEyes" fill="#3B2A1E"><rect x="3" y="7" width="2" height="1"/><rect x="6" y="7" width="1" height="1"/></g>
+  </svg>
+
+  <!-- calendar -->
+  <section id="cal" class="abs outline" aria-label="kalender">
+    <div class="hook" style="left:50px"></div><div class="hook" style="right:50px"></div>
+    <div id="calHead">
+      <button class="nav" id="prevM" aria-label="bulan sebelumnya">‹</button>
+      <div id="calMonth"></div>
+      <div id="calYear"></div>
+      <button class="nav" id="nextM" aria-label="bulan berikutnya">›</button>
+    </div>
+    <div id="calGrid"></div>
+    <div id="agenda">
+      <div id="agendaTitle"></div>
+      <div id="agendaList"></div>
+      <div id="agendaAdd">
+        <input id="agendaTime" type="text" placeholder="09:00" maxlength="5" aria-label="jam">
+        <input id="agendaText" placeholder="tambah agenda..." maxlength="60" aria-label="agenda">
+        <button id="agendaBtn" aria-label="tambah agenda">+</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- fokus fm radio -->
+  <section id="radio" class="abs outline" aria-label="timer fokus">
+    <div class="handle"></div>
+    <div class="top"><span class="brand">fokus fm</span><span class="knob"></span></div>
+    <div id="lcd">
+      <div id="lcdMode">FOKUS</div>
+      <div id="lcdTime">25:00</div>
+    </div>
+    <div id="modes">
+      <button data-mode="fokus" class="on">fokus</button>
+      <button data-mode="rehat">rehat</button>
+      <button data-mode="rehat+">rehat+</button>
+    </div>
+    <div id="controls">
+      <div class="speaker"></div>
+      <button class="ctl" id="tReset" aria-label="ulang">↺</button>
+      <button class="ctl play" id="tPlay" aria-label="mulai">▶</button>
+      <button class="ctl" id="tSkip" aria-label="lewati">⏭</button>
+    </div>
+    <div id="radioFoot"><span id="sessText">0 sesi hari ini</span><span id="sessDots"><i></i><i></i><i></i><i></i></span></div>
+  </section>
+
+  <!-- poster -->
+  <div id="poster" class="abs outline">
+    <div class="pinTop"></div>
+    <svg width="110" height="110" viewBox="0 0 110 110" aria-hidden="true">
+      <g fill="#F2B3C3" stroke="#3B2A1E" stroke-width="3">
+        <ellipse cx="55" cy="24" rx="15" ry="22"/><ellipse cx="55" cy="86" rx="15" ry="22"/>
+        <ellipse cx="24" cy="55" rx="22" ry="15"/><ellipse cx="86" cy="55" rx="22" ry="15"/>
+        <ellipse cx="33" cy="33" rx="15" ry="21" transform="rotate(-45 33 33)"/><ellipse cx="77" cy="77" rx="15" ry="21" transform="rotate(-45 77 77)"/>
+        <ellipse cx="77" cy="33" rx="15" ry="21" transform="rotate(45 77 33)"/><ellipse cx="33" cy="77" rx="15" ry="21" transform="rotate(45 33 77)"/>
+      </g>
+      <circle cx="55" cy="55" r="14" fill="#E0A73E" stroke="#3B2A1E" stroke-width="3"/>
+    </svg>
+    <h3>pelan-pelan</h3>
+    <p>asal jalan terus</p>
+  </div>
+
+  <!-- progress -->
+  <section id="progress" class="abs outline" aria-label="progress hari ini">
+    <h3>progress</h3>
+    <div>🍅 <span id="pSess">0</span> sesi fokus</div>
+    <div>⏱ <span id="pMin">0</span> menit</div>
+    <div>✓ <span id="pTask">0</span> tugas beres</div>
+  </section>
+
+  <!-- mirror window -->
+  <svg id="mirror" class="abs" width="240" height="370" viewBox="0 0 240 370" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#6E79B8"/><stop offset=".45" stop-color="#E9A3A6"/><stop offset=".7" stop-color="#F7C987"/>
+      </linearGradient>
+      <clipPath id="glass"><path d="M60 22 C 140 0, 215 20, 212 110 C 210 170, 222 230, 205 290 C 190 330, 60 335, 34 292 C 12 240, 30 190, 22 130 C 14 60, 30 32, 60 22Z"/></clipPath>
+    </defs>
+    <path d="M56 10 C 150 -14, 232 10, 228 110 C 226 172, 238 232, 220 296 C 202 346, 50 350, 20 300 C -4 246, 16 190, 8 130 C 0 50, 20 22, 56 10Z" fill="#8FB58A" stroke="#3B2A1E" stroke-width="4"/>
+    <g clip-path="url(#glass)">
+      <rect width="240" height="370" fill="url(#sky)"/>
+      <circle cx="140" cy="200" r="34" fill="#FCE7B0"/>
+      <rect y="214" width="240" height="120" fill="#4E7BA8"/>
+      <g stroke="#CFE0F0" stroke-width="3" stroke-linecap="round"><path d="M110 236 H 170"/><path d="M60 258 H 110"/><path d="M150 272 H 200"/></g>
+    </g>
+    <path d="M60 22 C 140 0, 215 20, 212 110 C 210 170, 222 230, 205 290 C 190 330, 60 335, 34 292 C 12 240, 30 190, 22 130 C 14 60, 30 32, 60 22Z" fill="none" stroke="#3B2A1E" stroke-width="3"/>
+    <g stroke="#3B2A1E" stroke-width="3" stroke-linejoin="round">
+      <path d="M140 316 C 130 290, 110 282, 96 280 C 114 296, 126 306, 136 320Z" fill="#7FA36A"/>
+      <path d="M146 316 C 150 292, 164 278, 180 272 C 172 292, 160 306, 150 320Z" fill="#7FA36A"/>
+      <path d="M142 318 C 140 296, 142 282, 146 268 C 152 286, 150 302, 148 320Z" fill="#7FA36A"/>
+      <path d="M118 318 H 172 V 330 H 118Z" fill="#C35A3E"/>
+      <path d="M122 330 H 168 L 162 366 H 128Z" fill="#D2513F"/>
+    </g>
+  </svg>
+</div>
+
+<script>
+(() => {
+  // ---------- storage (safe) ----------
+  const KEY = 'pegboard:';
+  const load = (k, d) => { try { const v = localStorage.getItem(KEY + k); return v ? JSON.parse(v) : d; } catch { return d; } };
+  const save = (k, v) => { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch {} };
+  const $ = s => document.querySelector(s);
+  const pad = n => String(n).padStart(2, '0');
+  const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  const HARI = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  const BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+
+  // ---------- scale stage to fit screen (leaves room for menu bar & Dock) ----------
+  const stage = $('#stage');
+  function fit() {
+    const W = 1600, H = 1000;
+    const s = Math.min(innerWidth / W, innerHeight / H);
+    stage.style.transform = `scale(${s})`;
+    stage.style.left = ((innerWidth - W * s) / 2) + 'px';
+    stage.style.top = ((innerHeight - H * s) / 2) + 'px';
+  }
+  addEventListener('resize', fit); fit();
+
+  // ---------- daily stats ----------
+  let stats = load('stats', { day: iso(new Date()), sessions: 0, minutes: 0 });
+  function checkNewDay() {
+    const today = iso(new Date());
+    if (stats.day !== today) { stats = { day: today, sessions: 0, minutes: 0 }; save('stats', stats); renderStats(); renderCal(); }
+  }
+
+  // ---------- clock ----------
+  function tick() {
+    const d = new Date();
+    $('#date').textContent = `${HARI[d.getDay()]}, ${d.getDate()} ${BULAN[d.getMonth()]}`;
+    $('#clock').textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    checkNewDay();
+  }
+  tick(); setInterval(tick, 1000);
+
+  // ---------- to-do ----------
+  let todos = load('todos', [
+    { id: 1, text: 'cek agenda minggu ini', done: false },
+    { id: 2, text: 'beresin satu folder', done: true },
+    { id: 3, text: 'minum air putih', done: false }
+  ]);
+  function renderTodos() {
+    const list = $('#todoList');
+    list.innerHTML = todos.map(t => `
+      <li class="${t.done ? 'done' : ''}" data-id="${t.id}">
+        <button class="box ${t.done ? 'on' : ''}" aria-label="tandai selesai"></button>
+        <span>${esc(t.text)}</span>
+        <button class="del" aria-label="hapus">×</button>
+      </li>`).join('');
+    const done = todos.filter(t => t.done).length;
+    $('#todoCount').textContent = todos.length ? `${done} dari ${todos.length} selesai` : 'belum ada tugas, tambah satu di bawah';
+    save('todos', todos); renderStats();
+  }
+  $('#todoList').addEventListener('click', e => {
+    const li = e.target.closest('li'); if (!li) return;
+    const id = +li.dataset.id;
+    if (e.target.classList.contains('box')) todos = todos.map(t => t.id === id ? { ...t, done: !t.done } : t);
+    else if (e.target.classList.contains('del')) todos = todos.filter(t => t.id !== id);
+    else return;
+    renderTodos();
+  });
+  function addTodo() {
+    const v = $('#todoInput').value.trim(); if (!v) return;
+    todos.push({ id: Date.now(), text: v, done: false });
+    $('#todoInput').value = ''; renderTodos();
+  }
+  $('#todoAdd').onclick = addTodo;
+  $('#todoInput').addEventListener('keydown', e => { if (e.key === 'Enter') addTodo(); });
+
+  // ---------- stickies ----------
+  const COLORS = ['#F6DE85', '#F2C4CF', '#BFE0EE', '#CFE3B8'];
+  let stickies = load('stickies', [
+    { id: 1, x: 500, y: 540, rot: -3, color: COLORS[0], text: 'jangan lupa istirahat ✿' },
+    { id: 2, x: 650, y: 585, rot: 4, color: COLORS[1], text: 'ide konten:\ncarousel baru' }
+  ]);
+  const saveStickies = () => save('stickies', stickies);
+  function renderStickies() {
+    const wrap = $('#stickies'); wrap.innerHTML = '';
+    stickies.forEach(s => {
+      const el = document.createElement('div');
+      el.className = 'sticky'; el.dataset.id = s.id;
+      el.style.cssText = `left:${s.x}px;top:${s.y}px;background:${s.color};transform:rotate(${s.rot}deg)`;
+      el.innerHTML = `<div class="tape"></div><button class="del" aria-label="hapus sticky">×</button><textarea maxlength="140" aria-label="isi sticky"></textarea>`;
+      const ta = el.querySelector('textarea');
+      ta.value = s.text;
+      ta.addEventListener('input', () => { s.text = ta.value; saveStickies(); });
+      el.querySelector('.del').onclick = () => { stickies = stickies.filter(x => x.id !== s.id); saveStickies(); renderStickies(); };
+      dragify(el, s);
+      wrap.appendChild(el);
+    });
+  }
+  function dragify(el, s, onDone = saveStickies) {
+    el.addEventListener('pointerdown', e => {
+      if (e.target.tagName === 'TEXTAREA' || e.target.classList.contains('del')) return;
+      e.preventDefault();
+      const scale = stage.getBoundingClientRect().width / 1600;
+      const sx = e.clientX, sy = e.clientY, ox = s.x, oy = s.y;
+      el.setPointerCapture(e.pointerId); el.classList.add('dragging');
+      const move = ev => {
+        s.x = Math.max(0, Math.min(1560, ox + (ev.clientX - sx) / scale));
+        s.y = Math.max(30, Math.min(940, oy + (ev.clientY - sy) / scale));
+        el.style.left = s.x + 'px'; el.style.top = s.y + 'px';
+      };
+      const up = () => { el.classList.remove('dragging'); el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); onDone(); };
+      el.addEventListener('pointermove', move); el.addEventListener('pointerup', up);
+    });
+  }
+
+  // ---------- shelf items (drag anywhere, double-click to put back) ----------
+  const itemPos = load('items', {});
+  document.querySelectorAll('.item').forEach(el => {
+    const k = el.dataset.item, home = { x: +el.dataset.x, y: +el.dataset.y };
+    const pos = itemPos[k] || { ...home };
+    itemPos[k] = pos;
+    el.style.left = pos.x + 'px'; el.style.top = pos.y + 'px';
+    dragify(el, pos, () => save('items', itemPos));
+    el.addEventListener('dblclick', () => {
+      pos.x = home.x; pos.y = home.y;
+      el.style.left = pos.x + 'px'; el.style.top = pos.y + 'px';
+      save('items', itemPos);
+    });
+  });
+  $('#addSticky').onclick = () => {
+    const n = stickies.length;
+    stickies.push({ id: Date.now(), x: 520 + (n % 4) * 30, y: 520 + (n % 4) * 24, rot: (Math.random() * 8 - 4).toFixed(1), color: COLORS[n % COLORS.length], text: '' });
+    saveStickies(); renderStickies();
+    const all = document.querySelectorAll('.sticky textarea'); all[all.length - 1].focus();
+  };
+
+  // ---------- cat ----------
+  $('#cat').addEventListener('click', () => {
+    const z = $('#zzz'), eyes = $('#catEyes');
+    z.textContent = 'meow!'; eyes.innerHTML = '<rect x="3" y="6" width="1" height="2"/><rect x="6" y="6" width="1" height="2"/>';
+    setTimeout(() => { z.textContent = 'z z z'; eyes.innerHTML = '<rect x="3" y="7" width="2" height="1"/><rect x="6" y="7" width="1" height="1"/>'; }, 2000);
+  });
+
+  // ---------- calendar + agenda ----------
+  let agenda = load('agenda', {});
+  let view = new Date(); view.setDate(1);
+  let selected = iso(new Date());
+  function renderCal() {
+    const y = view.getFullYear(), m = view.getMonth();
+    $('#calMonth').textContent = BULAN[m];
+    $('#calYear').textContent = y;
+    const today = iso(new Date());
+    let html = ['SEN','SEL','RAB','KAM','JUM','SAB','MIN'].map(d => `<div class="dow">${d}</div>`).join('');
+    const first = new Date(y, m, 1);
+    const offset = (first.getDay() + 6) % 7; // Monday first
+    const start = new Date(y, m, 1 - offset);
+    for (let i = 0; i < 42; i++) {
+      const d = new Date(start); d.setDate(start.getDate() + i);
+      const k = iso(d);
+      const cls = ['day', d.getMonth() !== m ? 'other' : '', k === today ? 'today' : '', k === selected ? 'sel' : '', (agenda[k] || []).length ? 'has' : ''].join(' ');
+      html += `<button class="${cls}" data-k="${k}">${d.getDate()}</button>`;
+    }
+    $('#calGrid').innerHTML = html;
+    renderAgenda();
+  }
+  function renderAgenda() {
+    const [y, m, d] = selected.split('-').map(Number);
+    const dt = new Date(y, m - 1, d);
+    const isToday = selected === iso(new Date());
+    $('#agendaTitle').textContent = isToday ? 'agenda hari ini' : `agenda ${HARI[dt.getDay()]}, ${d} ${BULAN[m - 1]}`;
+    const items = (agenda[selected] || []).slice().sort((a, b) => (a.time || '99').localeCompare(b.time || '99'));
+    $('#agendaList').innerHTML = items.length
+      ? items.map(a => `<div class="agendaRow" data-id="${a.id}">${a.time ? `<span class="tag">${esc(a.time)}</span>` : '<span></span>'}<span>${esc(a.text)}</span><button class="del" aria-label="hapus agenda">×</button></div>`).join('')
+      : '<div class="empty">kosong. ketik agenda di bawah untuk menambah.</div>';
+  }
+  $('#calGrid').addEventListener('click', e => {
+    const b = e.target.closest('.day'); if (!b) return;
+    selected = b.dataset.k; renderCal();
+  });
+  $('#agendaList').addEventListener('click', e => {
+    if (!e.target.classList.contains('del')) return;
+    const id = +e.target.closest('.agendaRow').dataset.id;
+    agenda[selected] = (agenda[selected] || []).filter(a => a.id !== id);
+    if (!agenda[selected].length) delete agenda[selected];
+    save('agenda', agenda); renderCal();
+  });
+  function addAgenda() {
+    const text = $('#agendaText').value.trim(); if (!text) return;
+    let time = $('#agendaTime').value.trim().replace('.', ':');
+    if (time && !/^\d{1,2}:\d{2}$/.test(time)) time = '';
+    if (time) time = time.padStart(5, '0');
+    (agenda[selected] ||= []).push({ id: Date.now(), time, text });
+    $('#agendaText').value = ''; $('#agendaTime').value = '';
+    save('agenda', agenda); renderCal();
+  }
+  $('#agendaBtn').onclick = addAgenda;
+  ['#agendaText', '#agendaTime'].forEach(s => $(s).addEventListener('keydown', e => { if (e.key === 'Enter') addAgenda(); }));
+  $('#prevM').onclick = () => { view.setMonth(view.getMonth() - 1); renderCal(); };
+  $('#nextM').onclick = () => { view.setMonth(view.getMonth() + 1); renderCal(); };
+
+  // ---------- fokus fm timer ----------
+  const MODES = { fokus: 25, rehat: 5, 'rehat+': 15 };
+  let mode = 'fokus', remaining = MODES.fokus * 60, endAt = null, timer = null;
+  function showTime() {
+    $('#lcdTime').textContent = `${pad(Math.floor(remaining / 60))}:${pad(remaining % 60)}`;
+    $('#lcdMode').textContent = mode === 'fokus' ? 'FOKUS' : mode === 'rehat' ? 'REHAT' : 'REHAT PANJANG';
+    document.querySelectorAll('#modes button').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
+    $('#tPlay').textContent = timer ? '❚❚' : '▶';
+    $('#tPlay').setAttribute('aria-label', timer ? 'jeda' : 'mulai');
+  }
+  function setMode(m) { stop(); mode = m; remaining = MODES[m] * 60; showTime(); }
+  function stop() { clearInterval(timer); timer = null; endAt = null; }
+  function start() {
+    endAt = Date.now() + remaining * 1000;
+    timer = setInterval(() => {
+      remaining = Math.max(0, Math.round((endAt - Date.now()) / 1000));
+      if (remaining === 0) finish(); else showTime();
+    }, 250);
+    showTime();
+  }
+  function beep() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      [0, .25, .5].forEach(t => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.frequency.value = 880; o.connect(g); g.connect(ctx.destination);
+        g.gain.setValueAtTime(.15, ctx.currentTime + t); g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + t + .2);
+        o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + .22);
+      });
+    } catch {}
+  }
+  function finish() {
+    stop(); beep();
+    if (mode === 'fokus') {
+      checkNewDay();
+      stats.sessions++; stats.minutes += MODES.fokus; save('stats', stats); renderStats();
+      setMode(stats.sessions % 4 === 0 ? 'rehat+' : 'rehat');
+    } else setMode('fokus');
+  }
+  $('#modes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.mode); });
+  $('#tPlay').onclick = () => { timer ? (stop(), showTime()) : start(); };
+  $('#tReset').onclick = () => setMode(mode);
+  $('#tSkip').onclick = () => setMode(mode === 'fokus' ? 'rehat' : 'fokus');
+
+  // ---------- progress ----------
+  function renderStats() {
+    $('#pSess').textContent = stats.sessions;
+    $('#pMin').textContent = stats.minutes;
+    $('#pTask').textContent = todos.filter(t => t.done).length;
+    $('#sessText').textContent = `${stats.sessions} sesi hari ini`;
+    document.querySelectorAll('#sessDots i').forEach((d, i) => d.classList.toggle('on', i < (stats.sessions % 4 || (stats.sessions ? 4 : 0))));
+  }
+
+  renderTodos(); renderStickies(); renderCal(); showTime(); renderStats();
+})();
+</script>
+</body>
+</html>
