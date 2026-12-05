@@ -332,6 +332,18 @@ body{background-color:#E5E4DC;background-image:url("data:image/svg+xml,%3Csvg%20
 .gameFields input,.gameFields select,#gameFilter{display:block;width:100%;padding:10px;margin-top:6px;border:1px solid #798958;border-radius:5px;background:white;font:inherit;color:#303831;user-select:text}
 #saveGame{background:#303831;color:#F7F4EB}#gameMessage{font-size:12px;margin-top:14px}#restoreDialog p{margin:16px 0;line-height:1.5;font-size:14px}
 @media(max-width:540px){#gameDialog,#restoreDialog{padding:16px}.gameFields{grid-template-columns:1fr}#restoreDialog .rideActions{flex-wrap:wrap}}
+
+#travelMap #openTrips{font-size:11px;white-space:nowrap;padding:0 12px}#travelMap svg{width:150px}
+#tripDialog{margin:auto;width:min(1050px,calc(100vw - 24px));max-height:94dvh;overflow:auto;border:2px solid #303831;border-radius:12px;background:#F7F4EB;color:#303831;padding:24px;font-family:var(--sans)}
+#tripDialog::backdrop{background:#20292199}.tripHint{font-size:12px;line-height:1.5;margin-bottom:12px;color:#596453}
+#tripMapArea{background:#E5E8DD;border:1px solid #A7ADA0;border-radius:8px;overflow:hidden}#tripMapSvg{display:block;width:100%;max-height:340px;cursor:crosshair}
+.tripPin{cursor:pointer}.tripPin:focus{outline:none}.tripPin:focus circle,.tripPin:hover circle{fill:#303D44;stroke:#D8BE83;stroke-width:7}
+.tripColumns{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px}.tripColumns .rideFilter{margin-top:0;padding-top:0;border-top:0}.tripColumns select{padding:8px;border:1px solid #798958;background:white;color:#303831}
+.tripStoryLabel,.tripPhotoLabel{display:block;font-size:12px;font-weight:700;margin-top:12px}
+#tripStory{display:block;width:100%;padding:10px;margin-top:6px;resize:vertical;border:1px solid #798958;border-radius:5px;background:white;font:14px var(--sans);color:#303831;user-select:text}
+#tripPhoto{display:block;margin:8px 0;max-width:100%;font-size:12px}#tripPreview{max-width:100%;max-height:240px;object-fit:contain;border-radius:6px;margin:8px 0}
+#saveTrip{background:#303831;color:#F7F4EB}#tripMessage{font-size:12px;margin-top:16px}#tripList{max-height:420px;overflow:auto}
+@media(max-width:640px){#tripDialog{padding:16px}.tripColumns{grid-template-columns:1fr}#tripMapSvg{min-height:180px}.tripColumns .rideActions{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -438,8 +450,8 @@ body{background-color:#E5E4DC;background-image:url("data:image/svg+xml,%3Csvg%20
   </section>
 
   <!-- hobby dashboard -->
-<section id="prog" class="abs ol pop" aria-label="statistik hobi"><div class="hobbyHead"><h3>Jejak aktivitas</h3><span id="hobbyMonth"></span></div><div class="hobbyGrid"><label>GOWES / KM<input id="rideKm" readonly title="Dihitung dari log gowes" type="number" min="0" max="100000" step="0.1" placeholder="0" aria-label="kilometer gowes bulan ini"></label><label>GAME TAMAT<input id="gamesDone" readonly title="Dihitung dari koleksi game" type="number" min="0" max="10000" step="1" placeholder="0" aria-label="game tamat bulan ini"></label><label>TEMPAT BARU<input id="placesSeen" type="number" min="0" max="10000" step="1" placeholder="0" aria-label="tempat dikunjungi bulan ini"></label></div><div class="focusSummary">Hari ini: <b id="pSess">0</b> sesi · <b id="pMin">0</b> menit fokus · <b id="pTask">0</b> misi selesai</div></section>
-<section id="travelMap" class="abs ol"><div class="eyebrow">03 / NEXT STOP</div><svg viewBox="0 0 310 90" aria-hidden="true"><path d="M5 75L80 54l70 12 70-42 82 12" fill="none" stroke="#BB9670" stroke-width="2"/><path d="M5 25l75 9 70-25 70 15 82-12v63l-82-9-70 13-70-15-75 17z" fill="#D9DFC9" stroke="#798958" stroke-width="1.5"/><path d="M80 34v30m70-55v70m70-55v42" stroke="#798958"/><path d="M43 58q60-42 112-8t94-15" fill="none" stroke="#785A39" stroke-width="2" stroke-dasharray="5 5"/><circle cx="249" cy="35" r="6" fill="#785A39"/></svg><input id="mapDestination" maxlength="50" aria-label="destinasi impian" placeholder="Tulis destinasi impian…"></section>
+<section id="prog" class="abs ol pop" aria-label="statistik hobi"><div class="hobbyHead"><h3>Jejak aktivitas</h3><span id="hobbyMonth"></span></div><div class="hobbyGrid"><label>GOWES / KM<input id="rideKm" readonly title="Dihitung dari log gowes" type="number" min="0" max="100000" step="0.1" placeholder="0" aria-label="kilometer gowes bulan ini"></label><label>GAME TAMAT<input id="gamesDone" readonly title="Dihitung dari koleksi game" type="number" min="0" max="10000" step="1" placeholder="0" aria-label="game tamat bulan ini"></label><label>TEMPAT BARU<input id="placesSeen" readonly title="Dihitung dari jurnal perjalanan" type="number" min="0" max="10000" step="1" placeholder="0" aria-label="tempat dikunjungi bulan ini"></label></div><div class="focusSummary">Hari ini: <b id="pSess">0</b> sesi · <b id="pMin">0</b> menit fokus · <b id="pTask">0</b> misi selesai</div></section>
+<section id="travelMap" class="abs ol"><button id="openTrips" class="chip ol">03 / PASPOR PERJALANAN ↗</button><svg viewBox="0 0 310 90" aria-hidden="true"><path d="M5 75L80 54l70 12 70-42 82 12" fill="none" stroke="#BB9670" stroke-width="2"/><path d="M5 25l75 9 70-25 70 15 82-12v63l-82-9-70 13-70-15-75 17z" fill="#D9DFC9" stroke="#798958" stroke-width="1.5"/><path d="M80 34v30m70-55v70m70-55v42" stroke="#798958"/><path d="M43 58q60-42 112-8t94-15" fill="none" stroke="#785A39" stroke-width="2" stroke-dasharray="5 5"/><circle cx="249" cy="35" r="6" fill="#785A39"/></svg><input id="mapDestination" maxlength="50" aria-label="destinasi impian" placeholder="Tulis destinasi impian…"></section>
 <!-- archive list -->
   <div id="archive" role="dialog" aria-label="buku arsip">
     <div id="archPanel" class="ol">
@@ -476,6 +488,7 @@ body{background-color:#E5E4DC;background-image:url("data:image/svg+xml,%3Csvg%20
 <div id="dataTools" class="abs"><button class="chip ol" id="exportData">↓ Backup data</button><button class="chip ol" id="importData">↑ Pulihkan</button><input id="backupFile" type="file" accept=".json,application/json" hidden></div>
 </div>
 
+<dialog id="tripDialog" aria-labelledby="tripHeading"><div class="rideTop"><div><div class="eyebrow">TRAVEL PASSPORT</div><h2 id="tripHeading">Jejak perjalanan</h2></div><button class="chip ol" id="closeTrips">Tutup ✕</button></div><p class="tripHint">Klik peta untuk memilih posisi. Klik pin untuk membuka catatan. Peta merupakan ilustrasi lokasi, bukan navigasi.</p><div id="tripMapArea"><svg id="tripMapSvg" viewBox="0 0 1440 800" role="img" aria-label="Peta dunia untuk memilih posisi pin"><g fill="#9AA98D" fill-opacity=".26" stroke="#6E8268" stroke-opacity=".24" stroke-width="2" stroke-linejoin="round"><path d="M90 175l60-50 90-25 68 20 54-14 65 32-20 37-46 14-24 43-52 13-32 51-43-3-21-37-47-16-18-30-42-7z"/><path d="M215 270l36 8 28 39 43 18 10 24-30-6-29-27-34-17z"/><path d="M310 346l51 5 49 45 26 53-17 65-34 54-23 68-20-13-10-70-22-57-14-61z"/><path d="M390 69l61-24 44 20-18 66-49 31-29-28z"/><path d="M625 177l30-25 27 12 26-24 45 6 19 33-29 22-44-5-31 23-31-9z"/><path d="M621 234l60-24 62 17 40 50 1 57-24 37-30 64-39 21-31-43-12-60-32-47z"/><path d="M747 151l61-36 88-15 87 15 68-12 109 27 77 41 69 17-9 33-84 3-38 29-67 12-38 44-40-9-24-41-49-11-28 30-31-12-15-41-60 4-32-28-41 11z"/><path d="M812 282l41 8 20 32-26 44-19-32z"/><path d="M940 300l32 5 24 36-13 40-24-28z"/><path d="M1010 337l28 14 12 37 44 31-10 13-51-29-21-31z"/><path d="M1070 430l51 7 19 10-12 10-58-12zM1148 447l44-7 36 12-12 17-48-3z"/><path d="M1165 216l11 33-12 35-12-6 6-37z"/><path d="M1113 504l58-27 68 11 33 46-10 45-54 13-43-23-47 2-22-30z"/><path d="M1322 569l13 21-20 40-15-3zM782 413l11 11-8 40-13 8z"/><path d="M191 726l154-17 153 10 173-12 167 9 155-12 199 23-20 23H223z"/></g><g fill="none" stroke="#6E8268" stroke-opacity=".10"><path d="M0 200h1440M0 400h1440M0 600h1440M240 0v800M480 0v800M720 0v800M960 0v800M1200 0v800"/></g><g id="tripPins"></g></svg></div><div class="tripColumns"><form id="tripForm"><input id="tripId" type="hidden"><div class="gameFields"><label>Nama tempat<input id="tripName" required maxlength="100" placeholder="Contoh: Labuan Bajo"></label><label>Tanggal kunjungan<input id="tripDate" required type="date"></label><label>Posisi mendatar (%)<input id="tripX" type="number" min="0" max="100" step="0.1" required value="76"></label><label>Posisi vertikal (%)<input id="tripY" type="number" min="0" max="100" step="0.1" required value="55"></label></div><label class="tripStoryLabel">Cerita perjalanan<textarea id="tripStory" maxlength="3000" rows="4" placeholder="Momen berkesan, tempat favorit, atau tips…"></textarea></label><label class="tripPhotoLabel">Foto perjalanan<input id="tripPhoto" type="file" accept="image/jpeg,image/png,image/webp"></label><img id="tripPreview" alt="Foto perjalanan" hidden><button id="removeTripPhoto" class="chip ol" type="button" hidden>Hapus foto</button><div class="rideActions"><button id="saveTrip" class="chip ol" type="submit">Simpan perjalanan</button><button id="newTrip" class="chip ol" type="button">Catatan baru</button></div></form><div><div class="rideFilter"><strong id="tripCount"></strong><label>Bulan<select id="tripFilter"><option value="all">Semua</option></select></label></div><div id="tripList"></div></div></div><p id="tripMessage" role="status" aria-live="polite"></p><button id="undoTrip" class="chip ol" hidden>Urungkan hapus</button><p class="rideFoot">Foto diperkecil dan disimpan di browser ini. Unduh backup untuk membawa catatan dan foto ke perangkat lain.</p></dialog>
 <dialog id="gameDialog" aria-labelledby="gameHeading"><div class="rideTop"><div><div class="eyebrow">GAME ROOM</div><h2 id="gameHeading">Koleksi game</h2></div><button id="closeGames" class="chip ol">Tutup ✕</button></div>
 <form id="gameForm"><input id="gameId" type="hidden"><div class="gameFields"><label>Judul game<input id="gameName" maxlength="100" required placeholder="Nama game"></label><label>Platform<input id="gamePlatform" maxlength="40" placeholder="PC, PS5, Switch…"></label><label>Status<select id="gameState"><option value="wishlist">Wishlist</option><option value="playing">Sedang dimainkan</option><option value="done">Tamat</option></select></label><label>Tanggal tamat<input id="gameFinished" type="date" disabled></label></div><div class="rideActions"><button class="chip ol" type="submit" id="saveGame">Simpan game</button><button class="chip ol" id="cancelGame" type="button" hidden>Batal edit</button></div></form>
 <div class="rideFilter"><label>Tampilkan <select id="gameFilter"><option value="all">Semua game</option><option value="wishlist">Wishlist</option><option value="playing">Sedang dimainkan</option><option value="done">Tamat</option></select></label><strong id="gameSummary"></strong></div><div id="gameList"></div><p id="gameMessage" role="status"></p><button id="undoGame" class="chip ol" hidden>Urungkan hapus</button><p class="rideFoot">Game tamat dihitung otomatis sesuai bulan tanggal tamat. Angka manual lama tetap disertakan sebagai saldo awal.</p></dialog>
@@ -1170,6 +1183,7 @@ body{background-color:#E5E4DC;background-image:url("data:image/svg+xml,%3Csvg%20
       if (k === 'ridesV1') return arr(v,r => object(r) && (str(r.id) || num(r.id)) && /^\d{4}-\d{2}-\d{2}$/.test(r.date) && str(r.route) && num(r.km) && r.km > 0);
       if (k === 'plant') return object(v) && num(v.watered) && num(v.times);
       if (k === 'agenda') return object(v) && Object.entries(v).every(([d,items]) => /^\d{4}-\d{2}-\d{2}$/.test(d) && arr(items,a => object(a) && num(a.id) && str(a.text) && str(a.time)));
+      if (k === 'tripsV1') return arr(v,t => object(t) && str(t.id) && str(t.name) && /^\d{4}-\d{2}-\d{2}$/.test(t.date) && num(t.x) && num(t.y) && t.x>=0 && t.x<=100 && t.y>=0 && t.y<=100 && str(t.story) && str(t.photo) && (t.photo === '' || /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(t.photo)));
       if (k === 'library') {
         if (!object(v) || !arr(v.books,x => object(x) && num(x.id) && str(x.title) && /^#[0-9a-f]{6}$/i.test(x.color) && num(x.w) && x.w > 0 && num(x.h) && arr(x.pages,str)) || !Array.isArray(v.pages) || !v.pages.length || !Array.isArray(v.archive)) return false;
         const ids = new Set(v.books.map(x => x.id));
@@ -1181,7 +1195,7 @@ body{background-color:#E5E4DC;background-image:url("data:image/svg+xml,%3Csvg%20
   $('#backupFile').onchange = async e => {
     const file = e.target.files[0]; if (!file) return;
     try {
-      if (file.size > 10 * 1024 * 1024) throw Error('File melebihi 10 MB.');
+      if (file.size > 30 * 1024 * 1024) throw Error('File melebihi 30 MB.');
       const b = JSON.parse(await file.text()); if (!validBackup(b)) throw Error('Format backup Livewall tidak valid.');
       pendingBackup = b.data; $('#restoreInfo').textContent = file.name + ' · ' + Object.keys(b.data).length + ' bagian data';
       $('#confirmRestore').disabled = true; $('#restoreMessage').textContent = ''; $('#restoreDialog').showModal();
@@ -1206,23 +1220,94 @@ body{background-color:#E5E4DC;background-image:url("data:image/svg+xml,%3Csvg%20
     location.reload();
   };
 
+
+  // Travel passport stores pins, stories and resized photos locally.
+  let trips = load('tripsV1', []), tripPhoto = '', photoVersion = 0, removedTrip = null;
+  const tripPhotoValid = v => v === '' || /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v);
+  function persistTrips(next) {
+    try { localStorage.setItem(KEY+'tripsV1',JSON.stringify(next)); trips=next; return true; }
+    catch { $('#tripMessage').textContent='Penyimpanan penuh atau tidak tersedia. Kurangi foto atau unduh backup sebelum mencoba lagi.'; return false; }
+  }
+  function previewTripPhoto() { $('#tripPreview').hidden=!tripPhoto; $('#removeTripPhoto').hidden=!tripPhoto; if(tripPhoto) $('#tripPreview').src=tripPhoto; else $('#tripPreview').removeAttribute('src'); }
+  function resetTrip() {
+    photoVersion++; $('#tripForm').reset(); $('#tripId').value=''; $('#tripDate').value=iso(new Date()); tripPhoto=''; previewTripPhoto();
+    $('#saveTrip').disabled=false; $('#saveTrip').textContent='Simpan perjalanan'; renderTripPins();
+  }
+  function renderTripPins() {
+    $('#tripPins').innerHTML=trips.map((t,i)=>'<g class="tripPin" role="button" tabindex="0" aria-label="Buka perjalanan '+esc(t.name)+'" data-trip="'+esc(t.id)+'" transform="translate('+t.x*14.4+' '+t.y*8+')"><circle r="18" fill="#785A39" stroke="#F7F4EB" stroke-width="4"/><text y="6" text-anchor="middle" fill="white" font-size="18">'+(i+1)+'</text></g>').join('')+
+      '<g pointer-events="none" transform="translate('+Number($('#tripX').value)*14.4+' '+Number($('#tripY').value)*8+')"><circle r="24" fill="none" stroke="#223D44" stroke-width="4" stroke-dasharray="6 4"/></g>';
+  }
+  function renderTrips() {
+    const selected=$('#tripFilter').value || 'all', months=[...new Set(trips.map(t=>t.date.slice(0,7)))].sort().reverse();
+    $('#tripFilter').innerHTML='<option value="all">Semua</option>'+months.map(m=>'<option value="'+m+'">'+m+'</option>').join('');
+    $('#tripFilter').value=months.includes(selected)?selected:'all';
+    const list=trips.filter(t=>$('#tripFilter').value==='all'||t.date.slice(0,7)===$('#tripFilter').value).slice().sort((a,b)=>b.date.localeCompare(a.date));
+    $('#tripCount').textContent=list.length+' perjalanan';
+    $('#tripList').innerHTML=list.length?list.map(t=>'<div class="rideItem"><div class="rideItemInfo"><strong>'+esc(t.name)+'</strong><small>'+esc(t.date.split('-').reverse().join('/'))+(t.photo?' · foto':'')+'</small></div><button class="chip ol" data-trip-open="'+esc(t.id)+'">Buka</button><button class="chip ol" data-trip-delete="'+esc(t.id)+'">Hapus</button></div>').join(''):'<p class="empty">Belum ada perjalanan. Pilih posisi di peta lalu tulis cerita pertama.</p>';
+    renderTripPins();
+  }
+  function openTrip(id) {
+    const t=trips.find(t=>t.id===id); if(!t)return;
+    photoVersion++; $('#tripId').value=t.id; $('#tripName').value=t.name; $('#tripDate').value=t.date; $('#tripX').value=t.x; $('#tripY').value=t.y; $('#tripStory').value=t.story;
+    $('#tripPhoto').value=''; tripPhoto=t.photo; previewTripPhoto(); $('#saveTrip').disabled=false; $('#saveTrip').textContent='Simpan perubahan'; renderTripPins();
+    $('#tripMessage').textContent='Membuka '+t.name+'. Cerita dan foto dapat diperbarui.';
+  }
+  function openTrips() { resetTrip(); renderTrips(); $('#tripMessage').textContent=''; $('#tripDialog').showModal(); }
+  $('#openTrips').onclick=openTrips; $('#placesSeen').onclick=openTrips;
+  $('#closeTrips').onclick=()=>$('#tripDialog').close();
+  $('#newTrip').onclick=resetTrip; $('#tripFilter').onchange=renderTrips;
+  ['tripX','tripY'].forEach(id=>$('#'+id).addEventListener('input',renderTripPins));
+  $('#tripMapSvg').addEventListener('click',e=>{
+    const pin=e.target.closest('[data-trip]'); if(pin){openTrip(pin.dataset.trip);return;}
+    const svg=$('#tripMapSvg'), point=svg.createSVGPoint(); point.x=e.clientX; point.y=e.clientY;
+    const p=point.matrixTransform(svg.getScreenCTM().inverse());
+    $('#tripX').value=Math.round(Math.max(0,Math.min(100,p.x/14.4))*10)/10;
+    $('#tripY').value=Math.round(Math.max(0,Math.min(100,p.y/8))*10)/10;
+    renderTripPins(); $('#tripMessage').textContent='Posisi pin dipilih. Isi nama tempat dan tanggal kunjungan.';
+  });
+  $('#tripPins').addEventListener('keydown',e=>{const pin=e.target.closest('[data-trip]');if(pin&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openTrip(pin.dataset.trip);}});
+  $('#tripList').onclick=e=>{
+    const open=e.target.closest('[data-trip-open]'), del=e.target.closest('[data-trip-delete]');
+    if(open){openTrip(open.dataset.tripOpen);return;} if(!del)return;
+    const t=trips.find(t=>t.id===del.dataset.tripDelete); if(!t)return;
+    if(!persistTrips(trips.filter(x=>x.id!==t.id)))return;
+    removedTrip=t; $('#undoTrip').hidden=false; if($('#tripId').value===t.id)resetTrip();
+    renderTrips();renderHobbies();$('#tripMessage').textContent='Perjalanan dihapus. Bisa diurungkan.';
+  };
+  $('#undoTrip').onclick=()=>{if(!removedTrip||!persistTrips([...trips,removedTrip]))return;removedTrip=null;$('#undoTrip').hidden=true;renderTrips();renderHobbies();$('#tripMessage').textContent='Perjalanan dikembalikan.';};
+  $('#removeTripPhoto').onclick=()=>{photoVersion++;tripPhoto='';$('#tripPhoto').value='';$('#saveTrip').disabled=false;previewTripPhoto();};
+  $('#tripPhoto').onchange=async e=>{
+    const file=e.target.files[0];if(!file)return;
+    const version=++photoVersion;$('#saveTrip').disabled=true;
+    try{
+      if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>8*1024*1024)throw Error('Pilih JPG, PNG, atau WebP maksimal 8 MB.');
+      const bitmap=await createImageBitmap(file);
+      if(version!==photoVersion){bitmap.close();return;}
+      const ratio=Math.min(1,900/Math.max(bitmap.width,bitmap.height)),canvas=document.createElement('canvas');
+      canvas.width=Math.max(1,Math.round(bitmap.width*ratio));canvas.height=Math.max(1,Math.round(bitmap.height*ratio));
+      const ctx=canvas.getContext('2d');ctx.fillStyle='#F7F4EB';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
+      tripPhoto=canvas.toDataURL('image/jpeg',.72);previewTripPhoto();$('#tripMessage').textContent='Foto siap. Klik Simpan perjalanan untuk menyimpannya.';
+    }catch(err){if(version===photoVersion)$('#tripMessage').textContent=err.message||'Foto tidak dapat dibaca.';}
+    finally{if(version===photoVersion)$('#saveTrip').disabled=false;}
+  };
+  $('#tripForm').onsubmit=e=>{
+    e.preventDefault();const name=$('#tripName').value.trim(),date=$('#tripDate').value,x=Number($('#tripX').value),y=Number($('#tripY').value);
+    if(!name||!date||!Number.isFinite(x)||!Number.isFinite(y)||x<0||x>100||y<0||y>100)return;
+    const id=$('#tripId').value||(crypto.randomUUID?.()||Date.now()+'-'+Math.random()),entry={id,name,date,x,y,story:$('#tripStory').value,photo:tripPhoto};
+    if(!persistTrips(trips.some(t=>t.id===id)?trips.map(t=>t.id===id?entry:t):[...trips,entry]))return;
+    renderTrips();renderHobbies();openTrip(id);$('#tripMessage').textContent='Perjalanan tersimpan. Pin dan statistik sudah diperbarui.';
+  };
+
   const monthKey = () => iso(new Date()).slice(0, 7);
   let hobbyMonth = '';
   function renderHobbies() {
     hobbyMonth = monthKey();
     const values = load('hobbies:' + hobbyMonth, {});
     $('#hobbyMonth').textContent = BULAN[new Date().getMonth()] + ' ' + new Date().getFullYear();
-    $('#placesSeen').value = values.placesSeen ?? '';
+    $('#placesSeen').value = (Number(values.placesSeen) || 0) + new Set(trips.filter(t => t.date.slice(0,7) === hobbyMonth).map(t => t.name.trim().toLocaleLowerCase('id-ID'))).size;
     $('#gamesDone').value = (Number(values.gamesDone) || 0) + games.filter(g => g.state === 'done' && g.finished.slice(0,7) === hobbyMonth).length;
     $('#rideKm').value = totalKm(hobbyMonth);
   }
-  ['placesSeen'].forEach(id => $('#' + id).addEventListener('change', e => {
-    if (hobbyMonth !== monthKey()) { renderHobbies(); return; }
-    const values = load('hobbies:' + hobbyMonth, {});
-    let n = Math.max(0, Math.min(Number(e.target.max), Number(e.target.value) || 0));
-    if (id !== 'rideKm') n = Math.floor(n);
-    e.target.value = n; values[id] = n; save('hobbies:' + hobbyMonth, values);
-  }));
   renderHobbies();
   setInterval(() => { if (hobbyMonth !== monthKey()) renderHobbies(); }, 30000);
   $('#mapDestination').value = load('mapDestination', '');
