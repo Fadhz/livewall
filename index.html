@@ -312,6 +312,15 @@ body{background:#E5E2DA;background-image:linear-gradient(rgba(48,56,49,.035) 1px
 #tomato.running svg{animation:stopwatchRock 2.5s ease-in-out infinite;transform-origin:50% 80%}
 @keyframes stopwatchRock{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
 @media(prefers-reduced-motion:reduce){.bikeWheel,.bikeCrank,#tomato.running svg{animation:none!important}}
+
+body{background-color:#E5E4DC;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201440%20800%22%3E%3Cg%20fill%3D%22%239AA98D%22%20fill-opacity%3D%22.26%22%20stroke%3D%22%236E8268%22%20stroke-opacity%3D%22.24%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M90%20175l60-50%2090-25%2068%2020%2054-14%2065%2032-20%2037-46%2014-24%2043-52%2013-32%2051-43-3-21-37-47-16-18-30-42-7z%22%2F%3E%3Cpath%20d%3D%22M215%20270l36%208%2028%2039%2043%2018%2010%2024-30-6-29-27-34-17z%22%2F%3E%3Cpath%20d%3D%22M310%20346l51%205%2049%2045%2026%2053-17%2065-34%2054-23%2068-20-13-10-70-22-57-14-61z%22%2F%3E%3Cpath%20d%3D%22M390%2069l61-24%2044%2020-18%2066-49%2031-29-28z%22%2F%3E%3Cpath%20d%3D%22M625%20177l30-25%2027%2012%2026-24%2045%206%2019%2033-29%2022-44-5-31%2023-31-9z%22%2F%3E%3Cpath%20d%3D%22M621%20234l60-24%2062%2017%2040%2050%201%2057-24%2037-30%2064-39%2021-31-43-12-60-32-47z%22%2F%3E%3Cpath%20d%3D%22M747%20151l61-36%2088-15%2087%2015%2068-12%20109%2027%2077%2041%2069%2017-9%2033-84%203-38%2029-67%2012-38%2044-40-9-24-41-49-11-28%2030-31-12-15-41-60%204-32-28-41%2011z%22%2F%3E%3Cpath%20d%3D%22M812%20282l41%208%2020%2032-26%2044-19-32z%22%2F%3E%3Cpath%20d%3D%22M940%20300l32%205%2024%2036-13%2040-24-28z%22%2F%3E%3Cpath%20d%3D%22M1010%20337l28%2014%2012%2037%2044%2031-10%2013-51-29-21-31z%22%2F%3E%3Cpath%20d%3D%22M1070%20430l51%207%2019%2010-12%2010-58-12zM1148%20447l44-7%2036%2012-12%2017-48-3z%22%2F%3E%3Cpath%20d%3D%22M1165%20216l11%2033-12%2035-12-6%206-37z%22%2F%3E%3Cpath%20d%3D%22M1113%20504l58-27%2068%2011%2033%2046-10%2045-54%2013-43-23-47%202-22-30z%22%2F%3E%3Cpath%20d%3D%22M1322%20569l13%2021-20%2040-15-3zM782%20413l11%2011-8%2040-13%208z%22%2F%3E%3Cpath%20d%3D%22M191%20726l154-17%20153%2010%20173-12%20167%209%20155-12%20199%2023-20%2023H223z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%236E8268%22%20stroke-opacity%3D%22.10%22%3E%3Cpath%20d%3D%22M0%20200h1440M0%20400h1440M0%20600h1440M240%200v800M480%200v800M720%200v800M960%200v800M1200%200v800%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-size:cover;background-position:center;background-repeat:no-repeat}
+#pegboard{left:480px;top:330px;width:560px;height:245px;border-radius:6px;background-color:#C2B49B;background-image:radial-gradient(#716956 1.8px,transparent 2px);background-size:18px 18px;box-shadow:inset 0 0 0 8px #D4C8B2,0 5px 12px #30383115;padding:16px}
+#pegboard .eyebrow{background:#D4C8B2;display:inline-block;padding:2px 8px;color:#464D3C}
+#shelf{top:590px;height:220px;padding-top:10px}.row{height:180px}
+#pgLeft,#pgRight{top:674px}#addBook{top:836px;left:890px}#addSticky{top:836px;left:735px}
+#catWrap{filter:none}#cat{width:110px;height:92px}#catSay{font:600 13px var(--round)}
+.robotSignal{animation:robotSignal 2s ease-in-out infinite}@keyframes robotSignal{50%{fill:#D8BE83}}
+.sticky{z-index:2;min-height:126px}.sticky textarea{min-height:80px}
 </style>
 </head>
 <body>
@@ -333,36 +342,16 @@ body{background:#E5E2DA;background-image:linear-gradient(rgba(48,56,49,.035) 1px
   <section id="quote" class="abs ol pop"><label class="eyebrow" for="nextGoal">TUJUAN BERIKUTNYA</label><textarea id="nextGoal" maxlength="120" placeholder="Mau ke mana akhir pekan ini?"></textarea><div id="quoteHint">SATU RENCANA UNTUK DINANTIKAN</div></section>
 <!-- walking cat -->
   <div id="catWrap" class="abs">
-    <div id="cat" class="walking" role="button" aria-label="kucing">
-      <div id="catSay">meow</div>
-      <svg viewBox="0 0 96 72">
-        <g stroke="#303831" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-          <path class="tail" d="M20 44 C 6 40, 2 22, 12 14" fill="none" stroke-width="7"/>
-          <path class="tail" d="M20 44 C 6 40, 2 22, 12 14" fill="none" stroke="#FFF4E6" stroke-width="2"/>
-          <rect class="leg legA" x="24" y="50" width="9" height="18" rx="4" fill="#FFF4E6"/>
-          <rect class="leg legB" x="36" y="50" width="9" height="18" rx="4" fill="#FFF4E6"/>
-          <rect class="leg legB" x="56" y="50" width="9" height="18" rx="4" fill="#FFF4E6"/>
-          <rect class="leg legA" x="68" y="50" width="9" height="18" rx="4" fill="#FFF4E6"/>
-          <g class="body">
-            <rect x="18" y="30" width="62" height="28" rx="14" fill="#FFF4E6"/>
-            <path d="M40 31 C 44 40, 52 40, 56 31" fill="#F9B97A" stroke="none"/>
-            <path d="M66 14 L 64 2 L 74 10 L 82 2 L 84 14" fill="#FFF4E6"/>
-            <circle cx="76" cy="26" r="16" fill="#FFF4E6"/>
-            <path d="M66 12 L 66 6 L 72 11" fill="#9DAA85" stroke="none"/>
-            <g class="eyesOpen" fill="#303831" stroke="none"><circle cx="71" cy="25" r="2.6"/><circle cx="83" cy="25" r="2.6"/></g>
-            <g class="eyesClosed" fill="none"><path d="M68 26 q 3 2 6 0"/><path d="M80 26 q 3 2 6 0"/></g>
-            <path d="M75 30 q 2 2 4 0" fill="none" stroke-width="2"/>
-            <circle cx="66" cy="31" r="3" fill="#9DAA85" stroke="none" opacity=".8"/><circle cx="88" cy="31" r="3" fill="#9DAA85" stroke="none" opacity=".8"/>
-          </g>
-        </g>
-      </svg>
+    <div id="cat" class="walking" role="button" aria-label="robot teman basecamp" tabindex="0">
+      <div id="catSay">siap</div><svg viewBox="0 0 120 100" aria-hidden="true"><defs><linearGradient id="robotShell" x2="0" y2="1"><stop stop-color="#F6F8F8"/><stop offset="1" stop-color="#B6C4C8"/></linearGradient></defs><g stroke="#303831" stroke-width="2.5" stroke-linejoin="round"><ellipse cx="60" cy="91" rx="35" ry="5" fill="#303831" opacity=".12" stroke="none"/><g class="body"><path d="M60 20V10" fill="none"/><circle class="robotSignal" cx="60" cy="7" r="4" fill="#5CCAC0"/><rect x="27" y="20" width="66" height="43" rx="17" fill="url(#robotShell)"/><rect x="35" y="28" width="50" height="25" rx="10" fill="#22353A"/><g class="eyesOpen" stroke="#79E3CF" stroke-width="4"><path d="M47 37v7m26-7v7"/></g><g class="eyesClosed" stroke="#79E3CF"><path d="M44 42h8m17 0h8"/></g><rect x="42" y="64" width="36" height="20" rx="8" fill="url(#robotShell)"/><circle cx="60" cy="73" r="4" fill="#5CCAC0"/><path d="M35 66l-8 12m58-12 8 12" stroke="#718C91" stroke-width="6"/><path class="leg legA" d="M49 82v8h-7" fill="none" stroke-width="6"/><path class="leg legB" d="M71 82v8h7" fill="none" stroke-width="6"/></g></g></svg>
     </div>
   </div>
 
-  <!-- bookshelf -->
+  <section id="pegboard" class="abs ol" aria-label="pegboard catatan"><span class="eyebrow">IDE / PENGINGAT</span></section>
+<!-- bookshelf -->
   <section id="shelf" class="abs ol pop" aria-label="rak buku">
     <div class="row" data-row="0"></div>
-    <div class="row" data-row="1"></div>
+    
     <div id="pageInfo"></div>
   </section>
   <button id="pgLeft" class="abs pgBtn ol" aria-label="rak sebelumnya">‹</button>
@@ -556,7 +545,7 @@ body{background:#E5E2DA;background-image:linear-gradient(rgba(48,56,49,.035) 1px
         catX = target; state = Math.random() < .35 ? 'sleep' : 'sit';
         until = now + (state === 'sleep' ? 9000 : 2500 + Math.random() * 3500);
         cat.className = state === 'sleep' ? 'sleep' : '';
-        if (state === 'sleep') showSay('zzz', 9000);
+        if (state === 'sleep') showSay('standby', 9000);
       } else { catX += step; }
     } else if (now > until) {
       target = 10 + Math.random() * 300;
@@ -569,8 +558,9 @@ body{background:#E5E2DA;background-image:linear-gradient(rgba(48,56,49,.035) 1px
   if (!reduce) requestAnimationFrame(catLoop); else { cat.className = 'sleep'; cat.style.transform = 'translateX(200px)'; }
   let sayT;
   function showSay(t, ms = 1800) { say.textContent = t; say.classList.add('show'); clearTimeout(sayT); sayT = setTimeout(() => say.classList.remove('show'), ms); }
+  cat.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cat.click(); } });
   cat.addEventListener('click', () => {
-    showSay(['meow!', 'purr~', 'halo ', 'semangat!'][Math.floor(Math.random() * 4)]);
+    showSay(['sistem siap', 'ayo berangkat', 'misi berikutnya?', 'semangat!'][Math.floor(Math.random() * 4)]);
     if (state === 'sleep') { until = 0; }
     for (let i = 0; i < 3; i++) {
       const h = document.createElement('div'); h.className = 'heart'; h.textContent = '✓';
@@ -611,7 +601,7 @@ body{background:#E5E2DA;background-image:linear-gradient(rgba(48,56,49,.035) 1px
       const s = toStage(e), ox = pos.x, oy = pos.y;
       el.setPointerCapture(e.pointerId); el.classList.add('dragging');
       const move = ev => { const p = toStage(ev);
-        pos.x = Math.max(0, Math.min(1440, ox + p.x - s.x)); pos.y = Math.max(30, Math.min(900, oy + p.y - s.y));
+        pos.x = Math.max(496, Math.min(868, ox + p.x - s.x)); pos.y = Math.max(372, Math.min(422, oy + p.y - s.y));
         el.style.left = pos.x + 'px'; el.style.top = pos.y + 'px'; };
       const up = () => { el.classList.remove('dragging'); el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); onDone(); };
       el.addEventListener('pointermove', move); el.addEventListener('pointerup', up);
@@ -624,6 +614,10 @@ body{background:#E5E2DA;background-image:linear-gradient(rgba(48,56,49,.035) 1px
     { id: 1, x: 500, y: 795, rot: -3, c: 0, text: 'rute gowes berikutnya?' },
     { id: 2, x: 690, y: 805, rot: 3, c: 1, text: 'wishlist game & destinasi' }
   ]);
+  if (!load('pegboardNotesV1', false)) {
+    stickies.forEach((s,i) => { s.x = 500 + (i % 3) * 174; s.y = 378 + Math.floor(i / 3) * 10 % 40; });
+    save('stickies', stickies); save('pegboardNotesV1', true);
+  }
   const saveSt = () => save('stickies', stickies);
   function renderStickies() {
     const w = $('#stickies'); w.innerHTML = '';
@@ -640,7 +634,7 @@ body{background:#E5E2DA;background-image:linear-gradient(rgba(48,56,49,.035) 1px
   }
   $('#addSticky').onclick = () => {
     const k = stickies.length;
-    stickies.push({ id: Date.now(), x: 520 + (k % 4) * 30, y: 780 + (k % 3) * 14, rot: +(Math.random() * 6 - 3).toFixed(1), c: k, text: '' });
+    stickies.push({ id: Date.now(), x: 500 + (k % 3) * 174, y: 378 + (Math.floor(k / 3) % 4) * 10, rot: +(Math.random() * 6 - 3).toFixed(1), c: k, text: '' });
     saveSt(); renderStickies(); const a = document.querySelectorAll('.sticky textarea'); a[a.length - 1].focus();
   };
 
@@ -678,10 +672,25 @@ body{background:#E5E2DA;background-image:linear-gradient(rgba(48,56,49,.035) 1px
   const rowsEl = [...document.querySelectorAll('.row')];
   let pg = Math.min(load('shelfPage', 0), library.pages.length - 1);
 
+
+  // Repack both old rows into single-row shelf pages, keeping every book and archive.
+  if (!load('singleShelfV1', false)) {
+    const ids = [...new Set(library.pages.flat(2))].filter(id => byId(id) && !library.archive.includes(id));
+    const packed = []; let row = [], width = 0;
+    ids.forEach(id => {
+      const w = byId(id).w + GAP;
+      if (row.length && width + w > ROW_W) { packed.push([row]); row = []; width = 0; }
+      row.push(id); width += w;
+    });
+    if (row.length || !packed.length) packed.push([row]);
+    library.pages = packed; pg = Math.min(pg, packed.length - 1);
+    saveLib(); save('singleShelfV1', true);
+  }
+
   // remove empty shelf pages (keep at least one) and keep current page valid
   function normalize() {
     library.pages = library.pages.filter(p => p.some(r => r.length));
-    if (!library.pages.length) library.pages = [[[], []]];
+    if (!library.pages.length) library.pages = [[[]]];
     pg = Math.max(0, Math.min(pg, library.pages.length - 1));
   }
   // find a row with room on page i; returns row index or -1
@@ -690,7 +699,7 @@ body{background:#E5E2DA;background-image:linear-gradient(rgba(48,56,49,.035) 1px
   function placeFrom(i, id, step = 1) {
     const w = byId(id).w;
     for (let p = i; p >= 0; p += step) {
-      if (!library.pages[p]) { if (step < 0) return -1; library.pages[p] = [[], []]; }
+      if (!library.pages[p]) { if (step < 0) return -1; library.pages[p] = [[]]; }
       const r = roomOn(p, w);
       if (r >= 0) { library.pages[p][r].push(id); return p; }
     }
