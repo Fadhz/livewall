@@ -299,12 +299,25 @@ body{background:#E5E2DA;background-image:linear-gradient(rgba(48,56,49,.035) 1px
 .rideItem{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #D9DFC9}.rideItemInfo{flex:1;min-width:0}.rideItemInfo strong{display:block;overflow-wrap:anywhere}.rideItemInfo small{color:#596453}.rideItem .chip{padding:0 10px;font-size:12px;height:32px}.rideKmValue{white-space:nowrap;font-weight:700}
 #rideStatus,.rideFoot{font-size:12px;margin-top:14px;line-height:1.5;color:#596453}#rideKm{cursor:pointer}
 @media(max-width:540px){#rideDialog{padding:16px}.rideFields{grid-template-columns:1fr 1fr}.rideFields label:nth-child(2){grid-column:1/-1;grid-row:2}.rideItem{flex-wrap:wrap}.rideItemInfo{flex-basis:65%}.rideTop h2{font-size:26px}.rideFilter{align-items:end}.rideFilter strong{font-size:14px}}
+
+/* Bicycle wheel and crank motion use fixed SVG hubs. */
+.bikeWheel,.bikeCrank{transform-box:view-box;animation:bikeSpin 3s linear infinite}
+.rearWheel{transform-origin:80px 135px}.frontWheel{transform-origin:265px 135px}
+.bikeCrank{transform-origin:180px 135px;animation-duration:4.5s}
+.motionPaused .bikeWheel,.motionPaused .bikeCrank{animation-play-state:paused}
+.bikeControls{display:flex;gap:8px;align-items:center}
+#bikeMotion{padding:0;width:38px;font-size:13px}
+@keyframes bikeSpin{to{transform:rotate(360deg)}}
+#stopwatchHand{transform-box:view-box}
+#tomato.running svg{animation:stopwatchRock 2.5s ease-in-out infinite;transform-origin:50% 80%}
+@keyframes stopwatchRock{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.bikeWheel,.bikeCrank,#tomato.running svg{animation:none!important}}
 </style>
 </head>
 <body>
 <div id="stage">
 
-  <section id="bikeZone" class="abs" aria-label="sudut gowes"><div class="eyebrow">01 / RIDE OUT</div><svg viewBox="0 0 340 210" role="img" aria-label="Sepeda touring di basecamp"><g fill="none" stroke="#303831" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="80" cy="135" r="51" fill="#F7F4EB"/><circle cx="265" cy="135" r="51" fill="#F7F4EB"/><g stroke="#A7ADA0" stroke-width="1.5"><path d="M80 84v102m-51-51h102m98 0h102m-51-51v102M44 99l72 72m113-72 72 72"/></g><path d="M80 135l57-81 43 81H80l44-67h112l29 67M180 135l56-67-13-35h-23" stroke="#798958" stroke-width="7"/><path d="M118 49h40m60-17h26l12 13"/><circle cx="180" cy="135" r="10"/><path d="M180 135l14 17h13M265 135l-20-85"/><rect x="90" y="35" width="33" height="27" rx="4" fill="#BB9670"/><path d="M28 194h290" stroke="#BB9670" stroke-width="3"/></g></svg><button id="openRides" class="chip ol">+ catat gowes</button></section>
+  <section id="bikeZone" class="abs" aria-label="sudut gowes"><div class="eyebrow">01 / RIDE OUT</div><svg viewBox="0 0 340 210" role="img" aria-label="Sepeda touring di basecamp"><g fill="none" stroke="#303831" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="80" cy="135" r="51" fill="#F7F4EB"/><circle cx="265" cy="135" r="51" fill="#F7F4EB"/><g class="bikeWheel rearWheel" stroke="#A7ADA0" stroke-width="1.5"><path d="M80 84v102m-51-51h102M44 99l72 72m0-72-72 72"/><circle cx="80" cy="135" r="4" fill="#303831"/></g><g class="bikeWheel frontWheel" stroke="#A7ADA0" stroke-width="1.5"><path d="M265 84v102m-51-51h102m-87-36 72 72m0-72-72 72"/><circle cx="265" cy="135" r="4" fill="#303831"/></g><path d="M80 135l57-81 43 81H80l44-67h112l29 67M180 135l56-67-13-35h-23" stroke="#798958" stroke-width="7"/><path d="M118 49h40m60-17h26l12 13"/><circle cx="180" cy="135" r="10"/><g class="bikeCrank"><path d="M157 118h10l26 34h12"/><circle cx="180" cy="135" r="4" fill="#303831"/></g><path d="M265 135l-20-85"/><rect x="90" y="35" width="33" height="27" rx="4" fill="#BB9670"/><path d="M28 194h290" stroke="#BB9670" stroke-width="3"/></g></svg><div class="bikeControls"><button id="openRides" class="chip ol">+ catat gowes</button><button id="bikeMotion" class="chip ol" aria-pressed="true" aria-label="jeda animasi sepeda">❚❚</button></div></section>
 <!-- wall clock -->
   <div id="clock" class="abs">
     <svg viewBox="0 0 174 174" aria-hidden="true">
@@ -407,7 +420,7 @@ body{background:#E5E2DA;background-image:linear-gradient(rgba(48,56,49,.035) 1px
 
   <!-- tomato timer -->
   <section id="timer" class="abs ol pop" aria-label="timer fokus">
-    <div id="tomato" data-face="sleep"><svg viewBox="0 0 130 130" aria-hidden="true"><rect x="21" y="14" width="88" height="104" rx="10" fill="#303831"/><rect x="52" y="5" width="26" height="14" rx="3" fill="#BB9670"/><circle cx="65" cy="65" r="34" fill="#F7F4EB" stroke="#9DAA85" stroke-width="4"/><path d="M65 39v27l17 11" fill="none" stroke="#303831" stroke-width="4" stroke-linecap="round"/><circle cx="65" cy="65" r="4" fill="#BB9670"/><path d="M47 107h36" stroke="#9DAA85" stroke-width="3"/></svg>
+    <div id="tomato" data-face="sleep"><svg viewBox="0 0 130 130" aria-hidden="true"><rect x="21" y="14" width="88" height="104" rx="10" fill="#303831"/><rect x="52" y="5" width="26" height="14" rx="3" fill="#BB9670"/><circle cx="65" cy="65" r="34" fill="#F7F4EB" stroke="#9DAA85" stroke-width="4"/><path d="M65 65l17 11" fill="none" stroke="#798958" stroke-width="4" stroke-linecap="round"/><path id="stopwatchHand" d="M65 70V39" fill="none" stroke="#303831" stroke-width="3" stroke-linecap="round"/><circle cx="65" cy="65" r="4" fill="#BB9670"/><path d="M47 107h36" stroke="#9DAA85" stroke-width="3"/></svg>
     </div>
     <div id="tRight">
       <div id="modes">
@@ -518,6 +531,16 @@ body{background:#E5E2DA;background-image:linear-gradient(rgba(48,56,49,.035) 1px
   }
   setInterval(tick, 1000);
 
+  // ---------- bicycle motion ----------
+  let bikeMoving = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function setBikeMotion() {
+    $('#bikeZone').classList.toggle('motionPaused', !bikeMoving);
+    $('#bikeMotion').setAttribute('aria-pressed', String(bikeMoving));
+    $('#bikeMotion').setAttribute('aria-label', bikeMoving ? 'jeda animasi sepeda' : 'putar animasi sepeda');
+    $('#bikeMotion').textContent = bikeMoving ? '❚❚' : '▶';
+  }
+  $('#bikeMotion').onclick = () => { bikeMoving = !bikeMoving; setBikeMotion(); };
+  setBikeMotion();
   // ---------- next adventure ----------
   $('#nextGoal').value = load('nextGoal', '');
   $('#nextGoal').addEventListener('input', e => save('nextGoal', e.target.value));
@@ -923,6 +946,8 @@ body{background:#E5E2DA;background-image:linear-gradient(rgba(48,56,49,.035) 1px
     $('#tPlay').setAttribute('aria-label', timer ? 'jeda' : 'mulai');
     $('#tomato').dataset.face = !timer ? 'sleep' : mode === 'fokus' ? 'focus' : 'happy';
     $('#tomato').classList.toggle('running', !!timer);
+    const secondsLeft = timer ? Math.max(0, (endAt - Date.now()) / 1000) : remaining;
+    $('#stopwatchHand').setAttribute('transform', 'rotate(' + ((MODES[mode] * 60 - secondsLeft) * 6) + ' 65 65)');
   }
   const stop = () => { clearInterval(timer); timer = null; };
   function setMode(m) { stop(); mode = m; remaining = MODES[m] * 60; showTime(); }
