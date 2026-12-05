@@ -321,6 +321,17 @@ body{background-color:#E5E4DC;background-image:url("data:image/svg+xml,%3Csvg%20
 #catWrap{filter:none}#cat{width:110px;height:92px}#catSay{font:600 13px var(--round)}
 .robotSignal{animation:robotSignal 2s ease-in-out infinite}@keyframes robotSignal{50%{fill:#D8BE83}}
 .sticky{z-index:2;min-height:126px}.sticky textarea{min-height:80px}
+
+#gamingCorner{left:480px;top:817px;width:230px;height:65px;border-radius:8px;display:flex;align-items:center;text-align:left;background:#CCD5CF;padding:3px 10px;gap:8px}
+#gamingCorner svg{width:90px;height:60px;flex:none;transition:transform .2s}#gamingCorner:hover svg{transform:rotate(-5deg) translateY(-3px)}
+#gamingCorner span{font:600 10px var(--round);letter-spacing:1px}#gamingCorner small{display:block;margin-top:7px;font:500 10px var(--sans);letter-spacing:0}
+#dataTools{right:110px;top:12px;display:flex;gap:8px}#dataTools .chip{font-size:11px;height:28px;padding:0 10px}
+#gameDialog,#restoreDialog{margin:auto;width:min(680px,calc(100vw - 24px));max-height:90dvh;overflow:auto;border:2px solid #303831;border-radius:12px;background:#F7F4EB;color:#303831;padding:24px;font-family:var(--sans)}
+#gameDialog::backdrop,#restoreDialog::backdrop{background:#20292199}
+.gameFields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gameFields label{font-size:12px;font-weight:700}
+.gameFields input,.gameFields select,#gameFilter{display:block;width:100%;padding:10px;margin-top:6px;border:1px solid #798958;border-radius:5px;background:white;font:inherit;color:#303831;user-select:text}
+#saveGame{background:#303831;color:#F7F4EB}#gameMessage{font-size:12px;margin-top:14px}#restoreDialog p{margin:16px 0;line-height:1.5;font-size:14px}
+@media(max-width:540px){#gameDialog,#restoreDialog{padding:16px}.gameFields{grid-template-columns:1fr}#restoreDialog .rideActions{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -427,7 +438,7 @@ body{background-color:#E5E4DC;background-image:url("data:image/svg+xml,%3Csvg%20
   </section>
 
   <!-- hobby dashboard -->
-<section id="prog" class="abs ol pop" aria-label="statistik hobi"><div class="hobbyHead"><h3>Jejak aktivitas</h3><span id="hobbyMonth"></span></div><div class="hobbyGrid"><label>GOWES / KM<input id="rideKm" readonly title="Dihitung dari log gowes" type="number" min="0" max="100000" step="0.1" placeholder="0" aria-label="kilometer gowes bulan ini"></label><label>GAME TAMAT<input id="gamesDone" type="number" min="0" max="10000" step="1" placeholder="0" aria-label="game tamat bulan ini"></label><label>TEMPAT BARU<input id="placesSeen" type="number" min="0" max="10000" step="1" placeholder="0" aria-label="tempat dikunjungi bulan ini"></label></div><div class="focusSummary">Hari ini: <b id="pSess">0</b> sesi · <b id="pMin">0</b> menit fokus · <b id="pTask">0</b> misi selesai</div></section>
+<section id="prog" class="abs ol pop" aria-label="statistik hobi"><div class="hobbyHead"><h3>Jejak aktivitas</h3><span id="hobbyMonth"></span></div><div class="hobbyGrid"><label>GOWES / KM<input id="rideKm" readonly title="Dihitung dari log gowes" type="number" min="0" max="100000" step="0.1" placeholder="0" aria-label="kilometer gowes bulan ini"></label><label>GAME TAMAT<input id="gamesDone" readonly title="Dihitung dari koleksi game" type="number" min="0" max="10000" step="1" placeholder="0" aria-label="game tamat bulan ini"></label><label>TEMPAT BARU<input id="placesSeen" type="number" min="0" max="10000" step="1" placeholder="0" aria-label="tempat dikunjungi bulan ini"></label></div><div class="focusSummary">Hari ini: <b id="pSess">0</b> sesi · <b id="pMin">0</b> menit fokus · <b id="pTask">0</b> misi selesai</div></section>
 <section id="travelMap" class="abs ol"><div class="eyebrow">03 / NEXT STOP</div><svg viewBox="0 0 310 90" aria-hidden="true"><path d="M5 75L80 54l70 12 70-42 82 12" fill="none" stroke="#BB9670" stroke-width="2"/><path d="M5 25l75 9 70-25 70 15 82-12v63l-82-9-70 13-70-15-75 17z" fill="#D9DFC9" stroke="#798958" stroke-width="1.5"/><path d="M80 34v30m70-55v70m70-55v42" stroke="#798958"/><path d="M43 58q60-42 112-8t94-15" fill="none" stroke="#785A39" stroke-width="2" stroke-dasharray="5 5"/><circle cx="249" cy="35" r="6" fill="#785A39"/></svg><input id="mapDestination" maxlength="50" aria-label="destinasi impian" placeholder="Tulis destinasi impian…"></section>
 <!-- archive list -->
   <div id="archive" role="dialog" aria-label="buku arsip">
@@ -463,6 +474,12 @@ body{background-color:#E5E4DC;background-image:url("data:image/svg+xml,%3Csvg%20
   </div>
 </div>
 
+<button id="gamingCorner" class="abs ol" aria-label="buka sudut gaming"><svg viewBox="0 0 140 80" aria-hidden="true"><path d="M38 16h64c17 0 28 38 23 49-6 13-19-1-30-10H45C34 64 21 78 15 65 10 54 21 16 38 16z" fill="#303D44" stroke="#202A2F" stroke-width="3"/><path d="M38 30v22m-11-11h22" stroke="#C7D3CB" stroke-width="7"/><circle cx="102" cy="33" r="5" fill="#A9BDC0"/><circle cx="114" cy="44" r="5" fill="#D8BE83"/><circle cx="90" cy="44" r="5" fill="#9DAA85"/><path d="M62 26h16" stroke="#79E3CF" stroke-width="3"/></svg><span>02 / GAME ROOM<small id="gamingCount">Buka koleksi game</small></span></button>
+<div id="dataTools" class="abs"><button class="chip ol" id="exportData">↓ Backup data</button><button class="chip ol" id="importData">↑ Pulihkan</button><input id="backupFile" type="file" accept=".json,application/json" hidden></div>
+<dialog id="gameDialog" aria-labelledby="gameHeading"><div class="rideTop"><div><div class="eyebrow">GAME ROOM</div><h2 id="gameHeading">Koleksi game</h2></div><button id="closeGames" class="chip ol">Tutup ✕</button></div>
+<form id="gameForm"><input id="gameId" type="hidden"><div class="gameFields"><label>Judul game<input id="gameName" maxlength="100" required placeholder="Nama game"></label><label>Platform<input id="gamePlatform" maxlength="40" placeholder="PC, PS5, Switch…"></label><label>Status<select id="gameState"><option value="wishlist">Wishlist</option><option value="playing">Sedang dimainkan</option><option value="done">Tamat</option></select></label><label>Tanggal tamat<input id="gameFinished" type="date" disabled></label></div><div class="rideActions"><button class="chip ol" type="submit" id="saveGame">Simpan game</button><button class="chip ol" id="cancelGame" type="button" hidden>Batal edit</button></div></form>
+<div class="rideFilter"><label>Tampilkan <select id="gameFilter"><option value="all">Semua game</option><option value="wishlist">Wishlist</option><option value="playing">Sedang dimainkan</option><option value="done">Tamat</option></select></label><strong id="gameSummary"></strong></div><div id="gameList"></div><p id="gameMessage" role="status"></p><button id="undoGame" class="chip ol" hidden>Urungkan hapus</button><p class="rideFoot">Game tamat dihitung otomatis sesuai bulan tanggal tamat. Angka manual lama tetap disertakan sebagai saldo awal.</p></dialog>
+<dialog id="restoreDialog" aria-labelledby="restoreHeading"><h2 id="restoreHeading">Pulihkan backup</h2><p id="restoreInfo"></p><p>Data di browser ini akan diganti dengan isi backup. Unduh backup data saat ini sebelum melanjutkan.</p><div class="rideActions"><button class="chip ol" id="backupBeforeRestore">↓ Backup saat ini</button><button class="chip ol" id="confirmRestore" disabled>Ganti dengan backup</button><button class="chip ol" id="cancelRestore">Batal</button></div><p id="restoreMessage" role="status"></p></dialog>
 <dialog id="rideDialog" aria-labelledby="rideHeading">
 <div class="rideTop"><div><div class="eyebrow">RIDE JOURNAL</div><h2 id="rideHeading">Log gowes</h2></div><button id="closeRides" class="chip ol" aria-label="tutup log gowes">Tutup ✕</button></div>
 <form id="rideForm"><input type="hidden" id="rideId"><div class="rideFields"><label>Tanggal<input id="rideDate" type="date" required></label><label>Rute<input id="rideRoute" maxlength="100" required placeholder="Rumah – taman – rumah"></label><label>Jarak (km)<input id="rideDistance" type="number" min="0.1" max="10000" step="0.1" required placeholder="25.5"></label></div><div class="rideActions"><button id="saveRide" class="chip ol" type="submit">Simpan gowes</button><button id="cancelRideEdit" class="chip ol" type="button" hidden>Batal edit</button></div></form>
@@ -1071,16 +1088,135 @@ body{background-color:#E5E4DC;background-image:url("data:image/svg+xml,%3Csvg%20
     removedRide = null; $('#undoRide').hidden = true; renderRides(); renderHobbies(); $('#rideStatus').textContent = 'Gowes dikembalikan.';
   };
 
+
+  // Game room: independent collection, keeps existing journal books intact.
+  let games = load('gamesV1', []);
+  let removedGame = null;
+  const gameStates = {wishlist:'Wishlist',playing:'Sedang dimainkan',done:'Tamat'};
+  function persistGames(next) {
+    try { localStorage.setItem(KEY + 'gamesV1', JSON.stringify(next)); games = next; return true; }
+    catch { $('#gameMessage').textContent = 'Penyimpanan gagal. Coba lagi sebelum menutup halaman.'; return false; }
+  }
+  function renderGames() {
+    const filter = $('#gameFilter').value;
+    const list = games.filter(g => filter === 'all' || g.state === filter);
+    $('#gameSummary').textContent = list.length + ' game';
+    $('#gamingCount').textContent = games.filter(g => g.state === 'playing').length + ' dimainkan · ' + games.length + ' koleksi';
+    $('#gameList').innerHTML = list.length ? list.map(g => '<div class="rideItem"><div class="rideItemInfo"><strong>' + esc(g.name) + '</strong><small>' + esc(g.platform || 'Platform belum diisi') + ' · ' + gameStates[g.state] + (g.finished ? ' · ' + esc(g.finished.split('-').reverse().join('/')) : '') + '</small></div><button class="chip ol" data-game-edit="' + esc(g.id) + '">Edit</button><button class="chip ol" data-game-delete="' + esc(g.id) + '">Hapus</button></div>').join('') : '<p class="empty">Belum ada game. Tambahkan wishlist atau game yang sedang dimainkan.</p>';
+  }
+  function syncGameDate() { $('#gameFinished').disabled = $('#gameState').value !== 'done'; $('#gameFinished').required = !$('#gameFinished').disabled; if (!$('#gameFinished').disabled && !$('#gameFinished').value) $('#gameFinished').value = iso(new Date()); }
+  function resetGame() { $('#gameForm').reset(); $('#gameId').value = ''; $('#cancelGame').hidden = true; $('#saveGame').textContent = 'Simpan game'; syncGameDate(); }
+  function openGames() { resetGame(); renderGames(); $('#gameMessage').textContent = ''; $('#gameDialog').showModal(); }
+  $('#gamingCorner').onclick = openGames; $('#gamesDone').onclick = openGames;
+  $('#closeGames').onclick = () => $('#gameDialog').close();
+  $('#cancelGame').onclick = resetGame;
+  $('#gameState').onchange = syncGameDate;
+  $('#gameFilter').onchange = renderGames;
+  $('#gameForm').onsubmit = e => {
+    e.preventDefault();
+    const name = $('#gameName').value.trim(), platform = $('#gamePlatform').value.trim(), state = $('#gameState').value;
+    const finished = state === 'done' ? $('#gameFinished').value : '';
+    if (!name || !gameStates[state] || (state === 'done' && !finished)) return;
+    const id = $('#gameId').value || (crypto.randomUUID?.() || Date.now() + '-' + Math.random());
+    const entry = {id,name,platform,state,finished};
+    if (!persistGames(games.some(g => g.id === id) ? games.map(g => g.id === id ? entry : g) : [...games,entry])) return;
+    resetGame(); renderGames(); renderHobbies(); $('#gameMessage').textContent = 'Game tersimpan.';
+  };
+  $('#gameList').onclick = e => {
+    const edit = e.target.closest('[data-game-edit]'), del = e.target.closest('[data-game-delete]');
+    const id = edit?.dataset.gameEdit || del?.dataset.gameDelete; if (!id) return;
+    const g = games.find(g => g.id === id); if (!g) return;
+    if (edit) {
+      $('#gameId').value = g.id; $('#gameName').value = g.name; $('#gamePlatform').value = g.platform; $('#gameState').value = g.state; $('#gameFinished').value = g.finished;
+      syncGameDate(); $('#cancelGame').hidden = false; $('#saveGame').textContent = 'Simpan perubahan'; $('#gameName').focus();
+    } else if (persistGames(games.filter(g => g.id !== id))) {
+      removedGame = g; $('#undoGame').hidden = false;
+      if ($('#gameId').value === id) resetGame();
+      renderGames(); renderHobbies(); $('#gameMessage').textContent = 'Game dihapus. Bisa diurungkan.';
+    }
+  };
+  $('#undoGame').onclick = () => {
+    if (!removedGame || !persistGames([...games,removedGame])) return;
+    removedGame = null; $('#undoGame').hidden = true; renderGames(); renderHobbies(); $('#gameMessage').textContent = 'Game dikembalikan.';
+  };
+  renderGames();
+
+  // Portable backup uses only this application's localStorage prefix.
+  function exportBackup() {
+    const data = {};
+    for (let i = 0; i < localStorage.length; i++) { const key = localStorage.key(i); if (key?.startsWith(KEY)) data[key.slice(KEY.length)] = JSON.parse(localStorage.getItem(key)); }
+    const blob = new Blob([JSON.stringify({app:'livewall',version:1,exportedAt:new Date().toISOString(),data},null,2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = 'livewall-backup-' + iso(new Date()) + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  $('#exportData').onclick = () => { try { exportBackup(); } catch { alert('Backup gagal. Periksa ruang penyimpanan browser.'); } };
+  let pendingBackup = null;
+  $('#importData').onclick = () => { $('#backupFile').value = ''; $('#backupFile').click(); };
+  const object = v => v && typeof v === 'object' && !Array.isArray(v);
+  const str = v => typeof v === 'string';
+  const num = v => typeof v === 'number' && Number.isFinite(v);
+  const arr = (v, fn) => Array.isArray(v) && v.every(fn);
+  function validBackup(b) {
+    if (!object(b) || b.app !== 'livewall' || b.version !== 1 || !object(b.data)) return false;
+    return Object.entries(b.data).every(([k,v]) => {
+      if (['basecampJournalsV1','singleShelfV1','pegboardNotesV1','ridesManualImportedV1'].includes(k)) return typeof v === 'boolean';
+      if (['nextGoal','mapDestination'].includes(k)) return str(v);
+      if (['quote','shelfPage'].includes(k)) return Number.isInteger(v) && v >= 0;
+      if (k === 'stats') return object(v) && str(v.day) && num(v.sessions) && v.sessions >= 0 && num(v.minutes) && v.minutes >= 0;
+      if (k.startsWith('hobbies:')) return /^hobbies:\d{4}-\d{2}$/.test(k) && object(v) && Object.entries(v).every(([a,n]) => ['rideKm','gamesDone','placesSeen'].includes(a) && num(n) && n >= 0);
+      if (k === 'todos') return arr(v,t => object(t) && num(t.id) && str(t.text) && typeof t.done === 'boolean');
+      if (k === 'stickies') return arr(v,s => object(s) && num(s.id) && ['x','y','rot','c'].every(a => num(s[a])) && str(s.text));
+      if (k === 'gamesV1') return arr(v,g => object(g) && str(g.id) && str(g.name) && str(g.platform) && Object.hasOwn(gameStates,g.state) && str(g.finished) && (g.state !== 'done' || /^\d{4}-\d{2}-\d{2}$/.test(g.finished)));
+      if (k === 'ridesV1') return arr(v,r => object(r) && (str(r.id) || num(r.id)) && /^\d{4}-\d{2}-\d{2}$/.test(r.date) && str(r.route) && num(r.km) && r.km > 0);
+      if (k === 'plant') return object(v) && num(v.watered) && num(v.times);
+      if (k === 'agenda') return object(v) && Object.entries(v).every(([d,items]) => /^\d{4}-\d{2}-\d{2}$/.test(d) && arr(items,a => object(a) && num(a.id) && str(a.text) && str(a.time)));
+      if (k === 'library') {
+        if (!object(v) || !arr(v.books,x => object(x) && num(x.id) && str(x.title) && /^#[0-9a-f]{6}$/i.test(x.color) && num(x.w) && x.w > 0 && num(x.h) && arr(x.pages,str)) || !Array.isArray(v.pages) || !v.pages.length || !Array.isArray(v.archive)) return false;
+        const ids = new Set(v.books.map(x => x.id));
+        return arr(v.pages,p => Array.isArray(p) && p.length > 0 && arr(p,r => arr(r,id => ids.has(id)))) && v.archive.every(id => ids.has(id));
+      }
+      return false;
+    });
+  }
+  $('#backupFile').onchange = async e => {
+    const file = e.target.files[0]; if (!file) return;
+    try {
+      if (file.size > 10 * 1024 * 1024) throw Error('File melebihi 10 MB.');
+      const b = JSON.parse(await file.text()); if (!validBackup(b)) throw Error('Format backup Livewall tidak valid.');
+      pendingBackup = b.data; $('#restoreInfo').textContent = file.name + ' · ' + Object.keys(b.data).length + ' bagian data';
+      $('#confirmRestore').disabled = true; $('#restoreMessage').textContent = ''; $('#restoreDialog').showModal();
+    } catch (err) { alert(err.message || 'File tidak dapat dibaca.'); }
+  };
+  $('#backupBeforeRestore').onclick = () => { try { exportBackup(); $('#confirmRestore').disabled = false; } catch { $('#restoreMessage').textContent = 'Backup saat ini gagal. Pemulihan dibatalkan.'; } };
+  $('#cancelRestore').onclick = () => { pendingBackup = null; $('#restoreDialog').close(); };
+  $('#confirmRestore').onclick = () => {
+    if (!pendingBackup) return;
+    const previous = {};
+    try {
+      for (let i=0;i<localStorage.length;i++) { const k=localStorage.key(i); if(k?.startsWith(KEY)) previous[k]=localStorage.getItem(k); }
+      Object.keys(previous).forEach(k => localStorage.removeItem(k));
+      Object.entries(pendingBackup).forEach(([k,v]) => localStorage.setItem(KEY+k,JSON.stringify(v)));
+    } catch {
+      try {
+        const keys=[]; for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k?.startsWith(KEY))keys.push(k);}
+        keys.forEach(k=>localStorage.removeItem(k)); Object.entries(previous).forEach(([k,v])=>localStorage.setItem(k,v));
+      } catch {}
+      $('#restoreMessage').textContent='Pemulihan gagal. Simpan file backup Anda dan coba lagi.'; return;
+    }
+    location.reload();
+  };
+
   const monthKey = () => iso(new Date()).slice(0, 7);
   let hobbyMonth = '';
   function renderHobbies() {
     hobbyMonth = monthKey();
     const values = load('hobbies:' + hobbyMonth, {});
     $('#hobbyMonth').textContent = BULAN[new Date().getMonth()] + ' ' + new Date().getFullYear();
-    ['gamesDone','placesSeen'].forEach(id => $('#' + id).value = values[id] ?? '');
+    $('#placesSeen').value = values.placesSeen ?? '';
+    $('#gamesDone').value = (Number(values.gamesDone) || 0) + games.filter(g => g.state === 'done' && g.finished.slice(0,7) === hobbyMonth).length;
     $('#rideKm').value = totalKm(hobbyMonth);
   }
-  ['gamesDone','placesSeen'].forEach(id => $('#' + id).addEventListener('change', e => {
+  ['placesSeen'].forEach(id => $('#' + id).addEventListener('change', e => {
     if (hobbyMonth !== monthKey()) { renderHobbies(); return; }
     const values = load('hobbies:' + hobbyMonth, {});
     let n = Math.max(0, Math.min(Number(e.target.max), Number(e.target.value) || 0));
