@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Livewall — Ruang Kerja</title>
+<title>Livewall — Basecamp</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -237,8 +237,8 @@ li:hover .del,.sticky:hover .del,.agendaRow:hover .del{opacity:1}
 /* Livewall: neutral workspace */
 :root{--round:'Space Grotesk',Arial,sans-serif;--sans:'DM Sans',Arial,sans-serif;--hand:'DM Sans',Arial,sans-serif}
 body{background:#E5E2DA;background-image:linear-gradient(rgba(48,56,49,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(48,56,49,.035) 1px,transparent 1px);background-size:40px 40px}
-#stage::before{content:'LIVEWALL / RUANG KERJA';position:absolute;left:100px;top:16px;font:600 12px var(--round);letter-spacing:3px;color:#596453}
-#stage::after{content:'CATAT • RENCANAKAN • SELESAIKAN';position:absolute;left:100px;bottom:36px;font:500 12px var(--round);letter-spacing:2px;color:#67705F}
+#stage::before{content:'LIVEWALL / BASECAMP';position:absolute;left:100px;top:16px;font:600 12px var(--round);letter-spacing:3px;color:#596453}
+#stage::after{content:'GOWES / GAMING / TRAVELING';position:absolute;left:100px;bottom:36px;font:500 12px var(--round);letter-spacing:2px;color:#67705F}
 .ol{border-width:2px}.pop{box-shadow:0 5px 15px rgba(48,56,49,.09)}
 #todo,#cal,#timer,#prog,#quote,#archPanel,#bookOpen{border-radius:8px}
 #todo .spiral{background:#303831;border-radius:6px 6px 0 0;height:25px}
@@ -269,43 +269,33 @@ body{background:#E5E2DA;background-image:linear-gradient(rgba(48,56,49,.035) 1px
 .page{border-width:2px}.page textarea{font-size:18px}.page.left,.page.right{border-radius:3px}
 #archPanel h3{font-size:24px}
 
+
+/* Personal basecamp */
+#bikeZone{left:96px;top:60px;width:340px;height:240px}
+.eyebrow{font:600 11px var(--round);letter-spacing:2px;display:block}
+#bikeZone svg{width:340px;height:210px}.bikeCaption{font-size:12px;letter-spacing:1px;color:#596453}
+#quote{top:66px;height:180px}#nextGoal{width:100%;height:90px;resize:none;background:transparent;color:#F7F4EB;border:0;font:500 23px/1.3 var(--round);margin-top:10px;user-select:text}
+#nextGoal::placeholder{color:#CCD2C1}#quoteHint{font-size:9px}
+#prog{height:180px;display:block;background:#F7F4EB;padding:14px 18px}
+.hobbyHead{display:flex;justify-content:space-between;align-items:center}.hobbyHead h3{font-size:20px!important}.hobbyHead span{font-size:11px;color:#596453}
+.hobbyGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.hobbyGrid label{font:600 9px var(--round);letter-spacing:1px}
+.hobbyGrid input{display:block;width:100%;height:42px;border:0;border-bottom:2px solid #A7ADA0;background:#ECEEE5;font:600 25px var(--round);padding:4px 7px;border-radius:3px;color:#303831}
+.focusSummary{font-size:10px;color:#596453;border-top:1px solid #D5D7CD;padding-top:8px}
+#travelMap{left:100px;top:890px;width:940px;height:76px;background:#D9DFC9;border-radius:6px;padding:12px 16px;display:flex;align-items:center;gap:22px}
+#travelMap svg{width:220px;height:60px;flex:none}#travelMap input{flex:1;min-width:0;background:transparent;border:0;border-bottom:1px solid #798958;padding:10px;font:500 18px var(--round)}
+#stage::after{display:none}
+#agendaKind{font:600 10px var(--sans);width:72px;border:1px solid #798958;border-radius:4px;background:#F7F4EB;color:#303831}
+#agendaTime{width:59px}#agendaAdd{gap:4px}#agendaAdd input{padding:0 6px;font-size:11px}
+.activityDot{width:7px;height:7px;border-radius:50%;background:#7B8277;flex:none}.activityDot.gowes{background:#607D46}.activityDot.gaming{background:#526F9A}.activityDot.travel{background:#B47B37}
+.agendaRow span:nth-child(2){flex:initial}.agendaRow span:nth-last-child(2){flex:1}
 </style>
 </head>
 <body>
 <div id="stage">
 
-  <!-- flower pot that wilts and can be watered -->
-  <div id="plantBox" class="abs">
-    <svg id="plantSvg" viewBox="0 0 340 280" aria-hidden="true">
-      <g stroke="#303831" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-        <g id="flowers"></g>
-        <!-- pot -->
-        <path d="M112 184 H 228 L 214 252 H 126 Z" fill="#9DAA85"/>
-        <rect x="104" y="170" width="132" height="22" rx="8" fill="#D9DFC9"/>
-        <ellipse cx="170" cy="172" rx="58" ry="5" fill="#8A6A5A" stroke="none"/>
-        <g id="potFace">
-          <g class="happy"><path d="M150 214 q 4 -5 8 0" fill="none"/><path d="M182 214 q 4 -5 8 0" fill="none"/><path d="M164 224 q 6 6 12 0" fill="none"/></g>
-          <g class="sad"><circle cx="154" cy="214" r="2.5" fill="#303831" stroke="none"/><circle cx="186" cy="214" r="2.5" fill="#303831" stroke="none"/><path d="M164 228 q 6 -6 12 0" fill="none"/><path d="M194 218 q 2 6 -2 8" fill="#A9BDC0" stroke-width="2"/></g>
-          <circle cx="142" cy="222" r="5" fill="#D9DFC9" stroke="none"/><circle cx="198" cy="222" r="5" fill="#D9DFC9" stroke="none"/>
-        </g>
-        <!-- shelf -->
-        <rect x="30" y="252" width="290" height="14" rx="6" fill="#BB9670"/>
-        <!-- watering can -->
-        <g id="can" role="button" aria-label="siram bunga">
-          <path d="M262 206 C 262 186, 306 186, 306 206" fill="none" stroke-width="6"/>
-          <path d="M262 206 C 262 186, 306 186, 306 206" fill="none" stroke="#B7C4A7" stroke-width="2"/>
-          <rect x="256" y="204" width="56" height="48" rx="10" fill="#B7C4A7"/>
-          <path d="M258 220 L 226 196 L 222 200 L 256 232 Z" fill="#B7C4A7"/>
-          <rect x="216" y="190" width="12" height="16" rx="3" transform="rotate(-38 222 198)" fill="#A9BDC0"/>
-          <circle cx="284" cy="228" r="7" fill="#9DAA85"/>
-        </g>
-        <g id="drops"></g>
-      </g>
-    </svg>
-    <div id="waterPill" class="ol"><span id="dropsTxt"></span><span id="plantMsg"></span></div>
-  </div>
-
-  <!-- wall clock -->
+  <section id="bikeZone" class="abs" aria-label="sudut gowes"><div class="eyebrow">01 / RIDE OUT</div><svg viewBox="0 0 340 210" role="img" aria-label="Sepeda touring di basecamp"><g fill="none" stroke="#303831" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="80" cy="135" r="51" fill="#F7F4EB"/><circle cx="265" cy="135" r="51" fill="#F7F4EB"/><g stroke="#A7ADA0" stroke-width="1.5"><path d="M80 84v102m-51-51h102m98 0h102m-51-51v102M44 99l72 72m113-72 72 72"/></g><path d="M80 135l57-81 43 81H80l44-67h112l29 67M180 135l56-67-13-35h-23" stroke="#798958" stroke-width="7"/><path d="M118 49h40m60-17h26l12 13"/><circle cx="180" cy="135" r="10"/><path d="M180 135l14 17h13M265 135l-20-85"/><rect x="90" y="35" width="33" height="27" rx="4" fill="#BB9670"/><path d="M28 194h290" stroke="#BB9670" stroke-width="3"/></g></svg><span class="bikeCaption">Rute baru. Cerita baru.</span></section>
+<!-- wall clock -->
   <div id="clock" class="abs">
     <svg viewBox="0 0 174 174" aria-hidden="true">
       <g id="marks"></g>
@@ -317,13 +307,8 @@ body{background:#E5E2DA;background-image:linear-gradient(rgba(48,56,49,.035) 1px
     <div id="dateTxt"></div>
   </div>
 
-  <!-- quote -->
-  <div id="quote" class="abs ol pop" title="klik untuk kutipan lain">
-    <div id="quoteText"></div>
-    <div id="quoteHint">klik untuk kutipan lain</div>
-  </div>
-
-  <!-- walking cat -->
+  <section id="quote" class="abs ol pop"><label class="eyebrow" for="nextGoal">TUJUAN BERIKUTNYA</label><textarea id="nextGoal" maxlength="120" placeholder="Mau ke mana akhir pekan ini?"></textarea><div id="quoteHint">SATU RENCANA UNTUK DINANTIKAN</div></section>
+<!-- walking cat -->
   <div id="catWrap" class="abs">
     <div id="cat" class="walking" role="button" aria-label="kucing">
       <div id="catSay">meow</div>
@@ -368,7 +353,7 @@ body{background:#E5E2DA;background-image:linear-gradient(rgba(48,56,49,.035) 1px
         <path d="M8 26 L 2 14 L 34 14 L 40 26 Z" fill="#E9B88A"/>
         <path d="M108 26 L 114 14 L 82 14 L 76 26 Z" fill="#E9B88A"/>
         <rect x="8" y="26" width="100" height="54" rx="4" fill="#F2C99D"/>
-        <path d="M44 26 v 14 h 28 v -14" fill="#F7F4EB"/>
+        <path d="M14 40h88M14 65h88" stroke="#785A39"/><rect x="48" y="43" width="20" height="13" rx="2" fill="#303831"/>
       </g>
       <text x="58" y="66" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-weight="600" font-size="14" fill="#303831">arsip</text>
     </svg>
@@ -378,13 +363,13 @@ body{background:#E5E2DA;background-image:linear-gradient(rgba(48,56,49,.035) 1px
   <button id="addSticky" class="abs chip ol">+ catatan</button>
 
   <!-- todo -->
-  <section id="todo" class="abs ol pop" aria-label="tugas hari ini">
+  <section id="todo" class="abs ol pop" aria-label="misi berikutnya">
     <div class="spiral"></div>
-    <h2>tugas hari ini</h2>
+    <h2>misi berikutnya</h2>
     <div id="todoCount"></div>
     <ul id="todoList"></ul>
     <div class="addRow">
-      <input id="todoInput" placeholder="tambah tugas..." maxlength="60" aria-label="tambah tugas">
+      <input id="todoInput" placeholder="servis sepeda, siapkan tas..." maxlength="60" aria-label="tambah tugas">
       <button id="todoAdd" class="plus" aria-label="tambah tugas">+</button>
     </div>
   </section>
@@ -403,7 +388,7 @@ body{background:#E5E2DA;background-image:linear-gradient(rgba(48,56,49,.035) 1px
       <div id="agendaTitle"></div>
       <div id="agendaList"></div>
       <div id="agendaAdd">
-        <input id="agendaTime" placeholder="09:00" maxlength="5" aria-label="jam">
+        <select id="agendaKind" aria-label="jenis aktivitas"><option value="gowes">Gowes</option><option value="gaming">Gaming</option><option value="travel">Travel</option><option value="lain">Lainnya</option></select><input id="agendaTime" placeholder="09:00" maxlength="5" aria-label="jam">
         <input id="agendaText" placeholder="tambah agenda..." maxlength="50" aria-label="agenda">
         <button id="agendaBtn" class="plus" aria-label="tambah agenda">+</button>
       </div>
@@ -418,7 +403,7 @@ body{background:#E5E2DA;background-image:linear-gradient(rgba(48,56,49,.035) 1px
       <div id="modes">
         <button data-mode="fokus" class="on">fokus</button>
         <button data-mode="rehat">rehat</button>
-        <button data-mode="rehat+">rehat+</button>
+        <button data-mode="rehat+">peregangan</button>
       </div>
       <div id="tTime">25:00</div>
       <div id="tCtl">
@@ -429,23 +414,10 @@ body{background:#E5E2DA;background-image:linear-gradient(rgba(48,56,49,.035) 1px
     </div>
   </section>
 
-  <!-- progress jar -->
-  <section id="prog" class="abs ol pop" aria-label="progress hari ini">
-    <svg width="96" height="124" viewBox="0 0 96 124" aria-hidden="true">
-      <rect x="22" y="4" width="52" height="14" rx="5" fill="#9DAA85" stroke="#303831" stroke-width="3"/>
-      <path d="M26 18 h44 v8 c 14 6 20 16 20 32 v 50 c 0 8 -6 12 -14 12 h -56 c -8 0 -14 -4 -14 -12 v -50 c 0 -16 6 -26 20 -32 z" fill="rgba(255,255,255,.55)" stroke="#303831" stroke-width="3"/>
-      <g id="jar"></g>
-      <path d="M18 52 v 40" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
-    </svg>
-    <div>
-      <h3>progres hari ini</h3>
-      <p>tiap sesi fokus menambah bintang, tiap tugas selesai menambah tanda selesai.</p>
-      <div class="stat">◈ <b id="pSess">0</b> sesi, <b id="pMin">0</b> menit</div>
-      <div class="stat">✓ <b id="pTask">0</b> tugas selesai</div>
-    </div>
-  </section>
-
-  <!-- archive list -->
+  <!-- hobby dashboard -->
+<section id="prog" class="abs ol pop" aria-label="statistik hobi"><div class="hobbyHead"><h3>Jejak aktivitas</h3><span id="hobbyMonth"></span></div><div class="hobbyGrid"><label>GOWES / KM<input id="rideKm" type="number" min="0" max="100000" step="0.1" placeholder="0" aria-label="kilometer gowes bulan ini"></label><label>GAME TAMAT<input id="gamesDone" type="number" min="0" max="10000" step="1" placeholder="0" aria-label="game tamat bulan ini"></label><label>TEMPAT BARU<input id="placesSeen" type="number" min="0" max="10000" step="1" placeholder="0" aria-label="tempat dikunjungi bulan ini"></label></div><div class="focusSummary">Hari ini: <b id="pSess">0</b> sesi · <b id="pMin">0</b> menit fokus · <b id="pTask">0</b> misi selesai</div></section>
+<section id="travelMap" class="abs ol"><div class="eyebrow">03 / NEXT STOP</div><svg viewBox="0 0 310 90" aria-hidden="true"><path d="M5 75L80 54l70 12 70-42 82 12" fill="none" stroke="#BB9670" stroke-width="2"/><path d="M5 25l75 9 70-25 70 15 82-12v63l-82-9-70 13-70-15-75 17z" fill="#D9DFC9" stroke="#798958" stroke-width="1.5"/><path d="M80 34v30m70-55v70m70-55v42" stroke="#798958"/><path d="M43 58q60-42 112-8t94-15" fill="none" stroke="#785A39" stroke-width="2" stroke-dasharray="5 5"/><circle cx="249" cy="35" r="6" fill="#785A39"/></svg><input id="mapDestination" maxlength="50" aria-label="destinasi impian" placeholder="Tulis destinasi impian…"></section>
+<!-- archive list -->
   <div id="archive" role="dialog" aria-label="buku arsip">
     <div id="archPanel" class="ol">
       <div style="display:flex;align-items:center;margin-bottom:10px">
@@ -529,19 +501,9 @@ body{background:#E5E2DA;background-image:linear-gradient(rgba(48,56,49,.035) 1px
   }
   setInterval(tick, 1000);
 
-  // ---------- quotes ----------
-  const QUOTES = [
-    'pelan-pelan juga sampai kok ', 'satu langkah kecil hari ini sudah cukup', 'jangan lupa minum air ya',
-    'istirahat itu bukan kalah', 'kamu sudah berusaha, itu keren', 'rapikan meja, rapikan pikiran',
-    'hari biasa juga boleh dirayakan', 'mulai dulu, sempurna nanti', 'senyum dulu sebelum lanjut', 'tumbuh itu pelan dan diam-diam'
-  ];
-  let qi = load('quote', new Date().getDate() % QUOTES.length);
-  $('#quoteText').textContent = QUOTES[qi];
-  $('#quote').onclick = () => {
-    const q = $('#quoteText'); q.style.opacity = 0;
-    setTimeout(() => { qi = (qi + 1) % QUOTES.length; save('quote', qi); q.textContent = QUOTES[qi]; q.style.opacity = 1; }, 300);
-  };
-
+  // ---------- next adventure ----------
+  $('#nextGoal').value = load('nextGoal', '');
+  $('#nextGoal').addEventListener('input', e => save('nextGoal', e.target.value));
   // ---------- walking cat ----------
   const cat = $('#cat'), say = $('#catSay');
   let catX = 120, target = 380, dir = 1, state = 'walk', until = 0, last = performance.now();
@@ -579,9 +541,9 @@ body{background:#E5E2DA;background-image:linear-gradient(rgba(48,56,49,.035) 1px
 
   // ---------- to-do ----------
   let todos = load('todos', [
-    { id: 1, text: 'cek agenda minggu ini', done: false },
-    { id: 2, text: 'beresin satu folder', done: true },
-    { id: 3, text: 'minum air putih', done: false }
+    { id: 1, text: 'cek sepeda sebelum gowes', done: false },
+    { id: 2, text: 'lanjutkan game yang belum tamat', done: false },
+    { id: 3, text: 'siapkan perlengkapan perjalanan', done: false }
   ]);
   function renderTodos() {
     $('#todoList').innerHTML = todos.map(t => `<li class="${t.done ? 'done' : ''}" data-id="${t.id}">
@@ -619,8 +581,8 @@ body{background:#E5E2DA;background-image:linear-gradient(rgba(48,56,49,.035) 1px
   // ---------- stickies ----------
   const STICKY = [['#D8BE83', '#9DAA85'], ['#D9DFC9', '#A9BDC0'], ['#B7C4A7', '#D8BE83'], ['#D9CCF5', '#B7C4A7']];
   let stickies = load('stickies', [
-    { id: 1, x: 500, y: 795, rot: -3, c: 0, text: 'jangan lupa istirahat ' },
-    { id: 2, x: 690, y: 805, rot: 3, c: 1, text: 'ide konten: carousel baru' }
+    { id: 1, x: 500, y: 795, rot: -3, c: 0, text: 'rute gowes berikutnya?' },
+    { id: 2, x: 690, y: 805, rot: 3, c: 1, text: 'wishlist game & destinasi' }
   ]);
   const saveSt = () => save('stickies', stickies);
   function renderStickies() {
@@ -656,14 +618,14 @@ body{background:#E5E2DA;background-image:linear-gradient(rgba(48,56,49,.035) 1px
         'rak penuh?\n• seret buku ke panah › untuk pindah ke rak berikutnya\n• atau seret ke kardus di atas rak untuk diarsipkan',
         'klik kardus untuk melihat buku arsip, membacanya, atau mengembalikannya ke rak.\n\nsemua tulisan tersimpan otomatis. selamat menulis!'
       ]),
-      mk(2, 'jurnal', '#9DAA85', 42, 150, ['hari ini aku merasa...', '', 'tiga hal yang aku syukuri:\n1.\n2.\n3.', '']),
-      mk(3, 'ide konten', '#A9BDC0', 38, 136, ['ide-ide:\n• carousel tips produktif\n• before-after meja kerja\n• rutinitas pagi', '']),
-      mk(4, 'catatan kelas', '#B7C4A7', 48, 154, ['materi minggu ini:', '']),
-      mk(5, 'resep', '#D8BE83', 36, 126, ['resep favorit:\n\n', '']),
-      mk(6, 'wishlist', '#A7ADA0', 40, 140, ['barang yang pengen dibeli:\n• \n• ', '']),
-      mk(7, 'kutipan', '#BB9670', 34, 148, ['kalimat yang aku suka:', '']),
-      mk(8, 'rencana 2027', '#B18462', 46, 158, ['tahun depan aku mau...', '']),
-      mk(9, 'mimpi', '#A9BDC0', 38, 130, ['', '']),
+      mk(2, 'Log Gowes', '#9DAA85', 42, 150, ['Tanggal:\nRute:\nJarak (km):\nElevasi:\nCatatan:', '', 'tiga hal yang aku syukuri:\n1.\n2.\n3.', '']),
+      mk(3, 'Game Library', '#A9BDC0', 38, 136, ['Judul game:\nPlatform:\nStatus:\nCatatan:', '']),
+      mk(4, 'Catatan Perjalanan', '#B7C4A7', 48, 154, ['Destinasi:\nTanggal:\nTransportasi:\nCerita perjalanan:', '']),
+      mk(5, 'Perlengkapan', '#D8BE83', 36, 126, ['Checklist:\n• helm & lampu\n• toolkit\n• botol minum\n• powerbank', '']),
+      mk(6, 'Wishlist Game', '#A7ADA0', 40, 140, ['barang yang pengen dibeli:\n• \n• ', '']),
+      mk(7, 'Destinasi Impian', '#BB9670', 34, 148, ['kalimat yang aku suka:', '']),
+      mk(8, 'Rencana Berikutnya', '#B18462', 46, 158, ['tahun depan aku mau...', '']),
+      mk(9, 'Rute Favorit', '#A9BDC0', 38, 130, ['', '']),
       mk(10, 'buku kosong', '#D9DFC9', 42, 144, ['', ''])
     ];
     library = { books, pages: [[[1, 2, 3, 4, 5], [6, 7, 8, 9, 10]]], archive: [] };
@@ -695,6 +657,24 @@ body{background:#E5E2DA;background-image:linear-gradient(rgba(48,56,49,.035) 1px
     return -1;
   }
   const removeFromPages = id => { library.pages = library.pages.map(p => p.map(r => r.filter(x => x !== id))); };
+
+
+  // Add hobby journals once without replacing existing books or their contents.
+  if (!load('basecampJournalsV1', false)) {
+    const templates = [
+      ['Log Gowes', 'Tanggal:\nRute:\nJarak (km):\nElevasi:\nCatatan:'],
+      ['Game Library', 'Judul game:\nPlatform:\nStatus:\nCatatan:'],
+      ['Catatan Perjalanan', 'Destinasi:\nTanggal:\nTransportasi:\nCerita perjalanan:'],
+      ['Rencana Berikutnya', 'Aktivitas:\nTarget tanggal:\nPersiapan:\nAnggaran:']
+    ];
+    templates.forEach(([title, text], i) => {
+      if (library.books.some(b => b.title === title)) return;
+      const id = Math.max(Date.now(), ...library.books.map(b => Number(b.id) + 1));
+      library.books.push(mk(id, title, BOOK_COLORS[i], 42, 150, [text, '']));
+      placeFrom(pg, id, 1);
+    });
+    saveLib(); save('basecampJournalsV1', true);
+  }
 
   function bookEl(b) {
     const el = document.createElement('div');
@@ -894,7 +874,7 @@ body{background:#E5E2DA;background-image:linear-gradient(rgba(48,56,49,.035) 1px
     $('#agendaTitle').textContent = selected === iso(new Date()) ? 'agenda hari ini' : `agenda ${HARI[dt.getDay()]}, ${d} ${BULAN[m - 1]}`;
     const items = (agenda[selected] || []).slice().sort((a, b) => (a.time || '99').localeCompare(b.time || '99'));
     $('#agendaList').innerHTML = items.length
-      ? items.map(a => `<div class="agendaRow" data-id="${a.id}">${a.time ? `<span class="tm">${esc(a.time)}</span>` : '<span></span>'}<span>${esc(a.text)}</span><button class="del" aria-label="hapus agenda">×</button></div>`).join('')
+      ? items.map(a => `<div class="agendaRow" data-id="${a.id}"><i class="activityDot ${['gowes','gaming','travel'].includes(a.kind) ? a.kind : 'lain'}" title="${({gowes:'Gowes',gaming:'Gaming',travel:'Travel'})[a.kind] || 'Lainnya'}"></i>${a.time ? `<span class="tm">${esc(a.time)}</span>` : '<span></span>'}<span>${esc(a.text)}</span><button class="del" aria-label="hapus agenda">×</button></div>`).join('')
       : '<div class="empty">belum ada agenda di tanggal ini</div>';
   }
   $('#calGrid').addEventListener('click', e => { const b = e.target.closest('.day'); if (b) { selected = b.dataset.k; renderCal(); } });
@@ -908,7 +888,7 @@ body{background:#E5E2DA;background-image:linear-gradient(rgba(48,56,49,.035) 1px
     const text = $('#agendaText').value.trim(); if (!text) return;
     let time = $('#agendaTime').value.trim().replace('.', ':');
     time = /^\d{1,2}:\d{2}$/.test(time) ? time.padStart(5, '0') : '';
-    (agenda[selected] ||= []).push({ id: Date.now(), time, text });
+    (agenda[selected] ||= []).push({ id: Date.now(), time, text, kind: $('#agendaKind').value });
     $('#agendaText').value = ''; $('#agendaTime').value = ''; save('agenda', agenda); renderCal();
   }
   $('#agendaBtn').onclick = addAgenda;
@@ -958,82 +938,31 @@ body{background:#E5E2DA;background-image:linear-gradient(rgba(48,56,49,.035) 1px
   $('#tReset').onclick = () => setMode(mode);
   $('#tSkip').onclick = () => setMode(mode === 'fokus' ? 'rehat' : 'fokus');
 
-  // ---------- progress jar ----------
-  const SLOTS = [[30,104],[50,106],[68,102],[40,92],[60,90],[26,84],[76,86],[48,78],[34,70],[64,72],[22,62],[74,62],[50,62],[38,52],[62,50],[48,40]];
-  let shownItems = 0;
+  // ---------- activity summary ----------
   function renderStats() {
-    const done = todos.filter(t => t.done).length;
-    $('#pSess').textContent = stats.sessions; $('#pMin').textContent = stats.minutes; $('#pTask').textContent = done;
-    const items = [...Array(stats.sessions).fill('star'), ...Array(done).fill('heart')].slice(0, SLOTS.length);
-    $('#jar').innerHTML = items.map((t, i) => {
-      const [x, y] = SLOTS[i], cls = i >= shownItems ? 'drop' : '';
-      return t === 'star'
-        ? `<text class="${cls}" x="${x}" y="${y}" font-size="16" text-anchor="middle" fill="#FFD25E" stroke="#303831" stroke-width=".8">★</text>`
-        : `<text class="${cls}" x="${x}" y="${y}" font-size="15" text-anchor="middle" fill="#798958" stroke="#303831" stroke-width=".8">✓</text>`;
-    }).join('');
-    shownItems = items.length;
+    $('#pSess').textContent = stats.sessions;
+    $('#pMin').textContent = stats.minutes;
+    $('#pTask').textContent = todos.filter(t => t.done).length;
   }
-
-
-  // ---------- flower pot ----------
-  const WILT_MS = 8 * 3600 * 1000; // dry in 8 hours, starts drooping after ~4 hours
-  let plant = load('plant', { watered: Date.now(), times: 0 });
-  const FLOWERS = [
-    { bx: 152, top: [112, 70], droop: [92, 140], dir: -1, leaf: 0.55 },
-    { bx: 170, top: [172, 44], droop: [196, 128], dir: 1, leaf: 0.45 },
-    { bx: 188, top: [226, 82], droop: [250, 150], dir: 1, leaf: 0.6 }
-  ];
-  const lerp = (a, b, t) => a + (b - a) * t;
-  const mix = (c1, c2, t) => '#' + [1, 3, 5].map(i => Math.round(lerp(parseInt(c1.substr(i, 2), 16), parseInt(c2.substr(i, 2), 16), t)).toString(16).padStart(2, '0')).join('');
-  const hydNow = () => Math.max(0, 1 - (Date.now() - plant.watered) / WILT_MS);
-  const wiltOf = h => Math.min(1, Math.max(0, (0.5 - h) / 0.5));
-  function drawPlant(wOverride) {
-    const hyd = hydNow();
-    const w = wOverride ?? wiltOf(hyd);
-    const petal = mix('#9DAA85', '#C8A79A', w), petal2 = mix('#D8BE83', '#CDB59A', w), core = mix('#FFD25E', '#B9965E', w), leafC = mix('#8FD19E', '#B8B48A', w);
-    $('#flowers').innerHTML = FLOWERS.map((f, i) => {
-      const tx = lerp(f.top[0], f.droop[0], w), ty = lerp(f.top[1], f.droop[1], w);
-      const cx = lerp((f.bx + f.top[0]) / 2, f.bx + f.dir * 10, w), cy = lerp(120, ty - 40, w);
-      const rot = f.dir * w * 115;
-      const lx = lerp(f.bx, cx, f.leaf), ly = lerp(176, cy, f.leaf);
-      const pc = i === 1 ? petal2 : petal;
-      let petals = '';
-      for (let k = 0; k < 6; k++) petals += `<ellipse cx="0" cy="-15" rx="8" ry="${lerp(13, 10, w)}" transform="rotate(${k * 60})" fill="${pc}"/>`;
-      return `<g class="fl" style="--amp:${(1 - w) * (i === 1 ? 3 : -3)}">
-        <path d="M${f.bx} 176 Q ${cx} ${cy} ${tx} ${ty}" fill="none" stroke="#5FA572" stroke-width="5"/>
-        <ellipse cx="${lx + f.dir * -12}" cy="${ly}" rx="14" ry="6" transform="rotate(${-f.dir * (30 + 25 * w)} ${lx} ${ly})" fill="${leafC}"/>
-        <g transform="translate(${tx} ${ty}) rotate(${rot})">${petals}<circle r="8" fill="${core}"/></g>
-      </g>`;
-    }).join('');
-    const n = Math.ceil(hyd * 5);
-    $('#dropsTxt').textContent = '💧'.repeat(n) + '·'.repeat(5 - n);
-    $('#plantMsg').textContent = hyd > 0.5 ? 'segar ' : hyd > 0.2 ? 'mulai haus...' : 'layu, siram aku!';
-    $('#plantBox').classList.toggle('thirsty', hyd <= 0.5);
+  const monthKey = () => iso(new Date()).slice(0, 7);
+  let hobbyMonth = '';
+  function renderHobbies() {
+    hobbyMonth = monthKey();
+    const values = load('hobbies:' + hobbyMonth, {});
+    $('#hobbyMonth').textContent = BULAN[new Date().getMonth()] + ' ' + new Date().getFullYear();
+    ['rideKm','gamesDone','placesSeen'].forEach(id => $('#' + id).value = values[id] ?? '');
   }
-  let pouring = false;
-  $('#can').addEventListener('click', () => {
-    if (pouring) return; pouring = true;
-    const can = $('#can'); can.classList.add('pouring');
-    let n = 0;
-    const iv = setInterval(() => {
-      const d = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
-      d.setAttribute('cx', 142 + Math.random() * 18); d.setAttribute('cy', 112 + Math.random() * 6);
-      d.setAttribute('rx', 3); d.setAttribute('ry', 5); d.setAttribute('fill', '#8EC5F0'); d.setAttribute('stroke-width', 1.5);
-      d.setAttribute('class', 'dropw'); $('#drops').appendChild(d); setTimeout(() => d.remove(), 800);
-      if (++n > 14) clearInterval(iv);
-    }, 90);
-    const w0 = wiltOf(hydNow());
-    setTimeout(() => {
-      plant = { watered: Date.now(), times: (plant.times || 0) + 1 }; save('plant', plant);
-      can.classList.remove('pouring');
-      const t0 = performance.now();
-      const rise = now => { const t = Math.min(1, (now - t0) / 1200), e = 1 - Math.pow(1 - t, 3);
-        drawPlant(w0 * (1 - e)); if (t < 1) requestAnimationFrame(rise); else { drawPlant(); pouring = false; } };
-      requestAnimationFrame(rise);
-      showSay('bunganya seger lagi ', 2500);
-    }, 1500);
-  });
-  drawPlant(); setInterval(drawPlant, 30000);
+  ['rideKm','gamesDone','placesSeen'].forEach(id => $('#' + id).addEventListener('change', e => {
+    if (hobbyMonth !== monthKey()) { renderHobbies(); return; }
+    const values = load('hobbies:' + hobbyMonth, {});
+    let n = Math.max(0, Math.min(Number(e.target.max), Number(e.target.value) || 0));
+    if (id !== 'rideKm') n = Math.floor(n);
+    e.target.value = n; values[id] = n; save('hobbies:' + hobbyMonth, values);
+  }));
+  renderHobbies();
+  setInterval(() => { if (hobbyMonth !== monthKey()) renderHobbies(); }, 30000);
+  $('#mapDestination').value = load('mapDestination', '');
+  $('#mapDestination').addEventListener('input', e => save('mapDestination', e.target.value));
 
   renderTodos(); renderStickies(); renderShelf(); renderCal(); showTime(); renderStats(); tick();
 })();
