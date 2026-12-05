@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kamar Pastel</title>
+<title>Livewall — Ruang Kerja</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --wall:#DCD5F4; --wallDot:#C9C0EC; --ink:#4A3B5C; --paper:#FFFBF4;
-  --pink:#F6A9BC; --pinkSoft:#FBD3DD; --butter:#FFE3A1; --mint:#BFE6D2; --sky:#B5D8F5; --peach:#F9CBA7; --lilac:#C7B5EE;
-  --round:'Fredoka', 'Arial Rounded MT Bold', 'Helvetica Neue', Arial, sans-serif;
-  --sans:'Nunito', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
-  --hand:'Patrick Hand', 'Chalkboard SE', 'Comic Sans MS', cursive;
+  --wall:#E5E2DA; --wallDot:#D5D1C7; --ink:#303831; --paper:#F7F4EB;
+  --pink:#9DAA85; --pinkSoft:#D9DFC9; --butter:#D8BE83; --mint:#B7C4A7; --sky:#A9BDC0; --peach:#BB9670; --lilac:#A7ADA0;
+  --round:'Space Grotesk', 'Arial Rounded MT Bold', 'Helvetica Neue', Arial, sans-serif;
+  --sans:'DM Sans', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
+  --hand:'DM Sans', 'Chalkboard SE', 'Comic Sans MS', cursive;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;overflow:hidden}
@@ -30,7 +30,7 @@ body{
 button{font-family:inherit;cursor:pointer;color:inherit;background:none;border:none}
 input,textarea{font-family:inherit;color:inherit}
 :focus-visible{outline:3px dashed var(--ink);outline-offset:2px}
-.del{opacity:0;font-size:18px;font-weight:800;color:#D9627E;padding:0 4px}
+.del{opacity:0;font-size:18px;font-weight:800;color:#785A39;padding:0 4px}
 li:hover .del,.sticky:hover .del,.agendaRow:hover .del{opacity:1}
 
 /* flower pot */
@@ -65,7 +65,7 @@ li:hover .del,.sticky:hover .del,.agendaRow:hover .del{opacity:1}
 
 /* bookshelf */
 #shelf{left:480px;top:330px;width:560px;height:430px;background:var(--peach);border-radius:16px 16px 8px 8px;padding:14px 18px 22px}
-.row{position:relative;height:186px;display:flex;align-items:flex-end;gap:4px;padding:0 4px;border-bottom:14px solid #EFAF85;background:#F3B994;border-radius:8px 8px 0 0;box-shadow:inset 0 8px 0 rgba(74,59,92,.12)}
+.row{position:relative;height:186px;display:flex;align-items:flex-end;gap:4px;padding:0 4px;border-bottom:14px solid #987754;background:#B38E66;border-radius:8px 8px 0 0;box-shadow:inset 0 8px 0 rgba(74,59,92,.12)}
 .row + .row{margin-top:14px}
 .row::after{content:"";position:absolute;left:-4px;right:-4px;bottom:-17px;height:3px;background:var(--ink)}
 .book{position:relative;flex:none;border:3px solid var(--ink);border-radius:5px 5px 2px 2px;cursor:grab;touch-action:none;
@@ -77,7 +77,7 @@ li:hover .del,.sticky:hover .del,.agendaRow:hover .del{opacity:1}
 .book.ghosted{opacity:.25}
 #dragBook{position:absolute;z-index:80;pointer-events:none;transform:rotate(-6deg);box-shadow:0 14px 0 rgba(74,59,92,.25)}
 .shelfLabel{position:absolute;left:18px;bottom:-34px;font-size:12px;font-weight:800;opacity:.6}
-.row.full{box-shadow:inset 0 0 0 3px #D9627E}
+.row.full{box-shadow:inset 0 0 0 3px #785A39}
 
 #pageInfo{position:absolute;left:0;right:0;bottom:1px;text-align:center;font-size:12px;font-weight:800;opacity:.65}
 .pgBtn{top:510px;width:40px;height:40px;border-radius:50%;background:var(--paper);font-size:22px;font-weight:800;line-height:1;box-shadow:0 3px 0 var(--ink);transition:transform .15s, background .15s}
@@ -98,7 +98,7 @@ li:hover .del,.sticky:hover .del,.agendaRow:hover .del{opacity:1}
 #archive.open{display:flex}
 #archPanel{width:560px;max-height:600px;overflow-y:auto;background:var(--paper);border-radius:22px;padding:20px 24px;box-shadow:0 8px 0 var(--ink);animation:openBook .3s cubic-bezier(.3,1.3,.5,1)}
 #archPanel h3{font-family:var(--round);font-weight:700;font-size:26px}
-.archRow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:2px dotted #E4D8EE}
+.archRow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:2px dotted #D5D7CD}
 .archSpine{width:16px;height:40px;border:3px solid var(--ink);border-radius:3px;flex:none}
 .archTitle{flex:1;font-family:var(--round);font-weight:600;font-size:17px}
 .archRow .chip{height:32px;padding:0 12px;font-size:13px}
@@ -136,12 +136,12 @@ li:hover .del,.sticky:hover .del,.agendaRow:hover .del{opacity:1}
 #todo h2{font-family:var(--round);font-weight:700;font-size:30px;padding:16px 22px 0}
 #todoCount{font-size:13px;font-weight:700;opacity:.6;padding:0 22px 10px}
 #todoList{list-style:none;flex:1;overflow-y:auto;padding:0 20px}
-#todoList li{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:2px dotted #E4D8EE;font-size:16px;font-weight:700}
+#todoList li{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:2px dotted #D5D7CD;font-size:16px;font-weight:700}
 .box{width:24px;height:24px;border:3px solid var(--ink);border-radius:8px;flex:none;background:#fff;font-size:13px;line-height:1}
 .box.on{background:var(--pink)}
-.box.on::after{content:"♥";color:#fff}
+.box.on::after{content:"✓";color:#fff}
 #todoList span{flex:1;word-break:break-word}
-#todoList li.done span{text-decoration:line-through;text-decoration-color:#D9627E;opacity:.55}
+#todoList li.done span{text-decoration:line-through;text-decoration-color:#785A39;opacity:.55}
 .addRow{display:flex;gap:8px;padding:14px 16px 16px}
 .addRow input{flex:1;min-width:0;height:40px;border:3px solid var(--ink);border-radius:20px;padding:0 14px;font-weight:700;font-size:14px;background:#fff}
 .plus{width:40px;height:40px;flex:none;border:3px solid var(--ink);border-radius:50%;background:var(--mint);font-size:22px;font-weight:800;line-height:1}
@@ -163,12 +163,12 @@ li:hover .del,.sticky:hover .del,.agendaRow:hover .del{opacity:1}
 .dow{text-align:center;font-size:12px;font-weight:800;opacity:.5;padding-bottom:4px}
 .day{height:30px;font-family:var(--round);font-weight:600;font-size:15px;position:relative}
 .day.other{opacity:.25}
-.day.sel{color:#D9627E;text-decoration:underline;text-decoration-thickness:2px}
+.day.sel{color:#785A39;text-decoration:underline;text-decoration-thickness:2px}
 .day.today{color:#fff}
-.day.today::before{content:"♥";position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);font-size:38px;color:#F07C98;z-index:-1;-webkit-text-stroke:2px var(--ink)}
+.day.today::before{content:"✓";position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);font-size:38px;color:#798958;z-index:-1;-webkit-text-stroke:2px var(--ink)}
 .day{z-index:0}
 .day.has::after{content:"";position:absolute;bottom:1px;left:50%;margin-left:-3px;width:6px;height:6px;border-radius:50%;background:#7BC4A0;border:1px solid var(--ink)}
-#agenda{flex:1;border-top:3px dotted #E4D8EE;margin-top:6px;padding-top:6px;display:flex;flex-direction:column;min-height:0}
+#agenda{flex:1;border-top:3px dotted #D5D7CD;margin-top:6px;padding-top:6px;display:flex;flex-direction:column;min-height:0}
 #agendaTitle{font-family:var(--round);font-weight:600;font-size:16px}
 #agendaList{flex:1;overflow-y:auto}
 .agendaRow{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:700;padding:2px 0}
@@ -218,7 +218,7 @@ li:hover .del,.sticky:hover .del,.agendaRow:hover .del{opacity:1}
 #bookBar .chip{height:40px}
 #pages{display:flex;height:calc(100% - 56px - 48px);position:relative}
 .page{flex:1;background:var(--paper);border:3px solid var(--ink);padding:22px 26px 16px;position:relative;
-  background-image:repeating-linear-gradient(180deg, transparent 0 31px, #E7DDF0 31px 33px);background-position:0 20px}
+  background-image:repeating-linear-gradient(180deg, transparent 0 31px, #D8DCD0 31px 33px);background-position:0 20px}
 .page.left{border-radius:12px 0 0 12px;border-right-width:1.5px;box-shadow:inset -18px 0 20px -18px rgba(74,59,92,.4)}
 .page.right{border-radius:0 12px 12px 0;border-left-width:1.5px;box-shadow:inset 18px 0 20px -18px rgba(74,59,92,.4)}
 .page textarea{width:100%;height:100%;border:none;background:transparent;resize:none;outline:none;font-family:var(--hand);font-size:22px;line-height:33px;user-select:text;-webkit-user-select:text}
@@ -233,6 +233,42 @@ li:hover .del,.sticky:hover .del,.agendaRow:hover .del{opacity:1}
 #bookNav .ctl{width:52px}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Livewall: neutral workspace */
+:root{--round:'Space Grotesk',Arial,sans-serif;--sans:'DM Sans',Arial,sans-serif;--hand:'DM Sans',Arial,sans-serif}
+body{background:#E5E2DA;background-image:linear-gradient(rgba(48,56,49,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(48,56,49,.035) 1px,transparent 1px);background-size:40px 40px}
+#stage::before{content:'LIVEWALL / RUANG KERJA';position:absolute;left:100px;top:16px;font:600 12px var(--round);letter-spacing:3px;color:#596453}
+#stage::after{content:'CATAT • RENCANAKAN • SELESAIKAN';position:absolute;left:100px;bottom:36px;font:500 12px var(--round);letter-spacing:2px;color:#67705F}
+.ol{border-width:2px}.pop{box-shadow:0 5px 15px rgba(48,56,49,.09)}
+#todo,#cal,#timer,#prog,#quote,#archPanel,#bookOpen{border-radius:8px}
+#todo .spiral{background:#303831;border-radius:6px 6px 0 0;height:25px}
+#todo .spiral::before{display:none}
+#todo h2{font-size:27px}#calMonth{font-size:27px}
+#quote{background:#303831;color:#F7F4EB;border-color:#303831;padding:20px 26px}
+#quote::before,#quote::after{display:none}
+#quoteText{font:500 24px/1.35 var(--round);text-align:left}
+#quoteHint{text-align:left;letter-spacing:1px;text-transform:uppercase;font-size:10px;margin-top:12px}
+#shelf{border-radius:5px;background:#BB9670;box-shadow:0 8px 22px #30383118}
+.row{border-radius:2px;background:#B38E66;border-bottom-color:#987754}
+.book{border-width:2px;border-radius:3px 3px 0 0}.book span{font-size:13px}
+.chip,.ctl,.nav,.plus,.pgBtn{border-width:2px;border-radius:5px;box-shadow:0 2px 0 #30383130}
+#addBook{background:#303831;color:#F7F4EB}#addSticky{background:#D9DFC9}
+.addRow input,#agendaAdd input,#bookTitle{border-width:2px;border-radius:5px}
+.box{border-width:2px;border-radius:3px}.box.on{background:#798958}.box.on::after{content:'✓'}
+.sticky{border-width:1px;border-radius:2px;box-shadow:2px 5px 10px #30383120;padding-top:20px}
+.sticky .pin{width:25px;height:8px;border:0;border-radius:1px;margin-left:-12px;top:-4px;background:#30383180!important}
+.sticky textarea{font-size:17px;line-height:1.4}
+#modes button{border-width:1px;border-radius:4px}#modes button.on{background:#303831;color:#F7F4EB}
+#tTime{font-size:50px;font-variant-numeric:tabular-nums}#tomato.running svg{animation:none}
+#prog h3{font-size:22px}#prog p{font-size:12px}
+#clock{border-width:3px;box-shadow:0 4px 12px #30383115,inset 0 0 0 8px #D9DFC9}
+#plantBox{filter:saturate(.65)}#potFace{display:none}
+#catWrap{filter:saturate(.2)}#cat circle[opacity=".8"]{display:none}
+.day.today::before{content:'';width:27px;height:27px;background:#596B46;border-radius:4px;-webkit-text-stroke:0}
+.del{color:#785A39}.day.sel{color:#596B46}
+.page{border-width:2px}.page textarea{font-size:18px}.page.left,.page.right{border-radius:3px}
+#archPanel h3{font-size:24px}
+
 </style>
 </head>
 <body>
@@ -241,27 +277,27 @@ li:hover .del,.sticky:hover .del,.agendaRow:hover .del{opacity:1}
   <!-- flower pot that wilts and can be watered -->
   <div id="plantBox" class="abs">
     <svg id="plantSvg" viewBox="0 0 340 280" aria-hidden="true">
-      <g stroke="#4A3B5C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <g stroke="#303831" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
         <g id="flowers"></g>
         <!-- pot -->
-        <path d="M112 184 H 228 L 214 252 H 126 Z" fill="#F6A9BC"/>
-        <rect x="104" y="170" width="132" height="22" rx="8" fill="#FBD3DD"/>
+        <path d="M112 184 H 228 L 214 252 H 126 Z" fill="#9DAA85"/>
+        <rect x="104" y="170" width="132" height="22" rx="8" fill="#D9DFC9"/>
         <ellipse cx="170" cy="172" rx="58" ry="5" fill="#8A6A5A" stroke="none"/>
         <g id="potFace">
           <g class="happy"><path d="M150 214 q 4 -5 8 0" fill="none"/><path d="M182 214 q 4 -5 8 0" fill="none"/><path d="M164 224 q 6 6 12 0" fill="none"/></g>
-          <g class="sad"><circle cx="154" cy="214" r="2.5" fill="#4A3B5C" stroke="none"/><circle cx="186" cy="214" r="2.5" fill="#4A3B5C" stroke="none"/><path d="M164 228 q 6 -6 12 0" fill="none"/><path d="M194 218 q 2 6 -2 8" fill="#B5D8F5" stroke-width="2"/></g>
-          <circle cx="142" cy="222" r="5" fill="#FBD3DD" stroke="none"/><circle cx="198" cy="222" r="5" fill="#FBD3DD" stroke="none"/>
+          <g class="sad"><circle cx="154" cy="214" r="2.5" fill="#303831" stroke="none"/><circle cx="186" cy="214" r="2.5" fill="#303831" stroke="none"/><path d="M164 228 q 6 -6 12 0" fill="none"/><path d="M194 218 q 2 6 -2 8" fill="#A9BDC0" stroke-width="2"/></g>
+          <circle cx="142" cy="222" r="5" fill="#D9DFC9" stroke="none"/><circle cx="198" cy="222" r="5" fill="#D9DFC9" stroke="none"/>
         </g>
         <!-- shelf -->
-        <rect x="30" y="252" width="290" height="14" rx="6" fill="#F9CBA7"/>
+        <rect x="30" y="252" width="290" height="14" rx="6" fill="#BB9670"/>
         <!-- watering can -->
         <g id="can" role="button" aria-label="siram bunga">
           <path d="M262 206 C 262 186, 306 186, 306 206" fill="none" stroke-width="6"/>
-          <path d="M262 206 C 262 186, 306 186, 306 206" fill="none" stroke="#BFE6D2" stroke-width="2"/>
-          <rect x="256" y="204" width="56" height="48" rx="10" fill="#BFE6D2"/>
-          <path d="M258 220 L 226 196 L 222 200 L 256 232 Z" fill="#BFE6D2"/>
-          <rect x="216" y="190" width="12" height="16" rx="3" transform="rotate(-38 222 198)" fill="#B5D8F5"/>
-          <circle cx="284" cy="228" r="7" fill="#F6A9BC"/>
+          <path d="M262 206 C 262 186, 306 186, 306 206" fill="none" stroke="#B7C4A7" stroke-width="2"/>
+          <rect x="256" y="204" width="56" height="48" rx="10" fill="#B7C4A7"/>
+          <path d="M258 220 L 226 196 L 222 200 L 256 232 Z" fill="#B7C4A7"/>
+          <rect x="216" y="190" width="12" height="16" rx="3" transform="rotate(-38 222 198)" fill="#A9BDC0"/>
+          <circle cx="284" cy="228" r="7" fill="#9DAA85"/>
         </g>
         <g id="drops"></g>
       </g>
@@ -273,10 +309,10 @@ li:hover .del,.sticky:hover .del,.agendaRow:hover .del{opacity:1}
   <div id="clock" class="abs">
     <svg viewBox="0 0 174 174" aria-hidden="true">
       <g id="marks"></g>
-      <line id="hHand" x1="87" y1="87" x2="87" y2="52" stroke="#4A3B5C" stroke-width="7" stroke-linecap="round"/>
-      <line id="mHand" x1="87" y1="87" x2="87" y2="32" stroke="#4A3B5C" stroke-width="5" stroke-linecap="round"/>
-      <line id="sHand" x1="87" y1="98" x2="87" y2="28" stroke="#F07C98" stroke-width="2.5" stroke-linecap="round"/>
-      <circle cx="87" cy="87" r="7" fill="#F6A9BC" stroke="#4A3B5C" stroke-width="3"/>
+      <line id="hHand" x1="87" y1="87" x2="87" y2="52" stroke="#303831" stroke-width="7" stroke-linecap="round"/>
+      <line id="mHand" x1="87" y1="87" x2="87" y2="32" stroke="#303831" stroke-width="5" stroke-linecap="round"/>
+      <line id="sHand" x1="87" y1="98" x2="87" y2="28" stroke="#798958" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="87" cy="87" r="7" fill="#9DAA85" stroke="#303831" stroke-width="3"/>
     </svg>
     <div id="dateTxt"></div>
   </div>
@@ -292,7 +328,7 @@ li:hover .del,.sticky:hover .del,.agendaRow:hover .del{opacity:1}
     <div id="cat" class="walking" role="button" aria-label="kucing">
       <div id="catSay">meow</div>
       <svg viewBox="0 0 96 72">
-        <g stroke="#4A3B5C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <g stroke="#303831" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
           <path class="tail" d="M20 44 C 6 40, 2 22, 12 14" fill="none" stroke-width="7"/>
           <path class="tail" d="M20 44 C 6 40, 2 22, 12 14" fill="none" stroke="#FFF4E6" stroke-width="2"/>
           <rect class="leg legA" x="24" y="50" width="9" height="18" rx="4" fill="#FFF4E6"/>
@@ -304,11 +340,11 @@ li:hover .del,.sticky:hover .del,.agendaRow:hover .del{opacity:1}
             <path d="M40 31 C 44 40, 52 40, 56 31" fill="#F9B97A" stroke="none"/>
             <path d="M66 14 L 64 2 L 74 10 L 82 2 L 84 14" fill="#FFF4E6"/>
             <circle cx="76" cy="26" r="16" fill="#FFF4E6"/>
-            <path d="M66 12 L 66 6 L 72 11" fill="#F6A9BC" stroke="none"/>
-            <g class="eyesOpen" fill="#4A3B5C" stroke="none"><circle cx="71" cy="25" r="2.6"/><circle cx="83" cy="25" r="2.6"/></g>
+            <path d="M66 12 L 66 6 L 72 11" fill="#9DAA85" stroke="none"/>
+            <g class="eyesOpen" fill="#303831" stroke="none"><circle cx="71" cy="25" r="2.6"/><circle cx="83" cy="25" r="2.6"/></g>
             <g class="eyesClosed" fill="none"><path d="M68 26 q 3 2 6 0"/><path d="M80 26 q 3 2 6 0"/></g>
             <path d="M75 30 q 2 2 4 0" fill="none" stroke-width="2"/>
-            <circle cx="66" cy="31" r="3" fill="#F6A9BC" stroke="none" opacity=".8"/><circle cx="88" cy="31" r="3" fill="#F6A9BC" stroke="none" opacity=".8"/>
+            <circle cx="66" cy="31" r="3" fill="#9DAA85" stroke="none" opacity=".8"/><circle cx="88" cy="31" r="3" fill="#9DAA85" stroke="none" opacity=".8"/>
           </g>
         </g>
       </svg>
@@ -328,23 +364,23 @@ li:hover .del,.sticky:hover .del,.agendaRow:hover .del{opacity:1}
   <button id="box" class="abs" aria-label="kardus arsip buku">
     <svg width="116" height="82" viewBox="0 0 116 82" aria-hidden="true">
       <g id="boxPeek"></g>
-      <g stroke="#4A3B5C" stroke-width="3" stroke-linejoin="round">
+      <g stroke="#303831" stroke-width="3" stroke-linejoin="round">
         <path d="M8 26 L 2 14 L 34 14 L 40 26 Z" fill="#E9B88A"/>
         <path d="M108 26 L 114 14 L 82 14 L 76 26 Z" fill="#E9B88A"/>
         <rect x="8" y="26" width="100" height="54" rx="4" fill="#F2C99D"/>
-        <path d="M44 26 v 14 h 28 v -14" fill="#FFFBF4"/>
+        <path d="M44 26 v 14 h 28 v -14" fill="#F7F4EB"/>
       </g>
-      <text x="58" y="66" text-anchor="middle" font-family="Fredoka, Arial Rounded MT Bold, sans-serif" font-weight="600" font-size="14" fill="#4A3B5C">arsip</text>
+      <text x="58" y="66" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-weight="600" font-size="14" fill="#303831">arsip</text>
     </svg>
     <span id="boxCount"></span>
   </button>
   <button id="addBook" class="abs chip ol">+ buku</button>
-  <button id="addSticky" class="abs chip ol">+ sticky</button>
+  <button id="addSticky" class="abs chip ol">+ catatan</button>
 
   <!-- todo -->
-  <section id="todo" class="abs ol pop" aria-label="to-do hari ini">
+  <section id="todo" class="abs ol pop" aria-label="tugas hari ini">
     <div class="spiral"></div>
-    <h2>to-do hari ini</h2>
+    <h2>tugas hari ini</h2>
     <div id="todoCount"></div>
     <ul id="todoList"></ul>
     <div class="addRow">
@@ -376,19 +412,7 @@ li:hover .del,.sticky:hover .del,.agendaRow:hover .del{opacity:1}
 
   <!-- tomato timer -->
   <section id="timer" class="abs ol pop" aria-label="timer fokus">
-    <div id="tomato" data-face="sleep">
-      <svg viewBox="0 0 130 130" aria-hidden="true">
-        <g stroke="#4A3B5C" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
-          <ellipse cx="65" cy="74" rx="52" ry="46" fill="#F7837F"/>
-          <path d="M65 30 L 52 18 L 62 26 L 58 10 L 68 25 L 80 14 L 72 30 L 88 28 L 70 36 L 50 34 Z" fill="#8FD19E"/>
-          <path d="M66 22 C 66 14, 70 8, 76 6" fill="none"/>
-          <ellipse cx="40" cy="58" rx="9" ry="5" fill="#fff" stroke="none" opacity=".5"/>
-          <g class="face sleep" fill="none"><path d="M44 74 q 6 5 12 0"/><path d="M74 74 q 6 5 12 0"/><path d="M60 88 q 5 3 10 0"/></g>
-          <g class="face focus"><circle cx="50" cy="74" r="4" fill="#4A3B5C" stroke="none"/><circle cx="80" cy="74" r="4" fill="#4A3B5C" stroke="none"/><path d="M58 88 h 14" fill="none"/></g>
-          <g class="face happy" fill="none"><path d="M44 77 q 6 -7 12 0"/><path d="M74 77 q 6 -7 12 0"/><path d="M57 86 q 8 9 16 0" fill="#fff"/></g>
-          <circle cx="38" cy="84" r="5" fill="#FBD3DD" stroke="none"/><circle cx="92" cy="84" r="5" fill="#FBD3DD" stroke="none"/>
-        </g>
-      </svg>
+    <div id="tomato" data-face="sleep"><svg viewBox="0 0 130 130" aria-hidden="true"><rect x="21" y="14" width="88" height="104" rx="10" fill="#303831"/><rect x="52" y="5" width="26" height="14" rx="3" fill="#BB9670"/><circle cx="65" cy="65" r="34" fill="#F7F4EB" stroke="#9DAA85" stroke-width="4"/><path d="M65 39v27l17 11" fill="none" stroke="#303831" stroke-width="4" stroke-linecap="round"/><circle cx="65" cy="65" r="4" fill="#BB9670"/><path d="M47 107h36" stroke="#9DAA85" stroke-width="3"/></svg>
     </div>
     <div id="tRight">
       <div id="modes">
@@ -408,16 +432,16 @@ li:hover .del,.sticky:hover .del,.agendaRow:hover .del{opacity:1}
   <!-- progress jar -->
   <section id="prog" class="abs ol pop" aria-label="progress hari ini">
     <svg width="96" height="124" viewBox="0 0 96 124" aria-hidden="true">
-      <rect x="22" y="4" width="52" height="14" rx="5" fill="#F6A9BC" stroke="#4A3B5C" stroke-width="3"/>
-      <path d="M26 18 h44 v8 c 14 6 20 16 20 32 v 50 c 0 8 -6 12 -14 12 h -56 c -8 0 -14 -4 -14 -12 v -50 c 0 -16 6 -26 20 -32 z" fill="rgba(255,255,255,.55)" stroke="#4A3B5C" stroke-width="3"/>
+      <rect x="22" y="4" width="52" height="14" rx="5" fill="#9DAA85" stroke="#303831" stroke-width="3"/>
+      <path d="M26 18 h44 v8 c 14 6 20 16 20 32 v 50 c 0 8 -6 12 -14 12 h -56 c -8 0 -14 -4 -14 -12 v -50 c 0 -16 6 -26 20 -32 z" fill="rgba(255,255,255,.55)" stroke="#303831" stroke-width="3"/>
       <g id="jar"></g>
       <path d="M18 52 v 40" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
     </svg>
     <div>
-      <h3>toples hari ini</h3>
-      <p>tiap sesi fokus menambah bintang, tiap tugas selesai menambah hati.</p>
-      <div class="stat">⭐ <b id="pSess">0</b> sesi, <b id="pMin">0</b> menit</div>
-      <div class="stat">💗 <b id="pTask">0</b> tugas selesai</div>
+      <h3>progres hari ini</h3>
+      <p>tiap sesi fokus menambah bintang, tiap tugas selesai menambah tanda selesai.</p>
+      <div class="stat">◈ <b id="pSess">0</b> sesi, <b id="pMin">0</b> menit</div>
+      <div class="stat">✓ <b id="pTask">0</b> tugas selesai</div>
     </div>
   </section>
 
@@ -425,7 +449,7 @@ li:hover .del,.sticky:hover .del,.agendaRow:hover .del{opacity:1}
   <div id="archive" role="dialog" aria-label="buku arsip">
     <div id="archPanel" class="ol">
       <div style="display:flex;align-items:center;margin-bottom:10px">
-        <h3 style="flex:1">kardus arsip 📦</h3>
+        <h3 style="flex:1">arsip catatan</h3>
         <button class="chip ol" id="archClose">tutup ✕</button>
       </div>
       <div id="archList"></div>
@@ -490,8 +514,8 @@ li:hover .del,.sticky:hover .del,.agendaRow:hover .del{opacity:1}
   for (let i = 0; i < 12; i++) {
     const a = i * 30 * Math.PI / 180;
     marks += i % 3 === 0
-      ? `<circle cx="${87 + 66 * Math.sin(a)}" cy="${87 - 66 * Math.cos(a)}" r="5" fill="#F6A9BC" stroke="#4A3B5C" stroke-width="2.5"/>`
-      : `<circle cx="${87 + 66 * Math.sin(a)}" cy="${87 - 66 * Math.cos(a)}" r="2.5" fill="#4A3B5C"/>`;
+      ? `<circle cx="${87 + 66 * Math.sin(a)}" cy="${87 - 66 * Math.cos(a)}" r="5" fill="#9DAA85" stroke="#303831" stroke-width="2.5"/>`
+      : `<circle cx="${87 + 66 * Math.sin(a)}" cy="${87 - 66 * Math.cos(a)}" r="2.5" fill="#303831"/>`;
   }
   $('#marks').innerHTML = marks;
   function tick() {
@@ -503,11 +527,11 @@ li:hover .del,.sticky:hover .del,.agendaRow:hover .del{opacity:1}
     $('#clock').setAttribute('aria-label', `jam ${pad(d.getHours())}:${pad(m)}`);
     checkNewDay();
   }
-  tick(); setInterval(tick, 1000);
+  setInterval(tick, 1000);
 
   // ---------- quotes ----------
   const QUOTES = [
-    'pelan-pelan juga sampai kok ♡', 'satu langkah kecil hari ini sudah cukup', 'jangan lupa minum air ya',
+    'pelan-pelan juga sampai kok ', 'satu langkah kecil hari ini sudah cukup', 'jangan lupa minum air ya',
     'istirahat itu bukan kalah', 'kamu sudah berusaha, itu keren', 'rapikan meja, rapikan pikiran',
     'hari biasa juga boleh dirayakan', 'mulai dulu, sempurna nanti', 'senyum dulu sebelum lanjut', 'tumbuh itu pelan dan diam-diam'
   ];
@@ -544,11 +568,11 @@ li:hover .del,.sticky:hover .del,.agendaRow:hover .del{opacity:1}
   let sayT;
   function showSay(t, ms = 1800) { say.textContent = t; say.classList.add('show'); clearTimeout(sayT); sayT = setTimeout(() => say.classList.remove('show'), ms); }
   cat.addEventListener('click', () => {
-    showSay(['meow!', 'purr~', 'halo ♡', 'semangat!'][Math.floor(Math.random() * 4)]);
+    showSay(['meow!', 'purr~', 'halo ', 'semangat!'][Math.floor(Math.random() * 4)]);
     if (state === 'sleep') { until = 0; }
     for (let i = 0; i < 3; i++) {
-      const h = document.createElement('div'); h.className = 'heart'; h.textContent = '♥';
-      h.style.cssText = `left:${catX + 30 + i * 14}px;top:${-10 - i * 6}px;color:#F07C98;animation-delay:${i * .15}s`;
+      const h = document.createElement('div'); h.className = 'heart'; h.textContent = '✓';
+      h.style.cssText = `left:${catX + 30 + i * 14}px;top:${-10 - i * 6}px;color:#798958;animation-delay:${i * .15}s`;
       $('#catWrap').appendChild(h); setTimeout(() => h.remove(), 1600);
     }
   });
@@ -593,9 +617,9 @@ li:hover .del,.sticky:hover .del,.agendaRow:hover .del{opacity:1}
   }
 
   // ---------- stickies ----------
-  const STICKY = [['#FFE3A1', '#F6A9BC'], ['#FBD3DD', '#B5D8F5'], ['#BFE6D2', '#FFE3A1'], ['#D9CCF5', '#BFE6D2']];
+  const STICKY = [['#D8BE83', '#9DAA85'], ['#D9DFC9', '#A9BDC0'], ['#B7C4A7', '#D8BE83'], ['#D9CCF5', '#B7C4A7']];
   let stickies = load('stickies', [
-    { id: 1, x: 500, y: 795, rot: -3, c: 0, text: 'jangan lupa istirahat ✿' },
+    { id: 1, x: 500, y: 795, rot: -3, c: 0, text: 'jangan lupa istirahat ' },
     { id: 2, x: 690, y: 805, rot: 3, c: 1, text: 'ide konten: carousel baru' }
   ]);
   const saveSt = () => save('stickies', stickies);
@@ -619,28 +643,28 @@ li:hover .del,.sticky:hover .del,.agendaRow:hover .del{opacity:1}
   };
 
   // ---------- books ----------
-  const BOOK_COLORS = ['#F6A9BC', '#B5D8F5', '#FFE3A1', '#BFE6D2', '#C7B5EE', '#F9CBA7', '#F7837F', '#FFFBF4'];
+  const BOOK_COLORS = ['#9DAA85', '#A9BDC0', '#D8BE83', '#B7C4A7', '#A7ADA0', '#BB9670', '#B18462', '#F7F4EB'];
   const ROW_W = 512, GAP = 4;
   const mk = (id, title, color, w, h, pages) => ({ id, title, color, w, h, pages });
   let library = load('library', null);
   if (!library) {
     const books = [
-      mk(1, 'panduan rak', '#FFFBF4', 46, 160, [
-        'halo! ini rak bukumu ♡\n\nsetiap buku di rak ini bisa kamu buka, baca, dan tulis sendiri.',
+      mk(1, 'panduan rak', '#F7F4EB', 46, 160, [
+        'halo! ini rak bukumu \n\nsetiap buku di rak ini bisa kamu buka, baca, dan tulis sendiri.',
         'cara pakai:\n• klik buku untuk membuka\n• tahan lalu geser buku untuk memindahkan\n• pindah ke rak bawah juga bisa',
         '• ganti judul di kolom atas\n• pilih warna sampul dengan bulatan warna\n• klik › untuk halaman berikutnya',
         'rak penuh?\n• seret buku ke panah › untuk pindah ke rak berikutnya\n• atau seret ke kardus di atas rak untuk diarsipkan',
         'klik kardus untuk melihat buku arsip, membacanya, atau mengembalikannya ke rak.\n\nsemua tulisan tersimpan otomatis. selamat menulis!'
       ]),
-      mk(2, 'jurnal', '#F6A9BC', 42, 150, ['hari ini aku merasa...', '', 'tiga hal yang aku syukuri:\n1.\n2.\n3.', '']),
-      mk(3, 'ide konten', '#B5D8F5', 38, 136, ['ide-ide:\n• carousel tips produktif\n• before-after meja kerja\n• rutinitas pagi', '']),
-      mk(4, 'catatan kelas', '#BFE6D2', 48, 154, ['materi minggu ini:', '']),
-      mk(5, 'resep', '#FFE3A1', 36, 126, ['resep favorit:\n\n', '']),
-      mk(6, 'wishlist', '#C7B5EE', 40, 140, ['barang yang pengen dibeli:\n• \n• ', '']),
-      mk(7, 'kutipan', '#F9CBA7', 34, 148, ['kalimat yang aku suka:', '']),
-      mk(8, 'rencana 2027', '#F7837F', 46, 158, ['tahun depan aku mau...', '']),
-      mk(9, 'mimpi', '#B5D8F5', 38, 130, ['', '']),
-      mk(10, 'buku kosong', '#FBD3DD', 42, 144, ['', ''])
+      mk(2, 'jurnal', '#9DAA85', 42, 150, ['hari ini aku merasa...', '', 'tiga hal yang aku syukuri:\n1.\n2.\n3.', '']),
+      mk(3, 'ide konten', '#A9BDC0', 38, 136, ['ide-ide:\n• carousel tips produktif\n• before-after meja kerja\n• rutinitas pagi', '']),
+      mk(4, 'catatan kelas', '#B7C4A7', 48, 154, ['materi minggu ini:', '']),
+      mk(5, 'resep', '#D8BE83', 36, 126, ['resep favorit:\n\n', '']),
+      mk(6, 'wishlist', '#A7ADA0', 40, 140, ['barang yang pengen dibeli:\n• \n• ', '']),
+      mk(7, 'kutipan', '#BB9670', 34, 148, ['kalimat yang aku suka:', '']),
+      mk(8, 'rencana 2027', '#B18462', 46, 158, ['tahun depan aku mau...', '']),
+      mk(9, 'mimpi', '#A9BDC0', 38, 130, ['', '']),
+      mk(10, 'buku kosong', '#D9DFC9', 42, 144, ['', ''])
     ];
     library = { books, pages: [[[1, 2, 3, 4, 5], [6, 7, 8, 9, 10]]], archive: [] };
   }
@@ -772,7 +796,7 @@ li:hover .del,.sticky:hover .del,.agendaRow:hover .del{opacity:1}
     $('#boxCount').style.display = n ? 'grid' : 'none';
     $('#boxPeek').innerHTML = library.archive.slice(0, 4).map((id, i) => {
       const bk = byId(id); if (!bk) return '';
-      return `<rect x="${14 + i * 18}" y="${10 - (i % 2) * 6}" width="14" height="30" rx="2" fill="${bk.color}" stroke="#4A3B5C" stroke-width="2.5"/>`;
+      return `<rect x="${14 + i * 18}" y="${10 - (i % 2) * 6}" width="14" height="30" rx="2" fill="${bk.color}" stroke="#303831" stroke-width="2.5"/>`;
     }).join('');
     if ($('#archive').classList.contains('open')) renderArchive();
   }
@@ -925,7 +949,7 @@ li:hover .del,.sticky:hover .del,.agendaRow:hover .del{opacity:1}
     stop(); ding();
     if (mode === 'fokus') {
       checkNewDay(); stats.sessions++; stats.minutes += MODES.fokus; save('stats', stats); renderStats();
-      showSay('hebat! ♡', 3000);
+      showSay('hebat! ', 3000);
       setMode(stats.sessions % 4 === 0 ? 'rehat+' : 'rehat');
     } else setMode('fokus');
   }
@@ -944,8 +968,8 @@ li:hover .del,.sticky:hover .del,.agendaRow:hover .del{opacity:1}
     $('#jar').innerHTML = items.map((t, i) => {
       const [x, y] = SLOTS[i], cls = i >= shownItems ? 'drop' : '';
       return t === 'star'
-        ? `<text class="${cls}" x="${x}" y="${y}" font-size="16" text-anchor="middle" fill="#FFD25E" stroke="#4A3B5C" stroke-width=".8">★</text>`
-        : `<text class="${cls}" x="${x}" y="${y}" font-size="15" text-anchor="middle" fill="#F07C98" stroke="#4A3B5C" stroke-width=".8">♥</text>`;
+        ? `<text class="${cls}" x="${x}" y="${y}" font-size="16" text-anchor="middle" fill="#FFD25E" stroke="#303831" stroke-width=".8">★</text>`
+        : `<text class="${cls}" x="${x}" y="${y}" font-size="15" text-anchor="middle" fill="#798958" stroke="#303831" stroke-width=".8">✓</text>`;
     }).join('');
     shownItems = items.length;
   }
@@ -966,7 +990,7 @@ li:hover .del,.sticky:hover .del,.agendaRow:hover .del{opacity:1}
   function drawPlant(wOverride) {
     const hyd = hydNow();
     const w = wOverride ?? wiltOf(hyd);
-    const petal = mix('#F6A9BC', '#C8A79A', w), petal2 = mix('#FFE3A1', '#CDB59A', w), core = mix('#FFD25E', '#B9965E', w), leafC = mix('#8FD19E', '#B8B48A', w);
+    const petal = mix('#9DAA85', '#C8A79A', w), petal2 = mix('#D8BE83', '#CDB59A', w), core = mix('#FFD25E', '#B9965E', w), leafC = mix('#8FD19E', '#B8B48A', w);
     $('#flowers').innerHTML = FLOWERS.map((f, i) => {
       const tx = lerp(f.top[0], f.droop[0], w), ty = lerp(f.top[1], f.droop[1], w);
       const cx = lerp((f.bx + f.top[0]) / 2, f.bx + f.dir * 10, w), cy = lerp(120, ty - 40, w);
@@ -983,7 +1007,7 @@ li:hover .del,.sticky:hover .del,.agendaRow:hover .del{opacity:1}
     }).join('');
     const n = Math.ceil(hyd * 5);
     $('#dropsTxt').textContent = '💧'.repeat(n) + '·'.repeat(5 - n);
-    $('#plantMsg').textContent = hyd > 0.5 ? 'segar ✿' : hyd > 0.2 ? 'mulai haus...' : 'layu, siram aku!';
+    $('#plantMsg').textContent = hyd > 0.5 ? 'segar ' : hyd > 0.2 ? 'mulai haus...' : 'layu, siram aku!';
     $('#plantBox').classList.toggle('thirsty', hyd <= 0.5);
   }
   let pouring = false;
@@ -1006,12 +1030,12 @@ li:hover .del,.sticky:hover .del,.agendaRow:hover .del{opacity:1}
       const rise = now => { const t = Math.min(1, (now - t0) / 1200), e = 1 - Math.pow(1 - t, 3);
         drawPlant(w0 * (1 - e)); if (t < 1) requestAnimationFrame(rise); else { drawPlant(); pouring = false; } };
       requestAnimationFrame(rise);
-      showSay('bunganya seger lagi ♡', 2500);
+      showSay('bunganya seger lagi ', 2500);
     }, 1500);
   });
   drawPlant(); setInterval(drawPlant, 30000);
 
-  renderTodos(); renderStickies(); renderShelf(); renderCal(); showTime(); renderStats();
+  renderTodos(); renderStickies(); renderShelf(); renderCal(); showTime(); renderStats(); tick();
 })();
 </script>
 </body>
