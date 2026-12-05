@@ -289,12 +289,22 @@ body{background:#E5E2DA;background-image:linear-gradient(rgba(48,56,49,.035) 1px
 #agendaTime{width:59px}#agendaAdd{gap:4px}#agendaAdd input{padding:0 6px;font-size:11px}
 .activityDot{width:7px;height:7px;border-radius:50%;background:#7B8277;flex:none}.activityDot.gowes{background:#607D46}.activityDot.gaming{background:#526F9A}.activityDot.travel{background:#B47B37}
 .agendaRow span:nth-child(2){flex:initial}.agendaRow span:nth-last-child(2){flex:1}
+
+#rideDialog{margin:auto;width:min(680px,calc(100vw - 24px));max-height:90dvh;overflow:auto;border:2px solid #303831;border-radius:12px;background:#F7F4EB;color:#303831;padding:24px;font-family:var(--sans)}
+#rideDialog::backdrop{background:#20292199}
+.rideTop,.rideFilter,.rideActions{display:flex;align-items:center;justify-content:space-between;gap:12px}.rideTop{margin-bottom:22px}.rideTop h2{font:600 30px var(--round);margin-top:4px}
+.rideFields{display:grid;grid-template-columns:145px 1fr 115px;gap:12px}.rideFields label,.rideFilter label{font-size:12px;font-weight:700}
+.rideFields input,.rideFilter input{display:block;width:100%;min-width:0;margin-top:6px;padding:10px;border:1px solid #798958;border-radius:5px;background:white;font:inherit;color:#303831;user-select:text}
+.rideActions{justify-content:flex-start;margin-top:14px}#saveRide{background:#303831;color:#F7F4EB}.rideFilter{margin:24px 0 12px;padding-top:18px;border-top:1px solid #CCD2C1}
+.rideItem{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #D9DFC9}.rideItemInfo{flex:1;min-width:0}.rideItemInfo strong{display:block;overflow-wrap:anywhere}.rideItemInfo small{color:#596453}.rideItem .chip{padding:0 10px;font-size:12px;height:32px}.rideKmValue{white-space:nowrap;font-weight:700}
+#rideStatus,.rideFoot{font-size:12px;margin-top:14px;line-height:1.5;color:#596453}#rideKm{cursor:pointer}
+@media(max-width:540px){#rideDialog{padding:16px}.rideFields{grid-template-columns:1fr 1fr}.rideFields label:nth-child(2){grid-column:1/-1;grid-row:2}.rideItem{flex-wrap:wrap}.rideItemInfo{flex-basis:65%}.rideTop h2{font-size:26px}.rideFilter{align-items:end}.rideFilter strong{font-size:14px}}
 </style>
 </head>
 <body>
 <div id="stage">
 
-  <section id="bikeZone" class="abs" aria-label="sudut gowes"><div class="eyebrow">01 / RIDE OUT</div><svg viewBox="0 0 340 210" role="img" aria-label="Sepeda touring di basecamp"><g fill="none" stroke="#303831" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="80" cy="135" r="51" fill="#F7F4EB"/><circle cx="265" cy="135" r="51" fill="#F7F4EB"/><g stroke="#A7ADA0" stroke-width="1.5"><path d="M80 84v102m-51-51h102m98 0h102m-51-51v102M44 99l72 72m113-72 72 72"/></g><path d="M80 135l57-81 43 81H80l44-67h112l29 67M180 135l56-67-13-35h-23" stroke="#798958" stroke-width="7"/><path d="M118 49h40m60-17h26l12 13"/><circle cx="180" cy="135" r="10"/><path d="M180 135l14 17h13M265 135l-20-85"/><rect x="90" y="35" width="33" height="27" rx="4" fill="#BB9670"/><path d="M28 194h290" stroke="#BB9670" stroke-width="3"/></g></svg><span class="bikeCaption">Rute baru. Cerita baru.</span></section>
+  <section id="bikeZone" class="abs" aria-label="sudut gowes"><div class="eyebrow">01 / RIDE OUT</div><svg viewBox="0 0 340 210" role="img" aria-label="Sepeda touring di basecamp"><g fill="none" stroke="#303831" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="80" cy="135" r="51" fill="#F7F4EB"/><circle cx="265" cy="135" r="51" fill="#F7F4EB"/><g stroke="#A7ADA0" stroke-width="1.5"><path d="M80 84v102m-51-51h102m98 0h102m-51-51v102M44 99l72 72m113-72 72 72"/></g><path d="M80 135l57-81 43 81H80l44-67h112l29 67M180 135l56-67-13-35h-23" stroke="#798958" stroke-width="7"/><path d="M118 49h40m60-17h26l12 13"/><circle cx="180" cy="135" r="10"/><path d="M180 135l14 17h13M265 135l-20-85"/><rect x="90" y="35" width="33" height="27" rx="4" fill="#BB9670"/><path d="M28 194h290" stroke="#BB9670" stroke-width="3"/></g></svg><button id="openRides" class="chip ol">+ catat gowes</button></section>
 <!-- wall clock -->
   <div id="clock" class="abs">
     <svg viewBox="0 0 174 174" aria-hidden="true">
@@ -415,7 +425,7 @@ body{background:#E5E2DA;background-image:linear-gradient(rgba(48,56,49,.035) 1px
   </section>
 
   <!-- hobby dashboard -->
-<section id="prog" class="abs ol pop" aria-label="statistik hobi"><div class="hobbyHead"><h3>Jejak aktivitas</h3><span id="hobbyMonth"></span></div><div class="hobbyGrid"><label>GOWES / KM<input id="rideKm" type="number" min="0" max="100000" step="0.1" placeholder="0" aria-label="kilometer gowes bulan ini"></label><label>GAME TAMAT<input id="gamesDone" type="number" min="0" max="10000" step="1" placeholder="0" aria-label="game tamat bulan ini"></label><label>TEMPAT BARU<input id="placesSeen" type="number" min="0" max="10000" step="1" placeholder="0" aria-label="tempat dikunjungi bulan ini"></label></div><div class="focusSummary">Hari ini: <b id="pSess">0</b> sesi · <b id="pMin">0</b> menit fokus · <b id="pTask">0</b> misi selesai</div></section>
+<section id="prog" class="abs ol pop" aria-label="statistik hobi"><div class="hobbyHead"><h3>Jejak aktivitas</h3><span id="hobbyMonth"></span></div><div class="hobbyGrid"><label>GOWES / KM<input id="rideKm" readonly title="Dihitung dari log gowes" type="number" min="0" max="100000" step="0.1" placeholder="0" aria-label="kilometer gowes bulan ini"></label><label>GAME TAMAT<input id="gamesDone" type="number" min="0" max="10000" step="1" placeholder="0" aria-label="game tamat bulan ini"></label><label>TEMPAT BARU<input id="placesSeen" type="number" min="0" max="10000" step="1" placeholder="0" aria-label="tempat dikunjungi bulan ini"></label></div><div class="focusSummary">Hari ini: <b id="pSess">0</b> sesi · <b id="pMin">0</b> menit fokus · <b id="pTask">0</b> misi selesai</div></section>
 <section id="travelMap" class="abs ol"><div class="eyebrow">03 / NEXT STOP</div><svg viewBox="0 0 310 90" aria-hidden="true"><path d="M5 75L80 54l70 12 70-42 82 12" fill="none" stroke="#BB9670" stroke-width="2"/><path d="M5 25l75 9 70-25 70 15 82-12v63l-82-9-70 13-70-15-75 17z" fill="#D9DFC9" stroke="#798958" stroke-width="1.5"/><path d="M80 34v30m70-55v70m70-55v42" stroke="#798958"/><path d="M43 58q60-42 112-8t94-15" fill="none" stroke="#785A39" stroke-width="2" stroke-dasharray="5 5"/><circle cx="249" cy="35" r="6" fill="#785A39"/></svg><input id="mapDestination" maxlength="50" aria-label="destinasi impian" placeholder="Tulis destinasi impian…"></section>
 <!-- archive list -->
   <div id="archive" role="dialog" aria-label="buku arsip">
@@ -451,6 +461,13 @@ body{background:#E5E2DA;background-image:linear-gradient(rgba(48,56,49,.035) 1px
   </div>
 </div>
 
+<dialog id="rideDialog" aria-labelledby="rideHeading">
+<div class="rideTop"><div><div class="eyebrow">RIDE JOURNAL</div><h2 id="rideHeading">Log gowes</h2></div><button id="closeRides" class="chip ol" aria-label="tutup log gowes">Tutup ✕</button></div>
+<form id="rideForm"><input type="hidden" id="rideId"><div class="rideFields"><label>Tanggal<input id="rideDate" type="date" required></label><label>Rute<input id="rideRoute" maxlength="100" required placeholder="Rumah – taman – rumah"></label><label>Jarak (km)<input id="rideDistance" type="number" min="0.1" max="10000" step="0.1" required placeholder="25.5"></label></div><div class="rideActions"><button id="saveRide" class="chip ol" type="submit">Simpan gowes</button><button id="cancelRideEdit" class="chip ol" type="button" hidden>Batal edit</button></div></form>
+<div class="rideFilter"><label>Bulan <input id="rideFilterMonth" type="month" required></label><strong id="rideTotal"></strong></div>
+<div id="rideHistory"></div><p id="rideStatus" role="status" aria-live="polite"></p><button id="undoRide" class="chip ol" hidden>Urungkan hapus</button>
+<p class="rideFoot">Tersimpan di browser ini. Angka kilometer di basecamp mengikuti bulan berjalan.</p>
+</dialog>
 <script>
 (() => {
   const KEY = 'kamar:';
@@ -944,15 +961,92 @@ body{background:#E5E2DA;background-image:linear-gradient(rgba(48,56,49,.035) 1px
     $('#pMin').textContent = stats.minutes;
     $('#pTask').textContent = todos.filter(t => t.done).length;
   }
+
+  // Structured ride log. Preserve previously entered monthly kilometer totals once.
+  let rides = load('ridesV1', []);
+  if (!Array.isArray(rides)) rides = [];
+  if (!load('ridesManualImportedV1', false)) {
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        const match = /^kamar:hobbies:(\d{4}-\d{2})$/.exec(key || '');
+        if (!match) continue;
+        const old = load('hobbies:' + match[1], {});
+        const km = Number(old.rideKm);
+        if (Number.isFinite(km) && km > 0) rides.push({ id: 'manual-' + match[1], date: match[1] + '-01', route: 'Saldo kilometer sebelumnya', km, opening: true });
+      }
+      localStorage.setItem(KEY + 'ridesV1', JSON.stringify(rides));
+      save('ridesManualImportedV1', true);
+    } catch { /* retry migration on the next visit if storage is unavailable */ }
+  }
+  const totalKm = month => Math.round(rides.filter(r => r.date.slice(0,7) === month).reduce((n,r) => n + Number(r.km), 0) * 10) / 10;
+  let removedRide = null;
+  const persistRides = next => {
+    try { localStorage.setItem(KEY + 'ridesV1', JSON.stringify(next)); rides = next; return true; }
+    catch { $('#rideStatus').textContent = 'Penyimpanan gagal. Coba lagi sebelum menutup halaman.'; return false; }
+  };
+  function renderRides() {
+    const month = $('#rideFilterMonth').value;
+    const list = rides.filter(r => r.date.slice(0,7) === month).slice().sort((a,b) => b.date.localeCompare(a.date));
+    $('#rideTotal').textContent = totalKm(month).toLocaleString('id-ID') + ' km · ' + list.filter(r => !r.opening).length + ' gowes';
+    $('#rideHistory').innerHTML = list.length ? list.map(r => '<div class="rideItem"><div class="rideItemInfo"><strong>' + esc(r.route) + '</strong><small>' + esc(r.date.split('-').reverse().join('/')) + (r.opening ? ' · angka lama' : '') + '</small></div><span class="rideKmValue">' + Number(r.km).toLocaleString('id-ID') + ' km</span><button class="chip ol" data-edit="' + esc(r.id) + '">Edit</button><button class="chip ol" data-remove="' + esc(r.id) + '">Hapus</button></div>').join('') : '<p class="empty">Belum ada gowes di bulan ini. Catat perjalanan pertamamu.</p>';
+  }
+  function resetRideForm() {
+    $('#rideForm').reset(); $('#rideId').value = ''; $('#rideDate').value = iso(new Date());
+    $('#saveRide').textContent = 'Simpan gowes'; $('#cancelRideEdit').hidden = true;
+  }
+  function openRides() {
+    resetRideForm(); $('#rideFilterMonth').value = monthKey(); $('#rideStatus').textContent = '';
+    renderRides(); $('#rideDialog').showModal();
+  }
+  $('#openRides').onclick = openRides;
+  $('#rideKm').onclick = openRides;
+  $('#closeRides').onclick = () => $('#rideDialog').close();
+  $('#cancelRideEdit').onclick = resetRideForm;
+  $('#rideFilterMonth').addEventListener('change', () => { if (!$('#rideFilterMonth').value) $('#rideFilterMonth').value = monthKey(); renderRides(); });
+  $('#rideForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const date = $('#rideDate').value, route = $('#rideRoute').value.trim(), km = Number($('#rideDistance').value);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !route || !Number.isFinite(km) || km < .1 || km > 10000) {
+      $('#rideStatus').textContent = 'Isi tanggal, rute, dan jarak 0,1–10.000 km.'; return;
+    }
+    const id = $('#rideId').value || (window.crypto?.randomUUID?.() || String(Date.now()) + '-' + Math.random().toString(36).slice(2));
+    const old = rides.find(r => String(r.id) === id);
+    const entry = { id, date, route, km: Math.round(km * 10) / 10, ...(old?.opening ? {opening:true} : {}) };
+    const next = old ? rides.map(r => String(r.id) === id ? entry : r) : [...rides, entry];
+    if (!persistRides(next)) return;
+    $('#rideFilterMonth').value = date.slice(0,7); resetRideForm(); renderRides(); renderHobbies();
+    $('#rideStatus').textContent = 'Gowes tersimpan. Total kilometer sudah diperbarui.';
+  });
+  $('#rideHistory').addEventListener('click', e => {
+    const edit = e.target.closest('[data-edit]'), del = e.target.closest('[data-remove]');
+    const id = edit?.dataset.edit || del?.dataset.remove; if (!id) return;
+    const ride = rides.find(r => String(r.id) === id); if (!ride) return;
+    if (edit) {
+      $('#rideId').value = id; $('#rideDate').value = ride.date; $('#rideRoute').value = ride.route; $('#rideDistance').value = ride.km;
+      $('#saveRide').textContent = 'Simpan perubahan'; $('#cancelRideEdit').hidden = false; $('#rideRoute').focus();
+    } else {
+      if (!persistRides(rides.filter(r => String(r.id) !== id))) return;
+      removedRide = ride; $('#undoRide').hidden = false;
+      if ($('#rideId').value === id) resetRideForm();
+      renderRides(); renderHobbies(); $('#rideStatus').textContent = 'Gowes dihapus. Gunakan Urungkan hapus untuk mengembalikannya.';
+    }
+  });
+  $('#undoRide').onclick = () => {
+    if (!removedRide || !persistRides([...rides, removedRide])) return;
+    removedRide = null; $('#undoRide').hidden = true; renderRides(); renderHobbies(); $('#rideStatus').textContent = 'Gowes dikembalikan.';
+  };
+
   const monthKey = () => iso(new Date()).slice(0, 7);
   let hobbyMonth = '';
   function renderHobbies() {
     hobbyMonth = monthKey();
     const values = load('hobbies:' + hobbyMonth, {});
     $('#hobbyMonth').textContent = BULAN[new Date().getMonth()] + ' ' + new Date().getFullYear();
-    ['rideKm','gamesDone','placesSeen'].forEach(id => $('#' + id).value = values[id] ?? '');
+    ['gamesDone','placesSeen'].forEach(id => $('#' + id).value = values[id] ?? '');
+    $('#rideKm').value = totalKm(hobbyMonth);
   }
-  ['rideKm','gamesDone','placesSeen'].forEach(id => $('#' + id).addEventListener('change', e => {
+  ['gamesDone','placesSeen'].forEach(id => $('#' + id).addEventListener('change', e => {
     if (hobbyMonth !== monthKey()) { renderHobbies(); return; }
     const values = load('hobbies:' + hobbyMonth, {});
     let n = Math.max(0, Math.min(Number(e.target.max), Number(e.target.value) || 0));
