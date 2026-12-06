@@ -589,7 +589,7 @@ body.nightMode{background-color:#202D33;background-blend-mode:soft-light;color:#
 <div id="dataTools" class="abs"><button class="chip ol" id="exportData">↓ Backup data</button><button class="chip ol" id="importData">↑ Pulihkan</button><input id="backupFile" type="file" accept=".json,application/json" hidden></div>
 </div>
 
-<dialog id="musicDialog" aria-labelledby="musicHeading"><div class="rideTop"><div><div class="eyebrow">BASECAMP / LOCAL MUSIC</div><h2 id="musicHeading">Musik lokal & lirik</h2></div><button id="closeMusic" class="chip ol">Tutup ✕</button></div><div class="localMusicPickers"><label class="chip ol localFileButton">📂 Pilih folder musik<input id="musicFolder" type="file" webkitdirectory multiple hidden></label><label class="chip ol localFileButton">Pilih beberapa lagu<input id="musicFiles" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac,.opus,.webm" multiple hidden></label><span id="localTrackCount">Belum ada lagu</span></div><p id="musicStatus" role="status" aria-live="polite"></p><div class="musicColumns"><div><div class="localNowPlaying"><div class="eyebrow">NOW PLAYING</div><h3 id="localTrackTitle">Pilih folder untuk mulai</h3><p id="localTrackPath"></p><audio id="localAudio" controls preload="metadata" aria-label="pemutar lagu lokal"></audio><div class="rideActions localTransport"><button id="localPrev" class="chip ol" aria-label="lagu sebelumnya">⏮ Previous</button><button id="localPlay" class="chip ol" aria-label="putar lagu">▶ Play</button><button id="localNext" class="chip ol" aria-label="lagu berikutnya">Next ⏭</button><button id="stopMusic" class="chip ol" aria-label="hentikan musik">■ Stop</button></div></div><ol id="localPlaylist" aria-label="daftar lagu lokal"></ol><p class="rideFoot">File diputar dari perangkat ini dan tidak diunggah. Pilih ulang folder setelah memuat ulang halaman. Menutup jendela ini tetap membiarkan musik diputar; gunakan Pause atau Stop untuk menghentikannya.</p></div><div><div class="localLyricsHeader"><strong>Lirik</strong><label class="miniButton localFileButton">Pilih .lrc / .txt<input id="localLyricsFile" type="file" accept=".lrc,.txt,text/plain" hidden></label></div><div id="localSyncedLyrics" aria-label="lirik tersinkron" hidden></div><label for="musicLyrics" class="rideFoot">Lirik / catatan untuk lagu ini</label><textarea id="musicLyrics" maxlength="20000" disabled placeholder="File .lrc / .txt dengan nama yang sama akan dimuat otomatis. Anda juga bisa menulis atau menempel lirik di sini."></textarea><p class="rideFoot">Contoh pasangan: lagu.mp3 dan lagu.lrc dalam folder yang sama. LRC bertimestamp mengikuti posisi lagu; TXT dan catatan biasa ditampilkan tanpa sinkronisasi. Backup menyimpan lirik, bukan file audio.</p></div></div></dialog>
+<dialog id="musicDialog" aria-labelledby="musicHeading"><div class="rideTop"><div><div class="eyebrow">BASECAMP / LOCAL MUSIC</div><h2 id="musicHeading">Musik lokal & lirik</h2></div><button id="closeMusic" class="chip ol">Tutup ✕</button></div><div class="localMusicPickers"><label class="chip ol localFileButton">📂 Pilih folder musik<input id="musicFolder" type="file" webkitdirectory multiple hidden></label><label class="chip ol localFileButton">Pilih beberapa lagu<input id="musicFiles" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac,.opus,.webm" multiple hidden></label><span id="localTrackCount">Belum ada lagu</span></div><p id="localLibraryStatus" class="rideFoot" role="status">Memeriksa playlist tersimpan…</p><p id="musicStatus" role="status" aria-live="polite"></p><div class="musicColumns"><div><div class="localNowPlaying"><div class="eyebrow">NOW PLAYING</div><h3 id="localTrackTitle">Pilih folder untuk mulai</h3><p id="localTrackPath"></p><audio id="localAudio" controls preload="metadata" aria-label="pemutar lagu lokal"></audio><div class="rideActions localTransport"><button id="localPrev" class="chip ol" aria-label="lagu sebelumnya">⏮ Previous</button><button id="localPlay" class="chip ol" aria-label="putar lagu">▶ Play</button><button id="localNext" class="chip ol" aria-label="lagu berikutnya">Next ⏭</button><button id="stopMusic" class="chip ol" aria-label="hentikan musik">■ Stop</button></div></div><ol id="localPlaylist" aria-label="daftar lagu lokal"></ol><p class="rideFoot">Salinan lagu dan file lirik tersimpan di browser/perangkat ini, tanpa unggahan. Playlist dimuat kembali setelah refresh; tekan Play untuk mulai. Menutup jendela tetap membiarkan musik diputar. Menghapus data situs akan menghapus salinan lagu.</p></div><div><div class="localLyricsHeader"><strong>Lirik</strong><label class="miniButton localFileButton">Pilih .lrc / .txt<input id="localLyricsFile" type="file" accept=".lrc,.txt,text/plain" hidden></label></div><div id="localSyncedLyrics" aria-label="lirik tersinkron" hidden></div><label for="musicLyrics" class="rideFoot">Lirik / catatan untuk lagu ini</label><textarea id="musicLyrics" maxlength="20000" disabled placeholder="File .lrc / .txt dengan nama yang sama akan dimuat otomatis. Anda juga bisa menulis atau menempel lirik di sini."></textarea><p class="rideFoot">Contoh pasangan: lagu.mp3 dan lagu.lrc dalam folder yang sama. LRC bertimestamp mengikuti posisi lagu; TXT dan catatan biasa ditampilkan tanpa sinkronisasi. Backup menyimpan lirik, bukan file audio.</p></div></div></dialog>
 <dialog id="campDialog" aria-labelledby="campHeading"><div class="rideTop"><div><div class="eyebrow">CAMP KIT / BERANGKAT & PULANG</div><h2 id="campHeading">Perlengkapan camping</h2></div><button id="closeCamp" class="chip ol">Tutup ✕</button></div><label class="campSelectLabel">Daftar camping tersimpan<select id="campSelect"></select></label><form id="newCampForm"><div class="gameFields"><label>Nama / lokasi camping<input id="campName" maxlength="80" required placeholder="Contoh: Camping pantai akhir pekan"></label><label>Tanggal berangkat<input id="campDate" type="date" required></label><label>Tujuan<select id="campKind"><option value="beach">Pantai</option><option value="mountain">Lereng gunung</option></select></label></div><button class="chip ol" type="submit">+ Buat checklist baru</button></form><div id="campChecklistArea" hidden><div class="rideFilter"><strong id="campCurrent"></strong><span id="campProgress"></span></div><p class="tripHint">Centang Berangkat saat barang dibawa. Centang Pulang setelah barang kembali masuk tas.</p><div class="campRow campTableHead"><span>Perlengkapan</span><span>Berangkat</span><span>Pulang</span></div><div id="campItems"></div><form id="campAddForm" class="rideActions"><input id="campItemName" maxlength="80" placeholder="Tambah perlengkapan…" required aria-label="nama perlengkapan camping"><button class="chip ol" type="submit">Tambah</button></form><p id="campMissing"></p></div><p id="campMessage" role="status" aria-live="polite"></p></dialog>
 <dialog id="tripDialog" aria-labelledby="tripHeading"><div class="rideTop"><div><div class="eyebrow">TRAVEL PASSPORT</div><h2 id="tripHeading">Jejak perjalanan</h2></div><button class="chip ol" id="closeTrips">Tutup ✕</button></div><p class="tripHint">Klik peta untuk memilih posisi. Klik pin untuk membuka catatan. Peta merupakan ilustrasi lokasi, bukan navigasi.</p><div id="tripMapArea"><svg id="tripMapSvg" viewBox="0 0 1440 800" role="group" aria-label="Peta dunia untuk memilih posisi pin"><g fill="#9AA98D" fill-opacity=".26" stroke="#6E8268" stroke-opacity=".24" stroke-width="2" stroke-linejoin="round"><path d="M90 175l60-50 90-25 68 20 54-14 65 32-20 37-46 14-24 43-52 13-32 51-43-3-21-37-47-16-18-30-42-7z"/><path d="M215 270l36 8 28 39 43 18 10 24-30-6-29-27-34-17z"/><path d="M310 346l51 5 49 45 26 53-17 65-34 54-23 68-20-13-10-70-22-57-14-61z"/><path d="M390 69l61-24 44 20-18 66-49 31-29-28z"/><path d="M625 177l30-25 27 12 26-24 45 6 19 33-29 22-44-5-31 23-31-9z"/><path d="M621 234l60-24 62 17 40 50 1 57-24 37-30 64-39 21-31-43-12-60-32-47z"/><path d="M747 151l61-36 88-15 87 15 68-12 109 27 77 41 69 17-9 33-84 3-38 29-67 12-38 44-40-9-24-41-49-11-28 30-31-12-15-41-60 4-32-28-41 11z"/><path d="M812 282l41 8 20 32-26 44-19-32z"/><path d="M940 300l32 5 24 36-13 40-24-28z"/><path d="M1010 337l28 14 12 37 44 31-10 13-51-29-21-31z"/><path d="M1070 430l51 7 19 10-12 10-58-12zM1148 447l44-7 36 12-12 17-48-3z"/><path d="M1165 216l11 33-12 35-12-6 6-37z"/><path d="M1113 504l58-27 68 11 33 46-10 45-54 13-43-23-47 2-22-30z"/><path d="M1322 569l13 21-20 40-15-3zM782 413l11 11-8 40-13 8z"/><path d="M191 726l154-17 153 10 173-12 167 9 155-12 199 23-20 23H223z"/></g><g fill="none" stroke="#6E8268" stroke-opacity=".10"><path d="M0 200h1440M0 400h1440M0 600h1440M240 0v800M480 0v800M720 0v800M960 0v800M1200 0v800"/></g><g id="tripPins"></g></svg></div><div class="tripColumns"><form id="tripForm"><input id="tripId" type="hidden"><div class="gameFields"><label>Kategori<select id="tripKind"><option value="travel">Traveling</option><option value="beach">Camping pantai</option><option value="mountain">Camping gunung</option></select></label><label>Nama tempat<input id="tripName" required maxlength="100" placeholder="Contoh: Labuan Bajo"></label><label>Tanggal kunjungan<input id="tripDate" required type="date"></label><label>Posisi mendatar (%)<input id="tripX" type="number" min="0" max="100" step="0.1" required value="76"></label><label>Posisi vertikal (%)<input id="tripY" type="number" min="0" max="100" step="0.1" required value="55"></label></div><div id="campSiteFields" class="gameFields" hidden><label>Akses kendaraan<input id="tripAccess" maxlength="160" placeholder="Jalur masuk & parkir"></label><label>Sumber air<input id="tripWater" maxlength="160" placeholder="Ketersediaan air"></label><label>Toilet<input id="tripToilet" maxlength="160" placeholder="Fasilitas toilet"></label><label>Sinyal<input id="tripSignal" maxlength="160" placeholder="Operator & kualitas sinyal"></label></div><label class="tripStoryLabel">Cerita perjalanan<textarea id="tripStory" maxlength="3000" rows="4" placeholder="Momen berkesan, tempat favorit, atau tips…"></textarea></label><label class="tripPhotoLabel">Foto perjalanan<input id="tripPhoto" type="file" accept="image/jpeg,image/png,image/webp"></label><img id="tripPreview" alt="Foto perjalanan" hidden><button id="removeTripPhoto" class="chip ol" type="button" hidden>Hapus foto</button><div class="rideActions"><button id="saveTrip" class="chip ol" type="submit">Simpan perjalanan</button><button id="newTrip" class="chip ol" type="button">Catatan baru</button></div></form><div><div class="rideFilter"><strong id="tripCount"></strong><label>Bulan<select id="tripFilter"><option value="all">Semua</option></select></label></div><div id="tripList"></div></div></div><p id="tripMessage" role="status" aria-live="polite"></p><button id="undoTrip" class="chip ol" hidden>Urungkan hapus</button><p class="rideFoot">Foto diperkecil dan disimpan di browser ini. Unduh backup untuk membawa catatan dan foto ke perangkat lain.</p></dialog>
 <dialog id="gameDialog" aria-labelledby="gameHeading"><div class="rideTop"><div><div class="eyebrow">GAME ROOM</div><h2 id="gameHeading">Koleksi game</h2></div><button id="closeGames" class="chip ol">Tutup ✕</button></div>
@@ -1494,7 +1494,7 @@ body.nightMode{background-color:#202D33;background-blend-mode:soft-light;color:#
 
 
 
-  // Local files stay in memory; only user lyrics and the last selection key are backed up.
+  // Audio files are cached in IndexedDB; JSON backups contain lyrics and selection only.
   let localMusicState=load('localMusicV1',{lyricsByTrack:{},lastTrack:''});
   let localTracks=[], localIndex=-1, localObjectUrl='', localSelection=0, lyricRows=[], lyricActive=-1, sidecars=new Map(), musicFlipped=false;
   const audio=$('#localAudio');
@@ -1577,14 +1577,76 @@ body.nightMode{background-color:#202D33;background-blend-mode:soft-light;color:#
       }catch(err){if(version===localSelection)$('#musicStatus').textContent='Lagu siap, tetapi lirik tidak dimuat: '+err.message;}
     }
   }
-  function chooseLocalFiles(files){
+
+  let localLibraryEpoch=0,audioSaveQueue=Promise.resolve();
+  function openLocalAudioDb(){
+    return new Promise((resolve,reject)=>{
+      if(!window.indexedDB){reject(Error('IndexedDB tidak tersedia'));return;}
+      const request=indexedDB.open('livewall-local-audio',1);let settled=false;
+      const timeout=setTimeout(()=>{settled=true;reject(Error('Penyimpanan tidak merespons'));},10000);
+      request.onupgradeneeded=()=>{const db=request.result;if(!db.objectStoreNames.contains('library'))db.createObjectStore('library');};
+      request.onsuccess=()=>{clearTimeout(timeout);const db=request.result;if(settled){db.close();return;}db.onversionchange=()=>db.close();resolve(db);};
+      request.onerror=()=>{clearTimeout(timeout);reject(request.error||Error('Penyimpanan tidak tersedia'));};
+      request.onblocked=()=>{clearTimeout(timeout);settled=true;reject(Error('Penyimpanan sedang terkunci'));};
+    });
+  }
+  async function writeLocalAudioLibrary(files){
+    const db=await openLocalAudioDb();
+    try{await new Promise((resolve,reject)=>{
+      const tx=db.transaction('library','readwrite');
+      const entries=files.map(file=>({blob:file,name:file.name,path:relativeName(file),lastModified:file.lastModified,type:file.type}));
+      tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error||Error('Gagal menyimpan lagu'));tx.onabort=()=>reject(tx.error||Error('Penyimpanan dibatalkan'));
+      tx.objectStore('library').put({version:1,files:entries},'current');
+    });}finally{db.close();}
+  }
+  async function readLocalAudioLibrary(){
+    const db=await openLocalAudioDb();
+    try{return await new Promise((resolve,reject)=>{
+      const tx=db.transaction('library','readonly');const request=tx.objectStore('library').get('current');let result;
+      request.onsuccess=()=>{result=request.result;};
+      tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(tx.error||Error('Gagal membaca playlist'));tx.onabort=()=>reject(tx.error||Error('Pembacaan dibatalkan'));
+    });}finally{db.close();}
+  }
+  async function restoreLocalAudioLibrary(){
+    const epoch=localLibraryEpoch;
+    try{
+      const record=await readLocalAudioLibrary();if(epoch!==localLibraryEpoch)return;
+      if(!record||record.version!==1||!Array.isArray(record.files)||!record.files.length){$('#localLibraryStatus').textContent='Pilih folder sekali untuk menyimpan playlist pada perangkat ini.';return;}
+      const files=record.files.map(entry=>{
+        if(!(entry.blob instanceof Blob)||typeof entry.name!=='string'||typeof entry.path!=='string')throw Error('Data lagu tidak valid');
+        const file=new File([entry.blob],entry.name,{type:entry.type||entry.blob.type,lastModified:entry.lastModified});
+        Object.defineProperty(file,'webkitRelativePath',{value:entry.path});return file;
+      });
+      if(epoch!==localLibraryEpoch)return;
+      chooseLocalFiles(files,true);
+    }catch{
+      if(epoch===localLibraryEpoch)$('#localLibraryStatus').textContent='Playlist tersimpan belum bisa dibaca. Pilih folder musik untuk mencoba menyimpannya kembali.';
+    }
+  }
+
+  function chooseLocalFiles(files,fromStorage=false){
     const all=Array.from(files||[]);const tracks=all.filter(f=>audioExtension.test(f.name)).sort((a,b)=>relativeName(a).localeCompare(relativeName(b),undefined,{numeric:true,sensitivity:'base'}));
     if(!tracks.length){$('#musicStatus').textContent='Tidak ditemukan file audio yang didukung. Coba MP3, M4A, WAV, OGG, atau FLAC.';return;}
+    const epoch=++localLibraryEpoch;
     sidecars=new Map();
     all.filter(f=>/\.(lrc|txt)$/i.test(f.name)).forEach(f=>{const key=lyricBase(relativeName(f));if(!sidecars.has(key)||/\.lrc$/i.test(f.name))sidecars.set(key,f);});
     localTracks=tracks;
     const remembered=tracks.findIndex(f=>trackKey(f)===localMusicState.lastTrack);
     void selectLocalTrack(remembered>=0?remembered:0);
+    if(fromStorage){
+      $('#localLibraryStatus').textContent='Playlist tersimpan dimuat kembali · '+tracks.length+' lagu. Tekan Play untuk mulai.';
+    }else{
+      $('#localLibraryStatus').textContent='Menyimpan '+tracks.length+' lagu di perangkat… Jangan muat ulang dulu.';
+      const filesToSave=all.filter(f=>audioExtension.test(f.name)||/\.(lrc|txt)$/i.test(f.name));
+      audioSaveQueue=audioSaveQueue.catch(()=>{}).then(async()=>{
+        if(epoch!==localLibraryEpoch)return;
+        try{await writeLocalAudioLibrary(filesToSave);
+          if(epoch===localLibraryEpoch)$('#localLibraryStatus').textContent=tracks.length+' lagu tersimpan di perangkat ini. Tidak perlu pilih folder lagi setelah refresh.';
+        }catch{
+          if(epoch===localLibraryEpoch)$('#localLibraryStatus').textContent='Lagu bisa diputar sekarang, tetapi gagal disimpan. Penyimpanan browser mungkin penuh atau dibatasi; playlist sebelumnya tidak diganti.';
+        }
+      });
+    }
   }
   $('#musicFolder').onchange=e=>chooseLocalFiles(e.target.files);
   $('#musicFiles').onchange=e=>chooseLocalFiles(e.target.files);
@@ -1622,7 +1684,7 @@ body.nightMode{background-color:#202D33;background-blend-mode:soft-light;color:#
   $('#openMusic').onclick=()=>{musicCard();$('#musicDialog').showModal();highlightLocalLyrics();};
   $('#closeMusic').onclick=()=>$('#musicDialog').close();
   window.addEventListener('beforeunload',()=>{if(localObjectUrl)URL.revokeObjectURL(localObjectUrl);});
-  renderLocalPlaylist();musicCard();
+  renderLocalPlaylist();musicCard();void restoreLocalAudioLibrary();
 
   const monthKey = () => iso(new Date()).slice(0, 7);
   let hobbyMonth = '';
