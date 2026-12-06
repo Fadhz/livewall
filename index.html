@@ -438,6 +438,12 @@ body.nightMode{background-color:#202D33;background-blend-mode:soft-light;color:#
 #progBack p{margin:0}#musicCardTitle{margin-top:8px;font-size:16px!important}
 #progBack .eyebrow{padding-right:85px}
 @media(max-width:700px){.localMusicPickers .chip{font-size:12px;padding:0 10px}.localTransport{justify-content:flex-start}}
+
+/* Loose notes stay above workspace panels; board controls remain reachable. */
+.sticky.loose{z-index:60}
+.sticky.dragging{z-index:75}
+.sticky:focus-within{z-index:70}
+#stickyTools{z-index:90}
 </style>
 </head>
 <body>
@@ -720,62 +726,84 @@ body.nightMode{background-color:#202D33;background-blend-mode:soft-light;color:#
   $('#todoAdd').onclick = addTodo;
   $('#todoInput').addEventListener('keydown', e => { if (e.key === 'Enter') addTodo(); });
 
-  // ---------- generic drag (stickies) ----------
-  function dragify(el, pos, onDone) {
-    el.addEventListener('pointerdown', e => {
-      if (e.target.tagName === 'TEXTAREA' || e.target.classList.contains('del')) return;
-      e.preventDefault();
-      const s = toStage(e), ox = pos.x, oy = pos.y;
-      el.setPointerCapture(e.pointerId); el.classList.add('dragging');
-      const move = ev => { const p = toStage(ev);
-        pos.x = Math.max(496, Math.min(868, ox + p.x - s.x)); pos.y = Math.max(372, Math.min(422, oy + p.y - s.y));
-        el.style.left = pos.x + 'px'; el.style.top = pos.y + 'px'; };
-      const up = () => { el.classList.remove('dragging'); el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); onDone(); };
-      el.addEventListener('pointermove', move); el.addEventListener('pointerup', up);
-    });
-  }
 
-  // ---------- stickies ----------
+  // Sticky notes: loose notes remain visible; pegboard notes are paginated.
   const STICKY = [['#D8BE83', '#9DAA85'], ['#D9DFC9', '#A9BDC0'], ['#B7C4A7', '#D8BE83'], ['#D9CCF5', '#B7C4A7']];
   let stickies = load('stickies', [
-    { id: 1, x: 500, y: 795, rot: -3, c: 0, text: 'rute gowes berikutnya?' },
-    { id: 2, x: 690, y: 805, rot: 3, c: 1, text: 'wishlist game & destinasi' }
+    {id:1,x:500,y:378,rot:-3,c:0,text:'rute gowes berikutnya?',docked:true},
+    {id:2,x:674,y:378,rot:3,c:1,text:'wishlist game & destinasi',docked:true}
   ]);
   if (!load('pegboardNotesV1', false)) {
-    stickies.forEach((s,i) => { s.x = 500 + (i % 3) * 174; s.y = 378 + Math.floor(i / 3) * 10 % 40; });
-    save('stickies', stickies); save('pegboardNotesV1', true);
+    stickies.forEach((s,i)=>{s.x=500+(i%3)*174;s.y=378;s.docked=true;});
+    save('stickies',stickies);save('pegboardNotesV1',true);
   }
+  stickies.forEach(s=>{if(typeof s.docked!=='boolean')s.docked=true;});
   let stickyPage=0;
-  const stickyPageCount=()=>Math.max(1,Math.ceil(stickies.length/3));
-  const saveSt = () => save('stickies', stickies);
-  function renderStickies() {
-    const w = $('#stickies'); w.innerHTML = '';
-    stickyPage=Math.max(0,Math.min(stickyPage,stickyPageCount()-1));
-    $('#stickyPageInfo').textContent=(stickyPage+1)+' / '+stickyPageCount();
-    $('#stickyPrev').disabled=stickyPage===0;$('#stickyNext').disabled=stickyPage===stickyPageCount()-1;
-    stickies.slice(stickyPage*3,stickyPage*3+3).forEach(s => {
-      const [bg, pin] = STICKY[s.c % STICKY.length];
-      const el = document.createElement('div'); el.className = 'sticky';
-      el.style.cssText = `left:${s.x}px;top:${s.y}px;background:${bg};transform:rotate(${s.rot}deg)`;
-      el.innerHTML = `<span class="pin" style="background:${pin}"></span><button class="del" aria-label="hapus sticky">×</button><textarea maxlength="100" aria-label="isi sticky"></textarea>`;
-      const ta = el.querySelector('textarea'); ta.value = s.text;
-      ta.addEventListener('input', () => { s.text = ta.value; saveSt(); });
-      el.querySelector('.del').onclick = () => { stickies = stickies.filter(x => x.id !== s.id); saveSt(); renderStickies(); };
-      dragify(el, s, saveSt); w.appendChild(el);
+  const dockedStickies=()=>stickies.filter(s=>s.docked);
+  const stickyPageCount=()=>Math.max(1,Math.ceil(dockedStickies().length/3));
+  const saveSt=()=>save('stickies',stickies);
+  function clampSticky(el,x,y){
+    // Account for the note's actual size and rotation so its handle stays on screen.
+    const angle=Math.abs(parseFloat(el.dataset.rotation)||0)*Math.PI/180;
+    const w=el.offsetWidth||156,h=el.offsetHeight||126;
+    const boxW=Math.abs(w*Math.cos(angle))+Math.abs(h*Math.sin(angle));
+    const boxH=Math.abs(h*Math.cos(angle))+Math.abs(w*Math.sin(angle));
+    const mx=Math.max(4,(boxW-w)/2+4),my=Math.max(12,(boxH-h)/2+12);
+    return {x:Math.max(mx,Math.min(1600-w-mx,x)),y:Math.max(my,Math.min(1000-h-my,y))};
+  }
+  function dragify(el,pos,onDone){
+    el.addEventListener('pointerdown',e=>{
+      if(e.button!==0||e.target.closest('textarea,button'))return;
+      e.preventDefault();const origin=toStage(e),ox=pos.x,oy=pos.y;let moved=false;
+      el.setPointerCapture(e.pointerId);
+      const move=ev=>{
+        const p=toStage(ev);if(!moved&&Math.hypot(p.x-origin.x,p.y-origin.y)<4)return;
+        moved=true;pos.docked=false;el.classList.add('dragging','loose');
+        const next=clampSticky(el,ox+p.x-origin.x,oy+p.y-origin.y);
+        pos.x=next.x;pos.y=next.y;el.style.left=pos.x+'px';el.style.top=pos.y+'px';
+      };
+      const up=()=>{
+        el.classList.remove('dragging');el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);el.removeEventListener('lostpointercapture',up);
+        if(el.hasPointerCapture(e.pointerId))el.releasePointerCapture(e.pointerId);
+        if(moved)onDone();
+      };
+      el.addEventListener('pointermove',move);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('lostpointercapture',up);
     });
   }
-  $('#addSticky').onclick = () => {
-    const k = stickies.length;
-    stickies.push({ id: Date.now(), x: 500 + (k % 3) * 174, y: 378 + (Math.floor(k / 3) % 4) * 10, rot: +(Math.random() * 6 - 3).toFixed(1), c: k, text: '' });
-    stickyPage=Math.floor((stickies.length-1)/3); saveSt(); renderStickies(); const a = document.querySelectorAll('.sticky textarea'); a[a.length - 1].focus();
+  function renderStickies(){
+    const w=$('#stickies');w.innerHTML='';
+    stickyPage=Math.max(0,Math.min(stickyPage,stickyPageCount()-1));
+    const docked=dockedStickies(),visible=new Set(docked.slice(stickyPage*3,stickyPage*3+3));
+    $('#stickyPageInfo').textContent=(stickyPage+1)+' / '+stickyPageCount();
+    $('#stickyPageInfo').title=docked.length+' catatan di pegboard · '+stickies.filter(s=>!s.docked).length+' catatan bebas';
+    $('#stickyPrev').disabled=stickyPage===0;$('#stickyNext').disabled=stickyPage===stickyPageCount()-1;
+    stickies.filter(s=>!s.docked||visible.has(s)).forEach(s=>{
+      const [bg,pin]=STICKY[s.c%STICKY.length],el=document.createElement('div');
+      el.className='sticky'+(!s.docked?' loose':'');el.dataset.stickyId=s.id;el.dataset.rotation=s.rot;
+      el.style.cssText='left:'+s.x+'px;top:'+s.y+'px;background:'+bg+';transform:rotate('+s.rot+'deg)';
+      el.innerHTML='<span class="pin" style="background:'+pin+'"></span><button class="del" aria-label="hapus sticky">×</button><textarea maxlength="100" aria-label="isi sticky"></textarea>';
+      el.title='Geser bagian atas untuk menaruh catatan di mana saja. Rapikan untuk kembali ke pegboard.';
+      const ta=el.querySelector('textarea');ta.value=s.text;
+      ta.addEventListener('input',()=>{s.text=ta.value;saveSt();});
+      el.querySelector('.del').onclick=()=>{stickies=stickies.filter(x=>x.id!==s.id);saveSt();renderStickies();};
+      dragify(el,s,()=>{saveSt();renderStickies();});w.appendChild(el);
+    });
+  }
+  $('#addSticky').onclick=()=>{
+    const count=dockedStickies().length,k=stickies.length;
+    const id=Math.max(Date.now(),...stickies.map(s=>Number(s.id)+1));
+    stickies.push({id,x:500+(count%3)*174,y:378,rot:0,c:k,text:'',docked:true});
+    stickyPage=Math.floor(count/3);saveSt();renderStickies();
+    $('#stickies').querySelector('[data-sticky-id="'+id+'"] textarea').focus();
   };
-
   $('#tidyStickies').onclick=()=>{
-    stickies.forEach((s,i)=>{s.x=500+(i%3)*174;s.y=378;s.rot=0;});
-    saveSt();renderStickies();
+    stickies.forEach((s,i)=>{s.docked=true;s.x=500+(i%3)*174;s.y=378;s.rot=0;});
+    stickyPage=0;saveSt();renderStickies();
   };
+  $('#tidyStickies').title='Kumpulkan semua sticky note ke pegboard, tiga catatan per halaman';
   $('#stickyPrev').onclick=()=>{if(stickyPage>0){stickyPage--;renderStickies();}};
   $('#stickyNext').onclick=()=>{if(stickyPage<stickyPageCount()-1){stickyPage++;renderStickies();}};
+
   // ---------- books ----------
   const BOOK_COLORS = ['#9DAA85', '#A9BDC0', '#D8BE83', '#B7C4A7', '#A7ADA0', '#BB9670', '#B18462', '#F7F4EB'];
   const ROW_W = 512, GAP = 4;
@@ -1286,7 +1314,7 @@ body.nightMode{background-color:#202D33;background-blend-mode:soft-light;color:#
       if (k === 'stats') return object(v) && str(v.day) && num(v.sessions) && v.sessions >= 0 && num(v.minutes) && v.minutes >= 0;
       if (k.startsWith('hobbies:')) return /^hobbies:\d{4}-\d{2}$/.test(k) && object(v) && Object.entries(v).every(([a,n]) => ['rideKm','gamesDone','placesSeen'].includes(a) && num(n) && n >= 0);
       if (k === 'todos') return arr(v,t => object(t) && num(t.id) && str(t.text) && typeof t.done === 'boolean');
-      if (k === 'stickies') return arr(v,s => object(s) && num(s.id) && ['x','y','rot','c'].every(a => num(s[a])) && str(s.text));
+      if (k === 'stickies') return arr(v,s => object(s) && num(s.id) && ['x','y','rot','c'].every(a => num(s[a])) && str(s.text) && (s.docked===undefined||typeof s.docked==='boolean'));
       if (k === 'gamesV1') return arr(v,g => object(g) && str(g.id) && str(g.name) && str(g.platform) && Object.hasOwn(gameStates,g.state) && str(g.finished) && (g.state !== 'done' || /^\d{4}-\d{2}-\d{2}$/.test(g.finished)));
       if (k === 'ridesV1') return arr(v,r => object(r) && (str(r.id) || num(r.id)) && /^\d{4}-\d{2}-\d{2}$/.test(r.date) && str(r.route) && num(r.km) && r.km > 0);
       if (k === 'plant') return object(v) && num(v.watered) && num(v.times);
