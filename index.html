@@ -444,6 +444,28 @@ body.nightMode{background-color:#202D33;background-blend-mode:soft-light;color:#
 .sticky.dragging{z-index:75}
 .sticky:focus-within{z-index:70}
 #stickyTools{z-index:90}
+/* Tiny vehicles take turns along the travel footer, without intercepting inputs. */
+#travelMap{position:absolute}
+#travelMap #mapDestination{align-self:flex-start;height:24px;margin-top:0;padding:2px 8px;font-size:14px}
+#travelVehicles{position:absolute;left:345px;right:16px;bottom:2px;height:24px;overflow:hidden;pointer-events:none}
+.travelRoute{position:absolute;left:0;right:0;bottom:3px;border-bottom:1px dashed #79895866}
+.travelMover{position:absolute;left:0;top:0;width:100%;height:24px;opacity:0;animation:travelShuttle 50s linear infinite;animation-delay:var(--vehicle-delay)}
+#travelMap .travelVehicleIcon{display:block;width:40px;height:24px;max-width:none;flex:none;animation:travelDirection 50s steps(1,end) infinite;animation-delay:var(--vehicle-delay);transform-origin:20px center}
+@keyframes travelShuttle{
+  0%{opacity:1;transform:translateX(0)}
+  9.5%{opacity:1;transform:translateX(calc(100% - 40px))}
+  10%{opacity:1;transform:translateX(calc(100% - 40px))}
+  19.5%{opacity:1;transform:translateX(0)}
+  19.99%{opacity:1;transform:translateX(0)}
+  20%,100%{opacity:0;transform:translateX(0)}
+}
+@keyframes travelDirection{0%{transform:scaleX(1)}10%{transform:scaleX(-1)}20%,100%{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){
+  .travelMover{animation:none;opacity:1;width:40px}
+  .travelMover.plane{left:0}.travelMover.car{left:22%}.travelMover.bike{left:44%}.travelMover.train{left:66%}.travelMover.boat{left:calc(100% - 40px)}
+  #travelMap .travelVehicleIcon{animation:none}
+}
+
 </style>
 </head>
 <body>
@@ -551,7 +573,7 @@ body.nightMode{background-color:#202D33;background-blend-mode:soft-light;color:#
 
   <!-- hobby dashboard -->
 <section id="prog" class="abs ol pop" aria-label="statistik hobi dan musik"><button id="flipMusic" class="miniButton" aria-label="balik ke panel musik" aria-pressed="false">♫ Musik ↻</button><div id="progFront"><div class="hobbyHead"><h3>Jejak aktivitas</h3><span id="hobbyMonth"></span></div><div class="hobbyGrid"><label>GOWES / KM<input id="rideKm" readonly title="Dihitung dari log gowes" type="number" min="0" max="100000" step="0.1" placeholder="0" aria-label="kilometer gowes bulan ini"></label><label>GAME TAMAT<input id="gamesDone" readonly title="Dihitung dari koleksi game" type="number" min="0" max="10000" step="1" placeholder="0" aria-label="game tamat bulan ini"></label><label>TEMPAT BARU<input id="placesSeen" readonly title="Dihitung dari jurnal perjalanan" type="number" min="0" max="10000" step="1" placeholder="0" aria-label="tempat dikunjungi bulan ini"></label></div><div class="focusSummary">Hari ini: <b id="pSess">0</b> sesi · <b id="pMin">0</b> menit fokus · <b id="pTask">0</b> misi selesai</div></div><div id="progBack" hidden><div class="eyebrow">BASECAMP / MUSIC</div><h3 id="musicCardTitle">Putar lagu favorit</h3><p id="musicCardInfo">Folder musik dari perangkat Anda</p><div class="musicMiniTransport"><button id="miniMusicPrev" class="miniButton" aria-label="lagu sebelumnya">⏮</button><button id="miniMusicPlay" class="miniButton" aria-label="putar lagu">▶</button><button id="miniMusicNext" class="miniButton" aria-label="lagu berikutnya">⏭</button><button id="openMusic" class="miniButton">Folder & lirik ↗</button></div></div></section>
-<section id="travelMap" class="abs ol"><button id="openTrips" class="chip ol">03 / PASPOR PERJALANAN ↗</button><svg viewBox="0 0 310 90" aria-hidden="true"><path d="M5 75L80 54l70 12 70-42 82 12" fill="none" stroke="#BB9670" stroke-width="2"/><path d="M5 25l75 9 70-25 70 15 82-12v63l-82-9-70 13-70-15-75 17z" fill="#D9DFC9" stroke="#798958" stroke-width="1.5"/><path d="M80 34v30m70-55v70m70-55v42" stroke="#798958"/><path d="M43 58q60-42 112-8t94-15" fill="none" stroke="#785A39" stroke-width="2" stroke-dasharray="5 5"/><circle cx="249" cy="35" r="6" fill="#785A39"/></svg><input id="mapDestination" maxlength="50" aria-label="destinasi impian" placeholder="Tulis destinasi impian…"></section>
+<section id="travelMap" class="abs ol"><button id="openTrips" class="chip ol">03 / PASPOR PERJALANAN ↗</button><svg viewBox="0 0 310 90" aria-hidden="true"><path d="M5 75L80 54l70 12 70-42 82 12" fill="none" stroke="#BB9670" stroke-width="2"/><path d="M5 25l75 9 70-25 70 15 82-12v63l-82-9-70 13-70-15-75 17z" fill="#D9DFC9" stroke="#798958" stroke-width="1.5"/><path d="M80 34v30m70-55v70m70-55v42" stroke="#798958"/><path d="M43 58q60-42 112-8t94-15" fill="none" stroke="#785A39" stroke-width="2" stroke-dasharray="5 5"/><circle cx="249" cy="35" r="6" fill="#785A39"/></svg><input id="mapDestination" maxlength="50" aria-label="destinasi impian" placeholder="Tulis destinasi impian…"><div id="travelVehicles" aria-hidden="true"><div class="travelRoute"></div><div class="travelMover plane" style="--vehicle-delay:0s"><svg class="travelVehicleIcon" viewBox="0 0 58 40"><g stroke="#303831" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 21l15-3 9-12h5l-5 12 11 1 7-5h3l-3 8-14 3-6 9h-4l2-10-13 1z" fill="#A9BDC0"/><path d="M6 20l-3-7h4l7 6" fill="#D8BE83"/></g></svg></div><div class="travelMover car" style="--vehicle-delay:10s"><svg class="travelVehicleIcon" viewBox="0 0 58 40"><g stroke="#303831" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 24v-8l9-3 6-8h15l8 10h7v11H5z" fill="#9DAA85"/><path d="M20 8h12l6 7H16z" fill="#DCE7E3"/><circle cx="15" cy="26" r="5" fill="#303831"/><circle cx="41" cy="26" r="5" fill="#303831"/><path d="M46 18h4" stroke="#D8BE83"/></g></svg></div><div class="travelMover bike" style="--vehicle-delay:20s"><svg class="travelVehicleIcon" viewBox="0 0 58 40"><g stroke="#303831" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="25" r="9" fill="#F7F4EB"/><circle cx="43" cy="25" r="9" fill="#F7F4EB"/><path d="M12 25l12-17 8 17H12l8-13h19l4 13M32 25l7-13-3-8h-5M18 7h10" fill="none" stroke="#607D46" stroke-width="3"/></g></svg></div><div class="travelMover train" style="--vehicle-delay:30s"><svg class="travelVehicleIcon" viewBox="0 0 58 40"><g stroke="#303831" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 8h18v19H4zM25 8h15v19H25zM40 5h8v12l7 10H40z" fill="#BB9670"/><path d="M7 11h11v7H7zM28 11h8v7h-8zM43 8h3v7h-3z" fill="#DCE7E3"/><path d="M21 23h5" fill="none"/><g fill="#303831"><circle cx="9" cy="29" r="3"/><circle cx="18" cy="29" r="3"/><circle cx="31" cy="29" r="3"/><circle cx="47" cy="29" r="3"/></g></g></svg></div><div class="travelMover boat" style="--vehicle-delay:40s"><svg class="travelVehicleIcon" viewBox="0 0 58 40"><g stroke="#303831" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 24h46l-8 10H14z" fill="#BB9670"/><path d="M27 3v21M29 5l17 16H29z" fill="#F7F4EB"/><path d="M24 9L12 21h12z" fill="#9DAA85"/><path d="M3 36q5-4 10 0t10 0t10 0t10 0t10 0" fill="none" stroke="#6E969E"/></g></svg></div></div></section>
 <!-- archive list -->
   <div id="archive" role="dialog" aria-label="buku arsip">
     <div id="archPanel" class="ol">
