@@ -466,6 +466,59 @@ body.nightMode{background-color:#202D33;background-blend-mode:soft-light;color:#
   #travelMap .travelVehicleIcon{animation:none}
 }
 
+
+/* Opposing robot companions. */
+#catWrap{z-index:4}
+#cat,#robotBeta{position:absolute;left:0;bottom:0;width:110px;height:92px;pointer-events:auto;cursor:pointer;will-change:transform}
+#robotBeta svg{width:100%;height:100%;overflow:visible}
+#catSay,#robotBetaSay{position:absolute;bottom:91px;background:#F7F4EB;border:2px solid #303831;border-radius:8px;padding:3px 7px;font:600 12px var(--round);white-space:nowrap;opacity:0;transition:opacity .3s}
+#catSay.show,#robotBetaSay.show{opacity:1}
+#robotBeta .eyesClosed{display:none}
+.robotWeapon{display:none;transform-box:view-box;transform-origin:83px 67px}
+[data-weapon="sword"] .robotWeapon.sword,[data-weapon="blaster"] .robotWeapon.blaster{display:inline}
+.dueling .sword{animation:robotSword .7s ease-in-out infinite}
+.dueling .robotBeam{animation:robotPew .9s ease-in-out infinite}
+#robotBeta.walking .legA{animation:step .5s ease-in-out infinite}
+#robotBeta.walking .legB{animation:step .5s ease-in-out infinite reverse}
+#robotBeta.walking .body{animation:bob .5s ease-in-out infinite}
+.reboot .robotDrawing{opacity:.55;transform:rotate(-5deg)}
+.victory .body{animation:robotWin .55s ease-in-out infinite}
+#robotClash{position:absolute;bottom:30px;color:#D8BE83;text-shadow:0 0 3px #785A39;font-size:28px;opacity:0;pointer-events:none}
+#robotClash.show{opacity:.85;animation:robotClash 1.2s ease-in-out infinite}
+@keyframes robotSword{50%{transform:rotate(-45deg)}}
+@keyframes robotPew{0%,100%{opacity:.15}50%{opacity:.9}}
+@keyframes robotWin{50%{transform:translateY(-5px)}}
+@keyframes robotClash{50%{transform:scale(.6);opacity:.4}}
+/* Shorter missions with a dedicated weather card underneath. */
+#todo{height:310px}
+#todo h2{font-size:25px}
+#todoList li{font-size:14px;padding:6px 0}
+#weatherPanel{left:100px;top:680px;width:330px;height:180px;background:#F7F4EB;border-radius:8px;padding:12px 16px}
+.weatherHead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.weatherHead h3{font:600 20px var(--round)}
+.weatherLocation{font-size:10px;color:#596453;margin-top:2px}
+.weatherMain{display:flex;align-items:center;gap:10px;margin:10px 0}
+#weatherIcon{font-size:27px;line-height:1}
+#weatherTemp{font:600 32px var(--round);white-space:nowrap}
+#weatherCondition{font-size:12px;line-height:1.2}
+.weatherMetrics{display:flex;justify-content:space-between;font-size:9px;gap:5px}
+#weatherStatus{font-size:9px;line-height:1.4;color:#596453;margin-top:7px}
+#weatherPanel>a{font-size:9px;color:#596453}
+.nightMode #weatherPanel{background:#E4E2D5}
+/* Full world map window, alongside the lantern. */
+#campCorner{gap:8px;padding:5px 10px}
+#openCamp{gap:5px!important}#openCamp svg{width:85px}
+#campLantern,#worldWindow{min-width:49px;border-left:1px solid #79895855;padding-left:8px}
+#worldWindow{flex-direction:column;gap:0!important}
+#worldWindow svg{height:45px;width:36px}
+#campCorner button{font-size:8px}
+#worldDialog{margin:auto;width:min(1150px,calc(100vw - 24px));max-height:94dvh;overflow:auto;border:2px solid #303831;border-radius:12px;background:#F7F4EB;color:#303831;padding:24px;font-family:var(--sans)}
+#worldDialog::backdrop{background:#202921aa}
+#worldMapContent{background:#E5E8DD;border:1px solid #A7ADA0;border-radius:8px;margin:16px 0}
+#worldMapContent>svg{display:block;width:100%;height:auto;max-height:65dvh}
+.worldTravelPin{cursor:pointer}.worldTravelPin:hover circle,.worldTravelPin:focus circle{fill:#303D44;stroke:#D8BE83;stroke-width:7}
+@media(max-width:600px){#worldDialog{padding:16px}#worldDialog .rideActions{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.robotWeapon,#robotClash{display:none!important}#cat,#robotBeta{will-change:auto}}
 </style>
 </head>
 <body>
@@ -487,9 +540,12 @@ body.nightMode{background-color:#202D33;background-blend-mode:soft-light;color:#
   <section id="quote" class="abs ol pop"><label class="eyebrow" for="nextGoal">TUJUAN BERIKUTNYA</label><textarea id="nextGoal" maxlength="120" placeholder="Mau ke mana akhir pekan ini?"></textarea><div id="quoteHint">SATU RENCANA UNTUK DINANTIKAN</div></section>
 <!-- walking cat -->
   <div id="catWrap" class="abs">
-    <div id="cat" class="walking" role="button" aria-label="robot teman basecamp" tabindex="0">
-      <div id="catSay">siap</div><svg viewBox="0 0 120 100" aria-hidden="true"><defs><linearGradient id="robotShell" x2="0" y2="1"><stop stop-color="#F6F8F8"/><stop offset="1" stop-color="#B6C4C8"/></linearGradient></defs><g stroke="#303831" stroke-width="2.5" stroke-linejoin="round"><ellipse cx="60" cy="91" rx="35" ry="5" fill="#303831" opacity=".12" stroke="none"/><g class="body"><path d="M60 20V10" fill="none"/><circle class="robotSignal" cx="60" cy="7" r="4" fill="#5CCAC0"/><rect x="27" y="20" width="66" height="43" rx="17" fill="url(#robotShell)"/><rect x="35" y="28" width="50" height="25" rx="10" fill="#22353A"/><g class="eyesOpen" stroke="#79E3CF" stroke-width="4"><path d="M47 37v7m26-7v7"/></g><g class="eyesClosed" stroke="#79E3CF"><path d="M44 42h8m17 0h8"/></g><rect x="42" y="64" width="36" height="20" rx="8" fill="url(#robotShell)"/><circle cx="60" cy="73" r="4" fill="#5CCAC0"/><path d="M35 66l-8 12m58-12 8 12" stroke="#718C91" stroke-width="6"/><path class="leg legA" d="M49 82v8h-7" fill="none" stroke-width="6"/><path class="leg legB" d="M71 82v8h7" fill="none" stroke-width="6"/></g></g></svg>
+    <div id="cat" class="walking robotSprite" role="button" aria-label="robot Alpha" tabindex="0">
+      <div id="catSay">siap</div><svg class="robotDrawing" viewBox="0 0 120 100" aria-hidden="true"><defs><linearGradient id="robotShell" x2="0" y2="1"><stop stop-color="#F6F8F8"/><stop offset="1" stop-color="#B6C4C8"/></linearGradient></defs><g stroke="#303831" stroke-width="2.5" stroke-linejoin="round"><ellipse cx="60" cy="91" rx="35" ry="5" fill="#303831" opacity=".12" stroke="none"/><g class="body"><path d="M60 20V10" fill="none"/><circle class="robotSignal" cx="60" cy="7" r="4" fill="#5CCAC0"/><rect x="27" y="20" width="66" height="43" rx="17" fill="url(#robotShell)"/><rect x="35" y="28" width="50" height="25" rx="10" fill="#22353A"/><g class="eyesOpen" stroke="#79E3CF" stroke-width="4"><path d="M47 37v7m26-7v7"/></g><g class="eyesClosed" stroke="#79E3CF"><path d="M44 42h8m17 0h8"/></g><rect x="42" y="64" width="36" height="20" rx="8" fill="url(#robotShell)"/><circle cx="60" cy="73" r="4" fill="#5CCAC0"/><path d="M35 66l-8 12m58-12 8 12" stroke="#718C91" stroke-width="6"/><path class="leg legA" d="M49 82v8h-7" fill="none" stroke-width="6"/><path class="leg legB" d="M71 82v8h7" fill="none" stroke-width="6"/></g></g><g class="robotWeapon sword"><path d="M83 67l24-28 6 5-24 28z" fill="#CEE7EB"/><path d="M81 62l12 11M80 76l7-8" stroke="#D8BE83" stroke-width="4"/></g><g class="robotWeapon blaster"><path d="M83 63h29v9H95v8h-7z" fill="#596F79"/><path class="robotBeam" d="M114 67h19" stroke="#79E3CF" stroke-width="3"/></g></svg>
     </div>
+<div id="robotBeta" class="walking robotSprite" role="button" aria-label="robot Beta" tabindex="0">
+      <div id="robotBetaSay">siaga</div><svg class="robotDrawing" viewBox="0 0 120 100" aria-hidden="true"><defs><linearGradient id="robotShellBeta" x2="0" y2="1"><stop stop-color="#F6F8F8"/><stop offset="1" stop-color="#B6C4C8"/></linearGradient></defs><g stroke="#303831" stroke-width="2.5" stroke-linejoin="round"><ellipse cx="60" cy="91" rx="35" ry="5" fill="#303831" opacity=".12" stroke="none"/><g class="body"><path d="M60 20V10" fill="none"/><circle class="robotSignal" cx="60" cy="7" r="4" fill="#D8BE83"/><rect x="27" y="20" width="66" height="43" rx="17" fill="url(#robotShellBeta)"/><rect x="35" y="28" width="50" height="25" rx="10" fill="#22353A"/><g class="eyesOpen" stroke="#F3C879" stroke-width="4"><path d="M47 37v7m26-7v7"/></g><g class="eyesClosed" stroke="#F3C879"><path d="M44 42h8m17 0h8"/></g><rect x="42" y="64" width="36" height="20" rx="8" fill="url(#robotShellBeta)"/><circle cx="60" cy="73" r="4" fill="#D8BE83"/><path d="M35 66l-8 12m58-12 8 12" stroke="#718C91" stroke-width="6"/><path class="leg legA" d="M49 82v8h-7" fill="none" stroke-width="6"/><path class="leg legB" d="M71 82v8h7" fill="none" stroke-width="6"/></g></g><g class="robotWeapon sword"><path d="M83 67l24-28 6 5-24 28z" fill="#CEE7EB"/><path d="M81 62l12 11M80 76l7-8" stroke="#D8BE83" stroke-width="4"/></g><g class="robotWeapon blaster"><path d="M83 63h29v9H95v8h-7z" fill="#596F79"/><path class="robotBeam" d="M114 67h19" stroke="#F3C879" stroke-width="3"/></g></svg>
+    </div><div id="robotClash" aria-hidden="true">✦</div>
   </div>
 
   <section id="pegboard" class="abs ol" aria-label="pegboard catatan"><span class="eyebrow">IDE / PENGINGAT</span><div id="stickyTools"><button id="stickyPrev" class="miniButton" aria-label="halaman catatan sebelumnya">‹</button><span id="stickyPageInfo"></span><button id="stickyNext" class="miniButton" aria-label="halaman catatan berikutnya">›</button><button id="tidyStickies" class="miniButton">▦ Rapikan</button></div></section>
@@ -531,6 +587,7 @@ body.nightMode{background-color:#202D33;background-blend-mode:soft-light;color:#
     </div>
   </section>
 
+<section id="weatherPanel" class="abs ol pop" aria-labelledby="weatherHeading"><div class="weatherHead"><h3 id="weatherHeading">Cuaca Singosari</h3><button id="refreshWeather" class="miniButton" aria-label="perbarui cuaca Singosari">↻</button></div><div class="weatherLocation">Kab. Malang · Jawa Timur</div><div class="weatherMain"><span id="weatherIcon" aria-hidden="true">☁</span><strong id="weatherTemp">—</strong><span id="weatherCondition">Memuat cuaca…</span></div><div class="weatherMetrics"><span>💧 <b id="weatherHumidity">—</b></span><span>Angin <b id="weatherWind">—</b></span><span>Hujan <b id="weatherRain">—</b></span></div><p id="weatherStatus" role="status">Menghubungkan layanan cuaca…</p><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Data Open-Meteo</a></section>
   <div id="stickies"></div>
 
   <!-- calendar -->
@@ -606,11 +663,12 @@ body.nightMode{background-color:#202D33;background-blend-mode:soft-light;color:#
       </div>
     </div>
   </div>
-<div id="campCorner" class="abs"><button id="openCamp" aria-label="buka checklist camping"><svg viewBox="0 0 160 90" aria-hidden="true"><path d="M12 77L75 10l73 67z" fill="#9DAA85" stroke="#303831" stroke-width="3"/><path d="M75 10l28 67H42z" fill="#303D44" stroke="#303831" stroke-width="3"/><path d="M75 10v67M4 80h150" stroke="#D8BE83" stroke-width="3"/></svg><span>04 / CAMP KIT</span></button><button id="campLantern" aria-label="aktifkan mode malam" aria-pressed="false"><svg viewBox="0 0 60 90" aria-hidden="true"><path d="M18 26V14c0-14 24-14 24 0v12" fill="none" stroke="#303831" stroke-width="4"/><rect x="15" y="25" width="30" height="47" rx="6" fill="#D8BE83" stroke="#303831" stroke-width="3"/><path d="M30 30v35M12 73h36M12 24h36" stroke="#303831" stroke-width="5"/></svg><span>LENTERA</span></button></div>
+<div id="campCorner" class="abs"><button id="openCamp" aria-label="buka checklist camping"><svg viewBox="0 0 160 90" aria-hidden="true"><path d="M12 77L75 10l73 67z" fill="#9DAA85" stroke="#303831" stroke-width="3"/><path d="M75 10l28 67H42z" fill="#303D44" stroke="#303831" stroke-width="3"/><path d="M75 10v67M4 80h150" stroke="#D8BE83" stroke-width="3"/></svg><span>04 / CAMP KIT</span></button><button id="campLantern" aria-label="aktifkan mode malam" aria-pressed="false"><svg viewBox="0 0 60 90" aria-hidden="true"><path d="M18 26V14c0-14 24-14 24 0v12" fill="none" stroke="#303831" stroke-width="4"/><rect x="15" y="25" width="30" height="47" rx="6" fill="#D8BE83" stroke="#303831" stroke-width="3"/><path d="M30 30v35M12 73h36M12 24h36" stroke="#303831" stroke-width="5"/></svg><span>LENTERA</span></button><button id="worldWindow" aria-label="buka jendela peta dunia"><svg viewBox="0 0 60 70" aria-hidden="true"><rect x="7" y="5" width="46" height="55" rx="4" fill="#A9BDC0" stroke="#303831" stroke-width="3"/><path d="M30 7v51M9 31h42" stroke="#303831" stroke-width="3"/><path d="M11 55l14-12 9 6 15-14v20z" fill="#9DAA85"/><path d="M3 63h54" stroke="#303831" stroke-width="4"/></svg><span>JENDELA</span></button></div>
 <button id="gamingCorner" class="abs ol" aria-label="buka sudut gaming"><svg viewBox="0 0 140 80" aria-hidden="true"><path d="M38 16h64c17 0 28 38 23 49-6 13-19-1-30-10H45C34 64 21 78 15 65 10 54 21 16 38 16z" fill="#303D44" stroke="#202A2F" stroke-width="3"/><path d="M38 30v22m-11-11h22" stroke="#C7D3CB" stroke-width="7"/><circle cx="102" cy="33" r="5" fill="#A9BDC0"/><circle cx="114" cy="44" r="5" fill="#D8BE83"/><circle cx="90" cy="44" r="5" fill="#9DAA85"/><path d="M62 26h16" stroke="#79E3CF" stroke-width="3"/></svg><span>02 / GAME ROOM<small id="gamingCount">Buka koleksi game</small></span></button>
 <div id="dataTools" class="abs"><button class="chip ol" id="exportData">↓ Backup data</button><button class="chip ol" id="importData">↑ Pulihkan</button><input id="backupFile" type="file" accept=".json,application/json" hidden></div>
 </div>
 
+<dialog id="worldDialog" aria-labelledby="worldHeading"><div class="rideTop"><div><div class="eyebrow">BASECAMP / WORLD WINDOW</div><h2 id="worldHeading">Jendela dunia</h2></div><button id="closeWorld" class="chip ol">Tutup ✕</button></div><p class="tripHint">Peta dunia secara penuh, beserta pin perjalanan Anda. Klik pin untuk membuka ceritanya.</p><div id="worldMapContent"></div><div class="rideActions"><button id="worldPassport" class="chip ol">Buka Paspor Perjalanan ↗</button><span class="rideFoot">Peta ilustrasi, bukan navigasi.</span></div></dialog>
 <dialog id="musicDialog" aria-labelledby="musicHeading"><div class="rideTop"><div><div class="eyebrow">BASECAMP / LOCAL MUSIC</div><h2 id="musicHeading">Musik lokal & lirik</h2></div><button id="closeMusic" class="chip ol">Tutup ✕</button></div><div class="localMusicPickers"><label class="chip ol localFileButton">📂 Pilih folder musik<input id="musicFolder" type="file" webkitdirectory multiple hidden></label><label class="chip ol localFileButton">Pilih beberapa lagu<input id="musicFiles" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac,.opus,.webm" multiple hidden></label><span id="localTrackCount">Belum ada lagu</span></div><p id="localLibraryStatus" class="rideFoot" role="status">Memeriksa playlist tersimpan…</p><p id="musicStatus" role="status" aria-live="polite"></p><div class="musicColumns"><div><div class="localNowPlaying"><div class="eyebrow">NOW PLAYING</div><h3 id="localTrackTitle">Pilih folder untuk mulai</h3><p id="localTrackPath"></p><audio id="localAudio" controls preload="metadata" aria-label="pemutar lagu lokal"></audio><div class="rideActions localTransport"><button id="localPrev" class="chip ol" aria-label="lagu sebelumnya">⏮ Previous</button><button id="localPlay" class="chip ol" aria-label="putar lagu">▶ Play</button><button id="localNext" class="chip ol" aria-label="lagu berikutnya">Next ⏭</button><button id="stopMusic" class="chip ol" aria-label="hentikan musik">■ Stop</button></div></div><ol id="localPlaylist" aria-label="daftar lagu lokal"></ol><p class="rideFoot">Salinan lagu dan file lirik tersimpan di browser/perangkat ini, tanpa unggahan. Playlist dimuat kembali setelah refresh; tekan Play untuk mulai. Menutup jendela tetap membiarkan musik diputar. Menghapus data situs akan menghapus salinan lagu.</p></div><div><div class="localLyricsHeader"><strong>Lirik</strong><label class="miniButton localFileButton">Pilih .lrc / .txt<input id="localLyricsFile" type="file" accept=".lrc,.txt,text/plain" hidden></label></div><div id="localSyncedLyrics" aria-label="lirik tersinkron" hidden></div><label for="musicLyrics" class="rideFoot">Lirik / catatan untuk lagu ini</label><textarea id="musicLyrics" maxlength="20000" disabled placeholder="File .lrc / .txt dengan nama yang sama akan dimuat otomatis. Anda juga bisa menulis atau menempel lirik di sini."></textarea><p class="rideFoot">Contoh pasangan: lagu.mp3 dan lagu.lrc dalam folder yang sama. LRC bertimestamp mengikuti posisi lagu; TXT dan catatan biasa ditampilkan tanpa sinkronisasi. Backup menyimpan lirik, bukan file audio.</p></div></div></dialog>
 <dialog id="campDialog" aria-labelledby="campHeading"><div class="rideTop"><div><div class="eyebrow">CAMP KIT / BERANGKAT & PULANG</div><h2 id="campHeading">Perlengkapan camping</h2></div><button id="closeCamp" class="chip ol">Tutup ✕</button></div><label class="campSelectLabel">Daftar camping tersimpan<select id="campSelect"></select></label><form id="newCampForm"><div class="gameFields"><label>Nama / lokasi camping<input id="campName" maxlength="80" required placeholder="Contoh: Camping pantai akhir pekan"></label><label>Tanggal berangkat<input id="campDate" type="date" required></label><label>Tujuan<select id="campKind"><option value="beach">Pantai</option><option value="mountain">Lereng gunung</option></select></label></div><button class="chip ol" type="submit">+ Buat checklist baru</button></form><div id="campChecklistArea" hidden><div class="rideFilter"><strong id="campCurrent"></strong><span id="campProgress"></span></div><p class="tripHint">Centang Berangkat saat barang dibawa. Centang Pulang setelah barang kembali masuk tas.</p><div class="campRow campTableHead"><span>Perlengkapan</span><span>Berangkat</span><span>Pulang</span></div><div id="campItems"></div><form id="campAddForm" class="rideActions"><input id="campItemName" maxlength="80" placeholder="Tambah perlengkapan…" required aria-label="nama perlengkapan camping"><button class="chip ol" type="submit">Tambah</button></form><p id="campMissing"></p></div><p id="campMessage" role="status" aria-live="polite"></p></dialog>
 <dialog id="tripDialog" aria-labelledby="tripHeading"><div class="rideTop"><div><div class="eyebrow">TRAVEL PASSPORT</div><h2 id="tripHeading">Jejak perjalanan</h2></div><button class="chip ol" id="closeTrips">Tutup ✕</button></div><p class="tripHint">Klik peta untuk memilih posisi. Klik pin untuk membuka catatan. Peta merupakan ilustrasi lokasi, bukan navigasi.</p><div id="tripMapArea"><svg id="tripMapSvg" viewBox="0 0 1440 800" role="group" aria-label="Peta dunia untuk memilih posisi pin"><g fill="#9AA98D" fill-opacity=".26" stroke="#6E8268" stroke-opacity=".24" stroke-width="2" stroke-linejoin="round"><path d="M90 175l60-50 90-25 68 20 54-14 65 32-20 37-46 14-24 43-52 13-32 51-43-3-21-37-47-16-18-30-42-7z"/><path d="M215 270l36 8 28 39 43 18 10 24-30-6-29-27-34-17z"/><path d="M310 346l51 5 49 45 26 53-17 65-34 54-23 68-20-13-10-70-22-57-14-61z"/><path d="M390 69l61-24 44 20-18 66-49 31-29-28z"/><path d="M625 177l30-25 27 12 26-24 45 6 19 33-29 22-44-5-31 23-31-9z"/><path d="M621 234l60-24 62 17 40 50 1 57-24 37-30 64-39 21-31-43-12-60-32-47z"/><path d="M747 151l61-36 88-15 87 15 68-12 109 27 77 41 69 17-9 33-84 3-38 29-67 12-38 44-40-9-24-41-49-11-28 30-31-12-15-41-60 4-32-28-41 11z"/><path d="M812 282l41 8 20 32-26 44-19-32z"/><path d="M940 300l32 5 24 36-13 40-24-28z"/><path d="M1010 337l28 14 12 37 44 31-10 13-51-29-21-31z"/><path d="M1070 430l51 7 19 10-12 10-58-12zM1148 447l44-7 36 12-12 17-48-3z"/><path d="M1165 216l11 33-12 35-12-6 6-37z"/><path d="M1113 504l58-27 68 11 33 46-10 45-54 13-43-23-47 2-22-30z"/><path d="M1322 569l13 21-20 40-15-3zM782 413l11 11-8 40-13 8z"/><path d="M191 726l154-17 153 10 173-12 167 9 155-12 199 23-20 23H223z"/></g><g fill="none" stroke="#6E8268" stroke-opacity=".10"><path d="M0 200h1440M0 400h1440M0 600h1440M240 0v800M480 0v800M720 0v800M960 0v800M1200 0v800"/></g><g id="tripPins"></g></svg></div><div class="tripColumns"><form id="tripForm"><input id="tripId" type="hidden"><div class="gameFields"><label>Kategori<select id="tripKind"><option value="travel">Traveling</option><option value="beach">Camping pantai</option><option value="mountain">Camping gunung</option></select></label><label>Nama tempat<input id="tripName" required maxlength="100" placeholder="Contoh: Labuan Bajo"></label><label>Tanggal kunjungan<input id="tripDate" required type="date"></label><label>Posisi mendatar (%)<input id="tripX" type="number" min="0" max="100" step="0.1" required value="76"></label><label>Posisi vertikal (%)<input id="tripY" type="number" min="0" max="100" step="0.1" required value="55"></label></div><div id="campSiteFields" class="gameFields" hidden><label>Akses kendaraan<input id="tripAccess" maxlength="160" placeholder="Jalur masuk & parkir"></label><label>Sumber air<input id="tripWater" maxlength="160" placeholder="Ketersediaan air"></label><label>Toilet<input id="tripToilet" maxlength="160" placeholder="Fasilitas toilet"></label><label>Sinyal<input id="tripSignal" maxlength="160" placeholder="Operator & kualitas sinyal"></label></div><label class="tripStoryLabel">Cerita perjalanan<textarea id="tripStory" maxlength="3000" rows="4" placeholder="Momen berkesan, tempat favorit, atau tips…"></textarea></label><label class="tripPhotoLabel">Foto perjalanan<input id="tripPhoto" type="file" accept="image/jpeg,image/png,image/webp"></label><img id="tripPreview" alt="Foto perjalanan" hidden><button id="removeTripPhoto" class="chip ol" type="button" hidden>Hapus foto</button><div class="rideActions"><button id="saveTrip" class="chip ol" type="submit">Simpan perjalanan</button><button id="newTrip" class="chip ol" type="button">Catatan baru</button></div></form><div><div class="rideFilter"><strong id="tripCount"></strong><label>Bulan<select id="tripFilter"><option value="all">Semua</option></select></label></div><div id="tripList"></div></div></div><p id="tripMessage" role="status" aria-live="polite"></p><button id="undoTrip" class="chip ol" hidden>Urungkan hapus</button><p class="rideFoot">Foto diperkecil dan disimpan di browser ini. Unduh backup untuk membawa catatan dan foto ke perangkat lain.</p></dialog>
@@ -688,41 +746,75 @@ body.nightMode{background-color:#202D33;background-blend-mode:soft-light;color:#
   // ---------- next adventure ----------
   $('#nextGoal').value = load('nextGoal', '');
   $('#nextGoal').addEventListener('input', e => save('nextGoal', e.target.value));
-  // ---------- walking cat ----------
-  const cat = $('#cat'), say = $('#catSay');
-  let catX = 120, target = 380, dir = 1, state = 'walk', until = 0, last = performance.now();
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function catLoop(now) {
-    const dt = Math.min(.05, (now - last) / 1000); last = now;
-    if (state === 'walk') {
-      const step = 46 * dt * Math.sign(target - catX);
-      if (Math.abs(target - catX) <= Math.abs(step)) {
-        catX = target; state = Math.random() < .35 ? 'sleep' : 'sit';
-        until = now + (state === 'sleep' ? 9000 : 2500 + Math.random() * 3500);
-        cat.className = state === 'sleep' ? 'sleep' : '';
-        if (state === 'sleep') showSay('standby', 9000);
-      } else { catX += step; }
-    } else if (now > until) {
-      target = 10 + Math.random() * 300;
-      dir = target > catX ? 1 : -1; state = 'walk'; cat.className = 'walking';
-    }
-    cat.style.transform = `translateX(${catX}px) scaleX(${dir})`;
-    say.style.transform = `scaleX(${dir})`;
-    requestAnimationFrame(catLoop);
-  }
-  if (!reduce) requestAnimationFrame(catLoop); else { cat.className = 'sleep'; cat.style.transform = 'translateX(200px)'; }
+
+  // Opposing patrols meet for a short, randomized cartoon duel.
+  const cat=$('#cat'),say=$('#catSay');
   let sayT;
-  function showSay(t, ms = 1800) { say.textContent = t; say.classList.add('show'); clearTimeout(sayT); sayT = setTimeout(() => say.classList.remove('show'), ms); }
-  cat.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cat.click(); } });
-  cat.addEventListener('click', () => {
-    showSay(['sistem siap', 'ayo berangkat', 'misi berikutnya?', 'semangat!'][Math.floor(Math.random() * 4)]);
-    if (state === 'sleep') { until = 0; }
-    for (let i = 0; i < 3; i++) {
-      const h = document.createElement('div'); h.className = 'heart'; h.textContent = '✓';
-      h.style.cssText = `left:${catX + 30 + i * 14}px;top:${-10 - i * 6}px;color:#798958;animation-delay:${i * .15}s`;
-      $('#catWrap').appendChild(h); setTimeout(() => h.remove(), 1600);
+  function showSay(text,ms=1800){say.textContent=text;say.classList.add('show');clearTimeout(sayT);sayT=setTimeout(()=>say.classList.remove('show'),ms);}
+  const robotMotion=matchMedia('(prefers-reduced-motion: reduce)');
+  const robots=[{el:cat,bubble:say,x:5,dir:1,name:'Alpha'},{el:$('#robotBeta'),bubble:$('#robotBetaSay'),x:320,dir:-1,name:'Beta'}];
+  let robotBattle=null,robotCooldown=0,robotLast=performance.now(),robotFrame;
+  function paintRobots(){
+    robots.forEach(r=>{
+      r.el.style.transform='translateX('+r.x+'px) scaleX('+r.dir+')';
+      r.bubble.style.transform='scaleX('+r.dir+')';
+      r.el.dataset.activity=robotBattle?'duel':r.el.classList.contains('reboot')?'reboot':robotMotion.matches?'siaga':'patroli';
+    });
+  }
+  function beginRobotDuel(now){
+    const center=(robots[0].x+robots[1].x)/2;
+    const left=robots[0].x<=robots[1].x?robots[0]:robots[1],right=left===robots[0]?robots[1]:robots[0];
+    left.x=Math.max(0,center-50);right.x=Math.min(320,center+50);left.dir=1;right.dir=-1;
+    robotBattle={until:now+2600+Math.random()*1000,left,right};
+    robots.forEach(r=>{
+      r.el.classList.remove('walking','reboot','victory','sleep');
+      const weapon=Math.random()<.5?'sword':'blaster';
+      r.el.dataset.weapon=weapon;r.el.classList.add('dueling');
+      r.bubble.textContent=weapon==='sword'?'pedang siap!':'pew pew!';r.bubble.classList.add('show');
+    });
+    $('#robotClash').style.left=(center+55)+'px';$('#robotClash').classList.add('show');
+  }
+  function finishRobotDuel(now){
+    const battle=robotBattle;robotBattle=null;robotCooldown=now+9000+Math.random()*7000;
+    const winner=Math.random()<.5?robots[0]:robots[1];
+    robots.forEach(r=>{
+      r.el.classList.remove('dueling');r.el.removeAttribute('data-weapon');
+      r.el.classList.add(r===winner?'victory':'reboot');
+      r.bubble.textContent=r===winner?'ronde selesai!':'reboot…';r.bubble.classList.add('show');
+      r.resumeAt=now+1300;
+    });
+    battle.left.dir=-1;battle.right.dir=1;$('#robotClash').classList.remove('show');
+  }
+  function robotLoop(now){
+    const dt=Math.min(.05,(now-robotLast)/1000);robotLast=now;
+    if(robotMotion.matches){robots.forEach(r=>{r.el.classList.remove('walking','dueling','victory','reboot');r.el.removeAttribute('data-weapon');if(robotBattle)r.bubble.classList.remove('show');});robotBattle=null;$('#robotClash').classList.remove('show');paintRobots();robotFrame=null;return;}
+    if(robotBattle){if(now>=robotBattle.until)finishRobotDuel(now);}
+    else{
+      robots.forEach(r=>{
+        if(r.resumeAt&&now<r.resumeAt)return;
+        if(r.resumeAt){r.resumeAt=0;r.el.classList.remove('victory','reboot');r.bubble.classList.remove('show');}
+        r.el.classList.add('walking');r.x+=r.dir*34*dt;
+        if(r.x>=320){r.x=320;r.dir=-1;}else if(r.x<=0){r.x=0;r.dir=1;}
+      });
+      const gap=robots[1].x-robots[0].x;
+      const approaching=(gap>0&&robots[0].dir===1&&robots[1].dir===-1)||(gap<0&&robots[0].dir===-1&&robots[1].dir===1);
+      if(Math.abs(gap)<100&&approaching&&!robots.some(r=>r.resumeAt)){
+        if(now>=robotCooldown)beginRobotDuel(now);
+        else{const left=gap>0?robots[0]:robots[1],right=left===robots[0]?robots[1]:robots[0];left.dir=-1;right.dir=1;}
+      }
     }
+    robotMotion.addEventListener('change',()=>{if(!robotFrame){robotLast=performance.now();robotFrame=requestAnimationFrame(robotLoop);}});
+  paintRobots();robotFrame=requestAnimationFrame(robotLoop);
+  }
+  robots.forEach(r=>{
+    r.el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();r.el.click();}});
+    r.el.addEventListener('click',()=>{
+      if(robotBattle)return;
+      r.bubble.textContent=['sistem siap','ayo berangkat','misi berikutnya?'][Math.floor(Math.random()*3)];
+      r.bubble.classList.add('show');setTimeout(()=>{if(!robotBattle)r.bubble.classList.remove('show');},1800);
+    });
   });
+  paintRobots();robotFrame=requestAnimationFrame(robotLoop);
 
   // ---------- to-do ----------
   let todos = load('todos', [
@@ -1707,6 +1799,68 @@ body.nightMode{background-color:#202D33;background-blend-mode:soft-light;color:#
   $('#closeMusic').onclick=()=>$('#musicDialog').close();
   window.addEventListener('beforeunload',()=>{if(localObjectUrl)URL.revokeObjectURL(localObjectUrl);});
   renderLocalPlaylist();musicCard();void restoreLocalAudioLibrary();
+
+
+  // Weather is fixed to Singosari, Kabupaten Malang; no device location permission.
+  const weatherUrl='https://api.open-meteo.com/v1/forecast?latitude=-7.8924&longitude=112.6658&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,precipitation,is_day&timezone=Asia%2FJakarta';
+  const weatherCacheKey='livewall:weather:singosari:v1',weatherTtl=15*60*1000;
+  let weatherCache=null,weatherBusy=false;
+  const validWeather=c=>c&&typeof c.time==='string'&&['temperature_2m','relative_humidity_2m','weather_code','wind_speed_10m','precipitation'].every(k=>Number.isFinite(c[k]));
+  function weatherDescription(code,day){
+    if(code===0)return [day?'☀':'☾','Cerah'];
+    if([1,2].includes(code))return ['⛅','Cerah berawan'];
+    if(code===3)return ['☁','Berawan'];
+    if([45,48].includes(code))return ['≋','Berkabut'];
+    if([51,53,55,56,57].includes(code))return ['☂','Gerimis'];
+    if([61,63,65,66,67,80,81,82].includes(code))return ['☂','Hujan'];
+    if([95,96,99].includes(code))return ['ϟ','Hujan petir'];
+    if([71,73,75,77,85,86].includes(code))return ['❄','Salju'];
+    return ['☁','Kondisi lainnya'];
+  }
+  function renderWeather(c,cached=false){
+    const [icon,label]=weatherDescription(c.weather_code,c.is_day);
+    $('#weatherIcon').textContent=icon;$('#weatherTemp').textContent=Math.round(c.temperature_2m)+'°C';$('#weatherCondition').textContent=label;
+    $('#weatherHumidity').textContent=Math.round(c.relative_humidity_2m)+'%';$('#weatherWind').textContent=c.wind_speed_10m.toLocaleString('id-ID')+' km/j';$('#weatherRain').textContent=c.precipitation.toLocaleString('id-ID')+' mm';
+    $('#weatherStatus').textContent=(cached?'Data tersimpan · ':'Diperbarui · ')+c.time.replace('T',' ')+' WIB';
+  }
+  try{const v=JSON.parse(localStorage.getItem(weatherCacheKey));if(v&&Number.isFinite(v.savedAt)&&validWeather(v.current)){weatherCache=v;renderWeather(v.current,true);}}catch{}
+  async function refreshWeather(force=false){
+    if(weatherBusy)return;
+    if(!force&&weatherCache&&Date.now()>=weatherCache.savedAt&&Date.now()-weatherCache.savedAt<weatherTtl){renderWeather(weatherCache.current);return;}
+    weatherBusy=true;$('#refreshWeather').disabled=true;
+    const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
+    try{
+      const response=await fetch(weatherUrl,{signal:controller.signal});if(!response.ok)throw Error('HTTP '+response.status);
+      const data=await response.json();if(!validWeather(data.current))throw Error('Data cuaca tidak lengkap');
+      weatherCache={savedAt:Date.now(),current:data.current};try{localStorage.setItem(weatherCacheKey,JSON.stringify(weatherCache));}catch{}
+      renderWeather(data.current);
+    }catch{
+      if(weatherCache){renderWeather(weatherCache.current,true);$('#weatherStatus').textContent+=' · gagal memperbarui';}
+      else{$('#weatherCondition').textContent='Cuaca belum tersedia';$('#weatherStatus').textContent='Koneksi gagal. Tekan ↻ untuk mencoba lagi.';}
+    }finally{clearTimeout(timeout);weatherBusy=false;$('#refreshWeather').disabled=false;}
+  }
+  $('#refreshWeather').onclick=()=>void refreshWeather(true);
+  void refreshWeather();setInterval(()=>{if(!document.hidden)void refreshWeather();},weatherTtl);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refreshWeather();});
+
+  // Reveal the entire background world map and current saved travel pins.
+  function openWorldWindow(){
+    const map=$('#tripMapSvg').cloneNode(true);map.removeAttribute('id');map.querySelector('#tripPins')?.remove();
+    map.setAttribute('aria-label','Peta dunia penuh dengan pin perjalanan');map.setAttribute('role','group');
+    map.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+    const pins=document.createElementNS('http://www.w3.org/2000/svg','g');
+    pins.innerHTML=trips.map((t,i)=>'<g class="worldTravelPin" role="button" tabindex="0" aria-label="Buka '+esc(t.name)+'" data-world-trip="'+esc(t.id)+'" transform="translate('+t.x*14.4+' '+t.y*8+')"><circle r="18" fill="'+(t.kind==='beach'?'#417D91':t.kind==='mountain'?'#506D3D':'#785A39')+'" stroke="#F7F4EB" stroke-width="4"/><text y="6" text-anchor="middle" fill="white" font-size="18">'+(i+1)+'</text></g>').join('');
+    map.appendChild(pins);$('#worldMapContent').replaceChildren(map);$('#worldDialog').showModal();
+  }
+  $('#worldWindow').onclick=openWorldWindow;$('#closeWorld').onclick=()=>$('#worldDialog').close();
+  $('#worldPassport').onclick=()=>{$('#worldDialog').close();openTrips();};
+  function openWorldTrip(target){
+    const pin=target.closest('[data-world-trip]');if(!pin)return;
+    $('#worldDialog').close();openTrips();openTrip(pin.dataset.worldTrip);
+  }
+  $('#worldMapContent').onclick=e=>openWorldTrip(e.target);
+  $('#worldMapContent').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-world-trip]')){e.preventDefault();openWorldTrip(e.target);}};
+
 
   const monthKey = () => iso(new Date()).slice(0, 7);
   let hobbyMonth = '';
