@@ -384,6 +384,32 @@ body.nightMode{background-color:#202D33;background-blend-mode:soft-light;color:#
 #dataTools{top:10px}
 #todo,#cal,#timer,#prog,#pegboard,#shelf{box-shadow:0 5px 14px #30383112}
 .chip:hover,.ctl:hover,.nav:hover{filter:brightness(.97)}
+
+.miniButton{font:700 10px var(--sans);border:1px solid #6D795E;border-radius:4px;background:#F7F4EB;padding:3px 7px;color:#303831;min-height:24px}
+.miniButton:disabled{opacity:.4;cursor:default}
+#stickyTools{position:absolute;right:12px;top:10px;display:flex;align-items:center;gap:5px;font-size:10px;z-index:5}
+#pegboard>.eyebrow{font-size:10px}
+#flipMusic{position:absolute;right:12px;top:9px;z-index:3}
+.hobbyHead{padding-right:95px}.hobbyHead h3{font-size:18px!important}.hobbyHead span{display:block;position:absolute;left:18px;top:37px;font-size:9px}.hobbyGrid{margin-top:18px}
+#progFront{height:100%}#progBack{padding-top:4px}#progBack .eyebrow{font-size:9px}
+#musicCardTitle{font-size:18px!important;margin:10px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:4px}
+#progBack p{font-size:11px}#openMusic{height:34px;font-size:12px;margin-top:4px}
+.cardTurning{animation:musicFlip .4s ease-out}@keyframes musicFlip{0%{transform:perspective(1000px) rotateY(-12deg);opacity:.7}100%{transform:perspective(1000px) rotateY(0);opacity:1}}
+#musicDialog{margin:auto;width:min(1050px,calc(100vw - 24px));max-height:92dvh;overflow:auto;border:2px solid #303831;border-radius:12px;background:#F7F4EB;color:#303831;padding:24px;font-family:var(--sans)}
+#musicDialog::backdrop{background:#20292199}
+#musicForm{display:grid;grid-template-columns:2fr 1fr;gap:12px}#musicForm label{font-size:12px;font-weight:700}
+#musicForm input{display:block;width:100%;padding:10px;margin-top:6px;border:1px solid #798958;border-radius:5px;background:white;color:#303831;font:14px var(--sans);user-select:text}
+#musicForm .rideActions{grid-column:1/-1;margin-top:0}#musicExternal{font-size:12px;color:#405E45}
+#musicStatus{font-size:12px;min-height:20px;margin:12px 0}
+.musicColumns{display:grid;grid-template-columns:minmax(300px,1.2fr) minmax(220px,1fr);gap:20px}
+#musicPlayerSlot{min-height:250px;background:#D9DFC9;border-radius:6px;display:flex;align-items:center;justify-content:center;text-align:center}
+#musicPlayerSlot p{padding:24px;font-size:13px;line-height:1.6}
+#musicPlayerSlot iframe{width:100%;height:285px;min-height:200px;min-width:200px;border:0;border-radius:6px}
+#stopMusic{margin-top:10px;height:32px;font-size:12px}
+.musicColumns label{font-size:13px;font-weight:700}
+#musicLyrics{display:block;width:100%;height:285px;margin-top:8px;background:white;border:1px solid #798958;border-radius:6px;padding:14px;font:15px/1.7 var(--sans);color:#303831;resize:vertical;user-select:text}
+@media(max-width:700px){#musicDialog{padding:16px}#musicForm,.musicColumns{grid-template-columns:1fr}#musicPlayerSlot iframe{height:240px}#musicForm .rideActions{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.cardTurning{animation:none}}
 </style>
 </head>
 <body>
@@ -410,7 +436,7 @@ body.nightMode{background-color:#202D33;background-blend-mode:soft-light;color:#
     </div>
   </div>
 
-  <section id="pegboard" class="abs ol" aria-label="pegboard catatan"><span class="eyebrow">IDE / PENGINGAT</span></section>
+  <section id="pegboard" class="abs ol" aria-label="pegboard catatan"><span class="eyebrow">IDE / PENGINGAT</span><div id="stickyTools"><button id="stickyPrev" class="miniButton" aria-label="halaman catatan sebelumnya">‹</button><span id="stickyPageInfo"></span><button id="stickyNext" class="miniButton" aria-label="halaman catatan berikutnya">›</button><button id="tidyStickies" class="miniButton">▦ Rapikan</button></div></section>
 <!-- bookshelf -->
   <section id="shelf" class="abs ol pop" aria-label="rak buku">
     <div class="row" data-row="0"></div>
@@ -490,7 +516,7 @@ body.nightMode{background-color:#202D33;background-blend-mode:soft-light;color:#
   </section>
 
   <!-- hobby dashboard -->
-<section id="prog" class="abs ol pop" aria-label="statistik hobi"><div class="hobbyHead"><h3>Jejak aktivitas</h3><span id="hobbyMonth"></span></div><div class="hobbyGrid"><label>GOWES / KM<input id="rideKm" readonly title="Dihitung dari log gowes" type="number" min="0" max="100000" step="0.1" placeholder="0" aria-label="kilometer gowes bulan ini"></label><label>GAME TAMAT<input id="gamesDone" readonly title="Dihitung dari koleksi game" type="number" min="0" max="10000" step="1" placeholder="0" aria-label="game tamat bulan ini"></label><label>TEMPAT BARU<input id="placesSeen" readonly title="Dihitung dari jurnal perjalanan" type="number" min="0" max="10000" step="1" placeholder="0" aria-label="tempat dikunjungi bulan ini"></label></div><div class="focusSummary">Hari ini: <b id="pSess">0</b> sesi · <b id="pMin">0</b> menit fokus · <b id="pTask">0</b> misi selesai</div></section>
+<section id="prog" class="abs ol pop" aria-label="statistik hobi dan musik"><button id="flipMusic" class="miniButton" aria-label="balik ke panel musik" aria-pressed="false">♫ Musik ↻</button><div id="progFront"><div class="hobbyHead"><h3>Jejak aktivitas</h3><span id="hobbyMonth"></span></div><div class="hobbyGrid"><label>GOWES / KM<input id="rideKm" readonly title="Dihitung dari log gowes" type="number" min="0" max="100000" step="0.1" placeholder="0" aria-label="kilometer gowes bulan ini"></label><label>GAME TAMAT<input id="gamesDone" readonly title="Dihitung dari koleksi game" type="number" min="0" max="10000" step="1" placeholder="0" aria-label="game tamat bulan ini"></label><label>TEMPAT BARU<input id="placesSeen" readonly title="Dihitung dari jurnal perjalanan" type="number" min="0" max="10000" step="1" placeholder="0" aria-label="tempat dikunjungi bulan ini"></label></div><div class="focusSummary">Hari ini: <b id="pSess">0</b> sesi · <b id="pMin">0</b> menit fokus · <b id="pTask">0</b> misi selesai</div></div><div id="progBack" hidden><div class="eyebrow">BASECAMP / MUSIC</div><h3 id="musicCardTitle">Putar lagu favorit</h3><p>YouTube Music · video · playlist</p><button id="openMusic" class="chip ol">▶ Buka pemutar & lirik</button></div></section>
 <section id="travelMap" class="abs ol"><button id="openTrips" class="chip ol">03 / PASPOR PERJALANAN ↗</button><svg viewBox="0 0 310 90" aria-hidden="true"><path d="M5 75L80 54l70 12 70-42 82 12" fill="none" stroke="#BB9670" stroke-width="2"/><path d="M5 25l75 9 70-25 70 15 82-12v63l-82-9-70 13-70-15-75 17z" fill="#D9DFC9" stroke="#798958" stroke-width="1.5"/><path d="M80 34v30m70-55v70m70-55v42" stroke="#798958"/><path d="M43 58q60-42 112-8t94-15" fill="none" stroke="#785A39" stroke-width="2" stroke-dasharray="5 5"/><circle cx="249" cy="35" r="6" fill="#785A39"/></svg><input id="mapDestination" maxlength="50" aria-label="destinasi impian" placeholder="Tulis destinasi impian…"></section>
 <!-- archive list -->
   <div id="archive" role="dialog" aria-label="buku arsip">
@@ -529,6 +555,7 @@ body.nightMode{background-color:#202D33;background-blend-mode:soft-light;color:#
 <div id="dataTools" class="abs"><button class="chip ol" id="exportData">↓ Backup data</button><button class="chip ol" id="importData">↑ Pulihkan</button><input id="backupFile" type="file" accept=".json,application/json" hidden></div>
 </div>
 
+<dialog id="musicDialog" aria-labelledby="musicHeading"><div class="rideTop"><div><div class="eyebrow">BASECAMP / MUSIC</div><h2 id="musicHeading">Musik & lirik</h2></div><button id="closeMusic" class="chip ol">Tutup ✕</button></div><form id="musicForm"><label>Tautan YouTube Music / YouTube<input id="musicUrl" type="url" required placeholder="https://music.youtube.com/watch?v=…" maxlength="1500"></label><label>Judul lagu / playlist<input id="musicTitle" maxlength="100" placeholder="Judul yang ingin ditampilkan"></label><div class="rideActions"><button class="chip ol" type="submit">Muat pemutar</button><a id="musicExternal" target="_blank" rel="noopener noreferrer" hidden>Buka di YouTube Music ↗</a></div></form><p id="musicStatus" role="status" aria-live="polite"></p><div class="musicColumns"><div><div id="musicPlayerSlot"><p>Tempel tautan lagu atau playlist, lalu klik Muat pemutar.</p></div><button id="stopMusic" class="chip ol">■ Hentikan</button><p class="rideFoot">Tekan Play pada video untuk mulai. Jika lagu tidak mengizinkan pemutaran di sini, gunakan tautan YouTube Music. Tutup jendela akan menghentikan musik.</p></div><div><label for="musicLyrics">Lirik / catatan lagu Anda</label><textarea id="musicLyrics" maxlength="20000" placeholder="Tempel lirik yang Anda miliki atau catatan lagu di sini…"></textarea><p class="rideFoot">Lirik disimpan per lagu dan belum tersinkron otomatis. Subtitle YouTube diaktifkan bila tersedia.</p></div></div></dialog>
 <dialog id="campDialog" aria-labelledby="campHeading"><div class="rideTop"><div><div class="eyebrow">CAMP KIT / BERANGKAT & PULANG</div><h2 id="campHeading">Perlengkapan camping</h2></div><button id="closeCamp" class="chip ol">Tutup ✕</button></div><label class="campSelectLabel">Daftar camping tersimpan<select id="campSelect"></select></label><form id="newCampForm"><div class="gameFields"><label>Nama / lokasi camping<input id="campName" maxlength="80" required placeholder="Contoh: Camping pantai akhir pekan"></label><label>Tanggal berangkat<input id="campDate" type="date" required></label><label>Tujuan<select id="campKind"><option value="beach">Pantai</option><option value="mountain">Lereng gunung</option></select></label></div><button class="chip ol" type="submit">+ Buat checklist baru</button></form><div id="campChecklistArea" hidden><div class="rideFilter"><strong id="campCurrent"></strong><span id="campProgress"></span></div><p class="tripHint">Centang Berangkat saat barang dibawa. Centang Pulang setelah barang kembali masuk tas.</p><div class="campRow campTableHead"><span>Perlengkapan</span><span>Berangkat</span><span>Pulang</span></div><div id="campItems"></div><form id="campAddForm" class="rideActions"><input id="campItemName" maxlength="80" placeholder="Tambah perlengkapan…" required aria-label="nama perlengkapan camping"><button class="chip ol" type="submit">Tambah</button></form><p id="campMissing"></p></div><p id="campMessage" role="status" aria-live="polite"></p></dialog>
 <dialog id="tripDialog" aria-labelledby="tripHeading"><div class="rideTop"><div><div class="eyebrow">TRAVEL PASSPORT</div><h2 id="tripHeading">Jejak perjalanan</h2></div><button class="chip ol" id="closeTrips">Tutup ✕</button></div><p class="tripHint">Klik peta untuk memilih posisi. Klik pin untuk membuka catatan. Peta merupakan ilustrasi lokasi, bukan navigasi.</p><div id="tripMapArea"><svg id="tripMapSvg" viewBox="0 0 1440 800" role="group" aria-label="Peta dunia untuk memilih posisi pin"><g fill="#9AA98D" fill-opacity=".26" stroke="#6E8268" stroke-opacity=".24" stroke-width="2" stroke-linejoin="round"><path d="M90 175l60-50 90-25 68 20 54-14 65 32-20 37-46 14-24 43-52 13-32 51-43-3-21-37-47-16-18-30-42-7z"/><path d="M215 270l36 8 28 39 43 18 10 24-30-6-29-27-34-17z"/><path d="M310 346l51 5 49 45 26 53-17 65-34 54-23 68-20-13-10-70-22-57-14-61z"/><path d="M390 69l61-24 44 20-18 66-49 31-29-28z"/><path d="M625 177l30-25 27 12 26-24 45 6 19 33-29 22-44-5-31 23-31-9z"/><path d="M621 234l60-24 62 17 40 50 1 57-24 37-30 64-39 21-31-43-12-60-32-47z"/><path d="M747 151l61-36 88-15 87 15 68-12 109 27 77 41 69 17-9 33-84 3-38 29-67 12-38 44-40-9-24-41-49-11-28 30-31-12-15-41-60 4-32-28-41 11z"/><path d="M812 282l41 8 20 32-26 44-19-32z"/><path d="M940 300l32 5 24 36-13 40-24-28z"/><path d="M1010 337l28 14 12 37 44 31-10 13-51-29-21-31z"/><path d="M1070 430l51 7 19 10-12 10-58-12zM1148 447l44-7 36 12-12 17-48-3z"/><path d="M1165 216l11 33-12 35-12-6 6-37z"/><path d="M1113 504l58-27 68 11 33 46-10 45-54 13-43-23-47 2-22-30z"/><path d="M1322 569l13 21-20 40-15-3zM782 413l11 11-8 40-13 8z"/><path d="M191 726l154-17 153 10 173-12 167 9 155-12 199 23-20 23H223z"/></g><g fill="none" stroke="#6E8268" stroke-opacity=".10"><path d="M0 200h1440M0 400h1440M0 600h1440M240 0v800M480 0v800M720 0v800M960 0v800M1200 0v800"/></g><g id="tripPins"></g></svg></div><div class="tripColumns"><form id="tripForm"><input id="tripId" type="hidden"><div class="gameFields"><label>Kategori<select id="tripKind"><option value="travel">Traveling</option><option value="beach">Camping pantai</option><option value="mountain">Camping gunung</option></select></label><label>Nama tempat<input id="tripName" required maxlength="100" placeholder="Contoh: Labuan Bajo"></label><label>Tanggal kunjungan<input id="tripDate" required type="date"></label><label>Posisi mendatar (%)<input id="tripX" type="number" min="0" max="100" step="0.1" required value="76"></label><label>Posisi vertikal (%)<input id="tripY" type="number" min="0" max="100" step="0.1" required value="55"></label></div><div id="campSiteFields" class="gameFields" hidden><label>Akses kendaraan<input id="tripAccess" maxlength="160" placeholder="Jalur masuk & parkir"></label><label>Sumber air<input id="tripWater" maxlength="160" placeholder="Ketersediaan air"></label><label>Toilet<input id="tripToilet" maxlength="160" placeholder="Fasilitas toilet"></label><label>Sinyal<input id="tripSignal" maxlength="160" placeholder="Operator & kualitas sinyal"></label></div><label class="tripStoryLabel">Cerita perjalanan<textarea id="tripStory" maxlength="3000" rows="4" placeholder="Momen berkesan, tempat favorit, atau tips…"></textarea></label><label class="tripPhotoLabel">Foto perjalanan<input id="tripPhoto" type="file" accept="image/jpeg,image/png,image/webp"></label><img id="tripPreview" alt="Foto perjalanan" hidden><button id="removeTripPhoto" class="chip ol" type="button" hidden>Hapus foto</button><div class="rideActions"><button id="saveTrip" class="chip ol" type="submit">Simpan perjalanan</button><button id="newTrip" class="chip ol" type="button">Catatan baru</button></div></form><div><div class="rideFilter"><strong id="tripCount"></strong><label>Bulan<select id="tripFilter"><option value="all">Semua</option></select></label></div><div id="tripList"></div></div></div><p id="tripMessage" role="status" aria-live="polite"></p><button id="undoTrip" class="chip ol" hidden>Urungkan hapus</button><p class="rideFoot">Foto diperkecil dan disimpan di browser ini. Unduh backup untuk membawa catatan dan foto ke perangkat lain.</p></dialog>
 <dialog id="gameDialog" aria-labelledby="gameHeading"><div class="rideTop"><div><div class="eyebrow">GAME ROOM</div><h2 id="gameHeading">Koleksi game</h2></div><button id="closeGames" class="chip ol">Tutup ✕</button></div>
@@ -690,10 +717,15 @@ body.nightMode{background-color:#202D33;background-blend-mode:soft-light;color:#
     stickies.forEach((s,i) => { s.x = 500 + (i % 3) * 174; s.y = 378 + Math.floor(i / 3) * 10 % 40; });
     save('stickies', stickies); save('pegboardNotesV1', true);
   }
+  let stickyPage=0;
+  const stickyPageCount=()=>Math.max(1,Math.ceil(stickies.length/3));
   const saveSt = () => save('stickies', stickies);
   function renderStickies() {
     const w = $('#stickies'); w.innerHTML = '';
-    stickies.forEach(s => {
+    stickyPage=Math.max(0,Math.min(stickyPage,stickyPageCount()-1));
+    $('#stickyPageInfo').textContent=(stickyPage+1)+' / '+stickyPageCount();
+    $('#stickyPrev').disabled=stickyPage===0;$('#stickyNext').disabled=stickyPage===stickyPageCount()-1;
+    stickies.slice(stickyPage*3,stickyPage*3+3).forEach(s => {
       const [bg, pin] = STICKY[s.c % STICKY.length];
       const el = document.createElement('div'); el.className = 'sticky';
       el.style.cssText = `left:${s.x}px;top:${s.y}px;background:${bg};transform:rotate(${s.rot}deg)`;
@@ -707,9 +739,15 @@ body.nightMode{background-color:#202D33;background-blend-mode:soft-light;color:#
   $('#addSticky').onclick = () => {
     const k = stickies.length;
     stickies.push({ id: Date.now(), x: 500 + (k % 3) * 174, y: 378 + (Math.floor(k / 3) % 4) * 10, rot: +(Math.random() * 6 - 3).toFixed(1), c: k, text: '' });
-    saveSt(); renderStickies(); const a = document.querySelectorAll('.sticky textarea'); a[a.length - 1].focus();
+    stickyPage=Math.floor((stickies.length-1)/3); saveSt(); renderStickies(); const a = document.querySelectorAll('.sticky textarea'); a[a.length - 1].focus();
   };
 
+  $('#tidyStickies').onclick=()=>{
+    stickies.forEach((s,i)=>{s.x=500+(i%3)*174;s.y=378;s.rot=0;});
+    saveSt();renderStickies();
+  };
+  $('#stickyPrev').onclick=()=>{if(stickyPage>0){stickyPage--;renderStickies();}};
+  $('#stickyNext').onclick=()=>{if(stickyPage<stickyPageCount()-1){stickyPage++;renderStickies();}};
   // ---------- books ----------
   const BOOK_COLORS = ['#9DAA85', '#A9BDC0', '#D8BE83', '#B7C4A7', '#A7ADA0', '#BB9670', '#B18462', '#F7F4EB'];
   const ROW_W = 512, GAP = 4;
@@ -1228,6 +1266,7 @@ body.nightMode{background-color:#202D33;background-blend-mode:soft-light;color:#
       if (k === 'tripsV1') return arr(v,t => object(t) && str(t.id) && str(t.name) && /^\d{4}-\d{2}-\d{2}$/.test(t.date) && num(t.x) && num(t.y) && t.x>=0 && t.x<=100 && t.y>=0 && t.y<=100 && str(t.story) && (t.kind===undefined||['travel','beach','mountain'].includes(t.kind)) && (t.site===undefined||(object(t.site)&&Object.entries(t.site).every(([k,v])=>['access','water','toilet','signal'].includes(k)&&str(v)))) && str(t.photo) && (t.photo === '' || /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(t.photo)));
       if(k==='nightModeV1')return typeof v==='boolean';
       if(k==='campsV1')return arr(v,c=>object(c)&&str(c.id)&&str(c.name)&&/^\d{4}-\d{2}-\d{2}$/.test(c.date)&&['beach','mountain'].includes(c.kind)&&arr(c.items,i=>object(i)&&str(i.id)&&str(i.name)&&typeof i.out==='boolean'&&typeof i.back==='boolean'&&(!i.back||i.out)));
+      if(k==='musicV1')return object(v)&&str(v.url)&&(!v.url||!!parseMusicUrl(v.url))&&str(v.title)&&object(v.lyricsByTrack)&&Object.entries(v.lyricsByTrack).every(([k,text])=>/^(?:[A-Za-z0-9_-]{11}|playlist:[A-Za-z0-9_-]{10,150})$/.test(k)&&str(text)&&text.length<=20000);
       if (k === 'library') {
         if (!object(v) || !arr(v.books,x => object(x) && num(x.id) && str(x.title) && /^#[0-9a-f]{6}$/i.test(x.color) && num(x.w) && x.w > 0 && num(x.h) && arr(x.pages,str)) || !Array.isArray(v.pages) || !v.pages.length || !Array.isArray(v.archive)) return false;
         const ids = new Set(v.books.map(x => x.id));
@@ -1395,6 +1434,63 @@ body.nightMode{background-color:#202D33;background-blend-mode:soft-light;color:#
   let night=load('nightModeV1',false);
   function renderNight(){document.body.classList.toggle('nightMode',night);$('#campLantern').setAttribute('aria-pressed',String(night));$('#campLantern').setAttribute('aria-label',night?'aktifkan mode siang':'aktifkan mode malam');}
   $('#campLantern').onclick=()=>{night=!night;save('nightModeV1',night);renderNight();};renderNight();
+
+
+  // Flip card keeps stats in place; the full-size player is outside the scaled stage.
+  let musicState=load('musicV1',{url:'',title:'',lyricsByTrack:{}}), currentMusicKey='', musicFlipped=false;
+  function parseMusicUrl(raw){
+    let u;try{u=new URL(raw);}catch{return null;}
+    const host=u.hostname.toLowerCase(),allowed=['music.youtube.com','youtube.com','www.youtube.com','m.youtube.com','youtu.be'];
+    if(u.protocol!=='https:'||!allowed.includes(host))return null;
+    const parts=u.pathname.split('/').filter(Boolean);
+    let video=host==='youtu.be'?parts[0]:u.searchParams.get('v');
+    if(!video&&['shorts','embed','live'].includes(parts[0]))video=parts[1];
+    const list=u.searchParams.get('list');
+    if(video&&!/^[A-Za-z0-9_-]{11}$/.test(video))return null;
+    if(list&&!/^[A-Za-z0-9_-]{10,150}$/.test(list))return null;
+    if(!video&&!list)return null;
+    const embed=new URL(video?'https://www.youtube.com/embed/'+video:'https://www.youtube.com/embed/videoseries');
+    if(list)embed.searchParams.set('list',list);
+    embed.searchParams.set('cc_load_policy','1');embed.searchParams.set('playsinline','1');embed.searchParams.set('rel','0');
+    const external=new URL(video?'https://music.youtube.com/watch':'https://music.youtube.com/playlist');
+    if(video)external.searchParams.set('v',video);if(list)external.searchParams.set('list',list);
+    return {embed:embed.href,external:external.href,key:video||'playlist:'+list};
+  }
+  function saveMusic(){
+    try{localStorage.setItem(KEY+'musicV1',JSON.stringify(musicState));return true;}
+    catch{$('#musicStatus').textContent='Penyimpanan gagal. Salin lirik Anda sebelum menutup.';return false;}
+  }
+  function musicCard(){ $('#musicCardTitle').textContent=musicState.title||'Putar lagu favorit'; }
+  $('#flipMusic').onclick=()=>{
+    musicFlipped=!musicFlipped;$('#progFront').hidden=musicFlipped;$('#progBack').hidden=!musicFlipped;
+    $('#flipMusic').textContent=musicFlipped?'↻ Statistik':'♫ Musik ↻';
+    $('#flipMusic').setAttribute('aria-pressed',String(musicFlipped));
+    $('#flipMusic').setAttribute('aria-label',musicFlipped?'balik ke statistik hobi':'balik ke panel musik');
+    $('#prog').classList.remove('cardTurning');void $('#prog').offsetWidth;$('#prog').classList.add('cardTurning');
+  };
+  function stopMusic(){const frame=$('#musicPlayerSlot iframe');if(frame)frame.remove();$('#musicPlayerSlot').innerHTML='<p>Musik dihentikan. Klik Muat pemutar untuk memutarnya kembali.</p>';}
+  function loadMusicPlayer(){
+    const parsed=parseMusicUrl($('#musicUrl').value.trim());
+    if(!parsed){$('#musicStatus').textContent='Gunakan tautan HTTPS lagu atau playlist dari YouTube Music / YouTube.';return;}
+    if(currentMusicKey)musicState.lyricsByTrack[currentMusicKey]=$('#musicLyrics').value;
+    musicState.url=$('#musicUrl').value.trim();musicState.title=$('#musicTitle').value.trim();
+    currentMusicKey=parsed.key;$('#musicLyrics').value=musicState.lyricsByTrack[currentMusicKey]||'';
+    const frame=document.createElement('iframe');frame.src=parsed.embed;frame.title=musicState.title||'Pemutar YouTube';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
+    $('#musicPlayerSlot').replaceChildren(frame);$('#musicExternal').href=parsed.external;$('#musicExternal').hidden=false;
+    if(saveMusic())$('#musicStatus').textContent='Pemutar dimuat. Tekan Play di video; ketersediaan lagu mengikuti YouTube.';
+    musicCard();
+  }
+  $('#openMusic').onclick=()=>{
+    $('#musicUrl').value=musicState.url;$('#musicTitle').value=musicState.title;$('#musicStatus').textContent='';
+    const parsed=parseMusicUrl(musicState.url);currentMusicKey=parsed?.key||'';$('#musicLyrics').value=musicState.lyricsByTrack[currentMusicKey]||'';
+    $('#musicLyrics').disabled=!currentMusicKey;
+    $('#musicDialog').showModal();if(parsed){$('#musicLyrics').disabled=false;loadMusicPlayer();}
+  };
+  $('#musicForm').onsubmit=e=>{e.preventDefault();loadMusicPlayer();$('#musicLyrics').disabled=!currentMusicKey;};
+  $('#musicLyrics').oninput=e=>{if(currentMusicKey){musicState.lyricsByTrack[currentMusicKey]=e.target.value;saveMusic();}};
+  $('#closeMusic').onclick=()=>$('#musicDialog').close();
+  $('#musicDialog').addEventListener('close',stopMusic);
+  $('#stopMusic').onclick=stopMusic;musicCard();
 
   const monthKey = () => iso(new Date()).slice(0, 7);
   let hobbyMonth = '';
